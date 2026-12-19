@@ -191,7 +191,7 @@ def _repeat_indices(start, count):
     return np.repeat(start, count) + np.arange(count.sum()) - np.repeat(count.cumsum() - count, count)
 
 
-def bucket_transition(ptr, ts, rid, act, q, targets, t1, *, recent=1):
+def bucket_transition(ptr, ts, rid, act, q, targets, t1, *, recent=1, final_cut=None):
     """Adjacent click seconds on training RIDs, distinct other users only.
 
     targets is flat in q order, including out-of-catalog items. Return -1 for no
@@ -206,12 +206,13 @@ def bucket_transition(ptr, ts, rid, act, q, targets, t1, *, recent=1):
         or np.any((end <= ptr[users]) | (end >= ptr[users + 1]))
         or np.any(ts[end - 1] >= ts[end])
         or np.any(ts[end] < t1)
-        or np.any(q[:, 4] != 2)
+        or np.any(q[:, 4] != (2 if final_cut is None else 3))
+        or (final_cut is not None and (final_cut <= t1 or np.any(ts[end] < final_cut)))
         or np.any(lengths < 1)
         or len(targets) != lengths.sum()
         or (targets < 0).any()
     ):
-        raise ValueError("unaligned V-B request or labels")
+        raise ValueError("unaligned evaluation request or labels")
     # Only the query prefix can supply the source. Training edges stop at T1.
     clicks = np.flatnonzero((act == 2) & (ts < ts[end].max()))
     uid = np.searchsorted(ptr, clicks, "right") - 1

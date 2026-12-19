@@ -22,7 +22,7 @@ from .summarize_suite import clustered_delta
 
 
 @torch.inference_mode()
-def exposure(model, data, batch, amp):
+def exposure(model, data, batch, amp, *, final_cut=None, smoke=False):
     rows = arr(f"pairs_{data.n}")
     with np.load(OUT / f"sid/common_pairs_{data.n // 1000}k.npz") as f:
         if not np.array_equal(
@@ -35,15 +35,20 @@ def exposure(model, data, batch, amp):
             ],
         ):
             raise ValueError("pair snapshot mismatch")
-        p = rows[f["mask"] & (rows[:, 4] == 2) & (rows[:, 5] == 0)]
+        p = rows[f["mask"] & (rows[:, 4] == (2 if final_cut is None else 3)) & (rows[:, 5] == 0)]
     if (
         not len(p)
+        or (final_cut is not None and np.any(data.ts[p[:, 1]] < final_cut))
         or np.any(p[:, 2:4] < p[:, 1, None])
         or np.any(p[:, 2:4] >= data.ptr[p[:, 0] + 1, None])
         or np.any(data.ts[p[:, 2:4]] != data.ts[p[:, 1, None]])
         or np.any(data.act[p[:, 2:4]] != [2, 1])
     ):
-        raise ValueError("missing or invalid V-B same-second pairs")
+        raise ValueError("missing or invalid same-second pairs")
+    if smoke:
+        if final_cut is not None:
+            raise ValueError("no partial final pairs")
+        p = p[:32]
     gaps = []
     for i in range(0, len(p), batch):
         z = p[i : i + batch]
