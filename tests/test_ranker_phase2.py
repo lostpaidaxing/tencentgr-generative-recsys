@@ -151,6 +151,7 @@ def test_from_pool_and_tied_codes():
     }
     pool["path_logp"] = b.path
     sid = torch.zeros(4, 3, dtype=torch.long)
+    sid[:, 2] = torch.tensor([0, 1, 2, 1])
     content = torch.randn(4, 128, requires_grad=True)
     m = Generator()
     adapted = from_pool(pool, m, sid, content)
@@ -175,3 +176,118 @@ def test_phase2_version_and_cache_lock(tmp_path):
     with pytest.raises(PermissionError):
         save_cache(path, "vb", 500000, None, None, None, "m", phase2={})
     assert path.read_bytes() == b"frozen"
+
+
+def test_invalid_history_and_slot():
+    b = sample()
+    with pytest.raises(ValueError, match="masks"):
+        replace(b, history_mask=b.history_mask[0]).check()
+    for name in ("history", "query"):
+        x = getattr(b, name).clone()
+        x[0, 0] = torch.nan
+        with pytest.raises(ValueError, match="non-finite"):
+            replace(b, **{name: x}).check()
+    with pytest.raises(ValueError, match="slot"):
+        replace(b, slots=b.slots.masked_fill(~b.valid, -2)).check()
+
+
+def test_v1_memmap_and_timestamp_guards(tmp_path, monkeypatch):
+    from recsys_gr.ranker import cache
+    from recsys_gr.ranker.pool_cache import PoolCache
+
+    data = {"uid": np.array([51, 21]), "ts": np.array([3, 8, 9, 12]), "catalog": np.arange(8)}
+    monkeypatch.setattr(cache, "arr", lambda key: data[key])
+    q = np.array([[0, 1, 0, 1, 2], [1, 3, 1, 1, 2]], dtype="i4")
+    monkeypatch.setattr(cache, "phase2_requests", lambda *args: (q, None))
+    root = tmp_path / "phase2"
+    path = root / "gen_vb.npz"
+    config = {"model": "model"}
+    slots = np.tile(np.arange(100), (2, 1))
+    cache.save_cache(path, "vb", 500000, q, slots, -slots, "gen", phase2=config)
+    assert np.array_equal(cache.load_cache(path, "vb")[2]["ts"], [8, 12])
+    store = PoolCache(root, "vb", q, config)
+    b = sample()
+    packed = (
+        b.query,
+        b.history,
+        b.history_mask,
+        b.valid,
+        b.slots,
+        b.joint,
+        b.path,
+        b.leaf_size,
+        b.cosine,
+        b.leaf_id,
+    )
+    store.append(packed)
+    with pytest.raises(ValueError, match="incomplete"):
+        PoolCache(root, "vb", q, config)
+    store.finish({"l1": 1})
+    read = PoolCache(root, "vb", q, config)
+    assert read.reuse and read.trace == {"l1": 1}
+    assert torch.equal(read.tensors()[4], b.slots)
+    assert not any((root / "vb" / (key + ".npy")).exists() for key in ("behavior", "sid", "content"))
+    with pytest.raises(ValueError, match="generator"):
+        PoolCache(root, "vb", q, {"model": "other"})
+    data["ts"][1] += 1
+    with pytest.raises(ValueError, match="cohort"):
+        cache.load_cache(path, "vb")
+    with pytest.raises(ValueError, match="cohort"):
+        PoolCache(root, "vb", q, config)
+    data["ts"][1] -= 1
+    with (root / "vb" / "query.npy").open("ab") as stream:
+        stream.write(b"x")
+    with pytest.raises(ValueError, match="digest"):
+        PoolCache(root, "vb", q, config)
+
+
+def test_v1_cached_expansion_retains_slot_zero_and_leaf_key():
+    from types import SimpleNamespace
+
+    from recsys_gr.generative.search import Trie
+    from recsys_gr.ranker.verification import Source
+    from recsys_gr.tokenizer.trie import arrays
+
+    class Frozen(torch.nn.Module):
+        def encode_states(self, **history):
+            return torch.zeros(1, 1, 256)
+
+    src = Source.__new__(Source)
+    src.device = torch.device("cpu")
+    src.bf16 = False
+    sid = np.array([[1, 0, 2], [1, 0, 2], [2, 1, 2]], "i4")
+    src.gen = SimpleNamespace(model=Frozen().eval(), trie=Trie(arrays(sid, 4)), content=torch.eye(3))
+    hist = {
+        "act": torch.tensor([[2]]),
+        "content": torch.tensor([[[1.0, 0.0, 0.0]]]),
+        "valid": torch.tensor([[True]]),
+    }
+    cached = {
+        "slots": torch.tensor([[-1, 0, -1]]),
+        "scores": torch.tensor([[-torch.inf, -1.0, -torch.inf]]),
+        "path_logp": torch.tensor([[-torch.inf, -1.0, -torch.inf]]),
+    }
+    packed, trace = src.pool(hist, {"pool": "C+", "limit_n": None}, cached)
+    assert trace is None
+    valid = packed[3]
+    assert packed[4][valid].tolist() == [0, 1]
+    assert packed[-1][valid].tolist() == [18, 18]
+    assert packed[7][valid].tolist() == [2, 2]
+    assert packed[4][~valid].eq(-1).all()
+    assert packed[5][~valid].isneginf().all()
+    assert packed[2].sum() == 1 and packed[2][0, -1]
+    torch.testing.assert_close(packed[5][valid].logsumexp(0), torch.tensor(-1.0))
+
+
+def test_din_chunk_recompute_gradients():
+    from copy import deepcopy
+
+    b = sample()
+    model = MatchedDIN()
+    with torch.no_grad():
+        model.head[-1].weight.normal_(std=0.01)
+    other = deepcopy(model)
+    for m, n in ((model, 64), (other, 1)):
+        set_mass_loss(m(b, chunk=n), b.slots == 1, b.valid).backward()
+    for x, y in zip(model.parameters(), other.parameters(), strict=True):
+        torch.testing.assert_close(x.grad, y.grad, atol=2e-5, rtol=2e-5)

@@ -17,6 +17,21 @@ def digest(x):
     return hashlib.sha256(np.ascontiguousarray(x)).hexdigest()
 
 
+def request_columns(q):
+    """V1 identity keeps absolute end and its event time, never a history feature."""
+    return {"uid": arr("uid")[q[:, 0]], "req_idx": q[:, 1], "ts": arr("ts")[q[:, 1]]}
+
+
+def cohort_binding(q, split):
+    if split not in ("va", "vb") or not len(q) or not (q[:, 4] == SPLITS[split]).all():
+        raise ValueError("expected validation requests")
+    return {
+        "split": split,
+        "request_hash": digest(q),
+        **{k + "_hash": digest(x) for k, x in request_columns(q).items()},
+    }
+
+
 def file_hash(path):
     with Path(path).open("rb") as f:
         return hashlib.file_digest(f, "sha256").hexdigest()
@@ -127,6 +142,8 @@ def save_cache(
         "scores": np.asarray(scores, "f4"),
         "valid": slots >= 0,
     }
+    if phase2 is not None:
+        d["ts"] = arr("ts")[q[:, 1]]
     if trie_hash:
         d.update(path_logp=np.asarray(path_logp, "f4"), leaf_size=np.asarray(leaf_size, "i4"))
     check_arrays(d, n, len(q), bool(trie_hash))
@@ -143,6 +160,7 @@ def save_cache(
     }
     if phase2 is not None:
         meta["phase2"] = phase2
+        meta["cohort"] = cohort_binding(q, split)
         meta["version_hash"] = version_hash(meta)
     if amp is not None:
         import torch
@@ -176,6 +194,10 @@ def load_cache(path, split, gen=False, unlock_final_test=False):
         if version_hash(meta) != meta.get("version_hash"):
             raise ValueError("phase2 cache version")
         q, y = phase2_requests(split, len(d["slots"]), meta["phase2"])
+        if meta.get("cohort") != cohort_binding(q, split) or not np.array_equal(
+            d.get("ts"), arr("ts")[q[:, 1]]
+        ):
+            raise ValueError("phase2 timestamp or cohort mismatch")
     else:
         q, y = requests(split, len(d["slots"]), unlock_final_test)
     n = meta["n"]

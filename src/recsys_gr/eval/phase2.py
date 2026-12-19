@@ -62,7 +62,7 @@ def exposure(model, data, batch, amp):
     return key, np.bincount(inv, (gap > 0) + 0.5 * (gap == 0)) / n
 
 
-def compare(a):
+def validate_pair(a):
     def identity(path):
         state = torch.load(path, map_location="cpu", weights_only=True)
         return {
@@ -89,6 +89,18 @@ def compare(a):
         or left["reference_hash"] != right["reference_hash"]
     ):
         raise ValueError("expected aligned and CE from the same reference")
+    if a.expected_reference is not None and (
+        left["mode"] != "anchored"
+        or left["reference_hash"] != a.expected_reference
+        or left["phase_start"] != a.expected_start
+        or left["steps"] != 2000
+    ):
+        raise ValueError("P3 reference or step budget differs from ledger")
+    return left, right
+
+
+def compare(a):
+    left, right = validate_pair(a)
     q, y = requests("vb")
     y = labels(q, y, 500000)
     rows = np.repeat(np.arange(len(q)), q[:, 3])
@@ -183,6 +195,8 @@ def main():
     for k in ("first", "second", "output"):
         p.add_argument(k, type=Path)
     p.add_argument("--dense", type=Path)
+    p.add_argument("--expected-reference")
+    p.add_argument("--expected-start", type=int)
     p.add_argument("--device", default="cpu")
     p.add_argument("--amp", choices=("off", "bf16"), default="off")
     p.add_argument("--warmup", type=int, default=200)

@@ -9,6 +9,7 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 
 
 def time_split(q, ts, cuts, split, protocol="temporal", *, assert_selected=False):
@@ -54,7 +55,12 @@ class VerifierBatch:
 
     def check(self):
         v = self.valid
-        if v.ndim != 2 or v.dtype != torch.bool or self.history_mask.dtype != torch.bool:
+        if (
+            v.ndim != 2
+            or v.dtype != torch.bool
+            or self.history_mask.ndim != 2
+            or self.history_mask.dtype != torch.bool
+        ):
             raise ValueError("bad masks")
         b, n = v.shape
         if (
@@ -72,7 +78,16 @@ class VerifierBatch:
             for x in (self.path, self.joint, self.cosine, self.slots, self.leaf_id, self.leaf_size)
         ):
             raise ValueError("invalid pool dimensions")
-        if not torch.equal(self.slots >= 0, v) or ((self.leaf_id < 0) | (self.leaf_size < 1))[v].any():
+        if (
+            not torch.isfinite(self.history[self.history_mask]).all()
+            or not torch.isfinite(self.query[self.history_mask.any(1)]).all()
+        ):
+            raise ValueError("non-finite history or query")
+        if (
+            (self.slots < -1).any()
+            or not torch.equal(self.slots >= 0, v)
+            or ((self.leaf_id < 0) | (self.leaf_size < 1))[v].any()
+        ):
             raise ValueError("invalid slot/leaf")
         s = self.slots.sort(1).values
         if ((s[:, 1:] >= 0) & (s[:, 1:] == s[:, :-1])).any():
@@ -182,6 +197,8 @@ class FrozenVerifier(nn.Module):
     def _build(self):
         self.blocks = nn.ModuleList([CrossBlock(), CrossBlock()])
         self.head = _head(129 if self.mode == "NBV-proto" else 132, 128)
+        if self.mode == "NBV-proto":
+            self.head.insert(0, nn.LayerNorm(129))
 
     def _score(self, q, e, h, mask, features):
         x = q + e
@@ -222,7 +239,12 @@ class FrozenVerifier(nn.Module):
                 e = e + self.z(frozen(batch.content))
                 if self.mode == "Vb" and batch.behavior is not None:
                     e = e + self.behavior(frozen(batch.behavior))
-            parts.append(self._score(q, e, h, hist, stats[:, sl]).squeeze(-1).float())
+            args = (q, e, h, hist, stats[:, sl])
+            if self.training and torch.is_grad_enabled() and v.size(1) > chunk:
+                logits = checkpoint(self._score, *args, use_reentrant=False, preserve_rng_state=False)
+            else:
+                logits = self._score(*args)
+            parts.append(logits.squeeze(-1).float())
         if not parts:
             return base + self.head[-1].bias.float() * 0
         scores = (base + torch.cat(parts, 1)).masked_fill(~v, -torch.inf)
@@ -260,7 +282,7 @@ def from_pool(pool, model, sid, catalog, behavior=None, *, check=True):
         raise ValueError("unaligned tables")
     slots = pool["slots"]
     valid = pool["valid"]
-    if check and ((slots >= len(sid)).any() or not torch.equal(slots >= 0, valid)):
+    if check and ((slots < -1).any() or (slots >= len(sid)).any() or not torch.equal(slots >= 0, valid)):
         raise ValueError("invalid candidate slot")
     ix = slots.masked_fill(~valid, 0).long()
     if sid.dtype == torch.uint16:
@@ -268,6 +290,10 @@ def from_pool(pool, model, sid, catalog, behavior=None, *, check=True):
     codes = sid[ix].long()
     if check and (((codes < 0) | (codes >= model.k)) & valid[:, :, None]).any():
         raise ValueError("invalid SID")
+    if check:
+        keys = (codes[..., 0] * model.k + codes[..., 1]) * model.k + codes[..., 2]
+        if not torch.equal(keys[valid], pool["leaf_id"][valid]):
+            raise ValueError("SID and leaf key mismatch")
 
     def masked(x):
         return x.masked_fill(~valid[:, :, None], 0)

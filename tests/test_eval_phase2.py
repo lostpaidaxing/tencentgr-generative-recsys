@@ -180,3 +180,119 @@ def test_calibration_chooses_one_start_and_binds_model(monkeypatch, tmp_path):
     (root / "cosine-42.pt").write_bytes(b"changed")
     with pytest.raises(ValueError):
         run("verify", root / "cosine-42.pt")
+
+
+def test_stage_one_close_and_variant_names(monkeypatch, tmp_path):
+    import json
+    import runpy
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    api = runpy.run_path(str(Path(__file__).parents[1] / "scripts/colab/phase2.py"))
+    monkeypatch.setenv("PERSIST", str(tmp_path))
+    root = tmp_path / "phase2"
+    root.mkdir()
+    ledger = root / "ledger.json"
+    ledger.write_text(
+        json.dumps({"completed": [0], "runs": [{"status": "ok", "seed": 42, "job": "oracle"}]})
+    )
+    with pytest.raises(PermissionError, match="verify first"):
+        api["main"](["close"])
+    api["main"](["close", "--oracle-stop", "insufficient Cfull oracle"])
+    assert json.loads(ledger.read_text())["oracle_stop"] == "insufficient Cfull oracle"
+    paths = set()
+    for total in (12000, 16000):
+        for pool in ("C100", "C+", "Cfull"):
+            for protocol in ("temporal", "concurrent"):
+                args = SimpleNamespace(
+                    device="cpu",
+                    job="verify",
+                    seed=42,
+                    total=total,
+                    init="base",
+                    protocol=protocol,
+                    pool=pool,
+                    limit_n=None,
+                    baseline=None,
+                    pool_cache=None,
+                )
+                cmd = api["command"](args, root)
+                paths.add(cmd[cmd.index("--output") + 1])
+    assert len(paths) == 12
+
+
+def test_p3_eval_uses_reference_not_checkpoint_digest(monkeypatch, tmp_path):
+    import json
+    import runpy
+    import subprocess
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import torch
+
+    from recsys_gr.eval.phase2 import validate_pair
+    from recsys_gr.ranker.cache import file_hash
+
+    api = runpy.run_path(str(Path(__file__).parents[1] / "scripts/colab/phase2.py"))
+    monkeypatch.setenv("PERSIST", str(tmp_path))
+    root = tmp_path / "phase2"
+    root.mkdir()
+    paths = [root / f"{job}-42-12000.pt" for job in ("aligned", "ce", "pilot")]
+    for path, mode in zip(paths, ("anchored", "ce-eq", "anchored"), strict=True):
+        torch.save(
+            {
+                "mode": mode,
+                "reference_hash": "reference",
+                "steps": 2000,
+                "phase_start": 12000,
+                "meta": {"n": 500000, "group": "g0", "seed": 42, "trie_hash": "t"},
+                "config": {},
+            },
+            path,
+        )
+    hashes = {p.name: file_hash(p) for p in paths}
+    assert len(set(hashes.values())) >= 2
+    ledger = {
+        "completed": [0, 1, 2],
+        "p3-42": "reference",
+        "spent": [0] * 5,
+        "runs": [{"status": "ok", "artifacts": hashes, "cmd": [], "actual_before": 0}],
+    }
+    (root / "ledger.json").write_text(json.dumps(ledger))
+    evidence = tmp_path / "gates.json"
+    evidence.write_text(json.dumps({"pilot100_ok": True}))
+
+    def launch(cmd, check, timeout):
+        assert cmd[3] == "compare"
+        assert cmd[cmd.index("--expected-reference") + 1] == "reference"
+        assert cmd[cmd.index("--expected-start") + 1] == "12000"
+
+    monkeypatch.setattr(subprocess, "run", launch)
+    api["main"](
+        [
+            "run",
+            "--job",
+            "p3-eval",
+            "--init",
+            str(paths[0]),
+            "--other",
+            str(paths[1]),
+            "--actual",
+            "0",
+            "--reserve",
+            "1",
+            "--rate",
+            "12",
+            "--evidence",
+            str(evidence),
+        ]
+    )
+    a = SimpleNamespace(
+        first=paths[0], second=paths[1], expected_reference="reference", expected_start=12000
+    )
+    validate_pair(a)
+    base = torch.load(paths[1], weights_only=True)
+    for patch in ({"steps": 1000}, {"reference_hash": "other"}):
+        torch.save({**base, **patch}, paths[1])
+        with pytest.raises(ValueError):
+            validate_pair(a)

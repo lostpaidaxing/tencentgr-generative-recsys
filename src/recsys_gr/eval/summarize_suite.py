@@ -295,6 +295,8 @@ def compare_runs(treatment, control, **options):
 
 def verifier_contrasts(roots, draws=10000):
     """Combine matched seed directories without treating seeds as new requests."""
+    from recsys_gr.ranker.cache import digest
+
     arms = {k: [] for k in ("Vb", "V0", "joint")}
     protocol = None
     for root in map(Path, roots):
@@ -314,7 +316,10 @@ def verifier_contrasts(roots, draws=10000):
                 "development",
             )
         }
-        key["cohorts"] = [meta[k]["request_hash"] for k in ("va", "vb")]
+        key["cohorts"] = [
+            {field: meta[k][field] for field in ("request_hash", "uid_hash", "req_idx_hash", "ts_hash")}
+            for k in ("va", "vb")
+        ]
         if protocol is not None and key != protocol:
             raise ValueError("cohort, feature or protocol mismatch")
         protocol = key
@@ -322,6 +327,12 @@ def verifier_contrasts(roots, draws=10000):
             with np.load(root / f"{name}.npz", allow_pickle=False) as f:
                 row = {k: f[k] for k in f.files}
             row["seed"] = int(row["seed"])
+            if (
+                str(row["split"]) != "vb"
+                or not np.array_equal(row["req_idx"], row["end"])
+                or any(digest(row[k]) != meta["vb"][k + "_hash"] for k in ("uid", "req_idx", "ts"))
+            ):
+                raise ValueError("changed V-B request identity")
             if row["seed"] != meta["seed"] or not np.isclose(
                 row["value"].mean(), report["metrics"][name]["full_hr50"], rtol=0, atol=1e-12
             ):

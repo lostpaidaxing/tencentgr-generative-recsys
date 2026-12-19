@@ -107,13 +107,19 @@ def allowance(spent, stage, estimate, actual, rate):
     return estimate * 3600 / rate
 
 
+def stem(job, seed, total):
+    if STAGE[job] == 0:
+        return f"{job}-{seed}"
+    return f"{job}-{seed}-{total}"
+
+
 def command(a, root):
     job = a.job
     device = ["--device", a.device]
     amp = ["--amp", "bf16" if a.device == "cuda" else "off"]
-    run = root / f"{job}-{a.seed}"
+    run = root / stem(job, a.seed, a.total)
     if job in ("verify", "oracle", "combine"):
-        run = root / f"{job}-{a.seed}-{a.protocol}-{a.pool}-{a.limit_n or 'all'}"
+        run = root / f"{run.name}-{a.protocol}-{a.pool}-{a.limit_n or 'all'}"
         cmd = [
             "ranker.verification",
             "--checkpoint",
@@ -132,6 +138,8 @@ def command(a, root):
         ]
         if a.baseline:
             cmd += ["--baseline", a.baseline]
+        if a.pool_cache:
+            cmd += ["--pool-cache", a.pool_cache]
         if a.limit_n:
             cmd += ["--limit-n", a.limit_n]
         if job == "oracle":
@@ -146,7 +154,17 @@ def command(a, root):
             raise ValueError("use Vb.pt from this phase2 run")
         if job == "fusion":
             return ["ranker.training", a.init.parent, "--dense", a.dense, *device]
-        return ["eval.phase2", "timing", a.init, a.other, run, *device, *amp, "--dense", a.dense]
+        return [
+            "eval.phase2",
+            "timing",
+            a.init,
+            a.other,
+            root / f"timing-{a.init.parent.name}",
+            *device,
+            *amp,
+            "--dense",
+            a.dense,
+        ]
     init = job != "behavior"
     mode = {"aligned": "anchored", "pilot": "anchored", "prefix": "prefix", "no-anchor": "anchored"}.get(
         job, "ce-eq" if init else "ce"
@@ -192,7 +210,7 @@ def command(a, root):
         if mode == "anchored":
             cmd += [
                 "--anchor-cache",
-                root / f"anchors-{a.seed}.npz",
+                root / (stem("anchors", a.seed, a.total) + ".npz"),
                 "--anchor-weight",
                 0 if job == "no-anchor" else 0.1,
             ]
@@ -218,7 +236,7 @@ def check_inputs(root, a, state):
     artifacts = {k: v for row in successful for k, v in row.get("artifacts", {}).items()}
 
     def require(name, path, seed=None):
-        name = f"{name}-{a.seed if seed is None else seed}.pt"
+        name = stem(name, a.seed if seed is None else seed, a.total) + ".pt"
         if path is None or path.resolve() != root / name or artifacts.get(name) != file_hash(path):
             raise ValueError("missing or changed upstream checkpoint " + name)
 
@@ -238,7 +256,7 @@ def check_inputs(root, a, state):
     elif a.job in ("verify", "oracle") or STAGE[a.job] == 3:
         require(base, a.init)
     if STAGE[a.job] == 3 and a.job not in ("anchors", "pilot"):
-        require("pilot", root / "pilot-42.pt", 42)
+        require("pilot", root / (stem("pilot", 42, a.total) + ".pt"), 42)
     if a.job in ("fusion", "timing"):
         name = a.init.resolve().relative_to(root).as_posix()
         if artifacts.get(name) != file_hash(a.init):
@@ -269,6 +287,10 @@ def execute(a):
             ]
             if stage >= 4 or not required[stage] <= done:
                 raise PermissionError("incomplete stage")
+            if stage == 1 and "verify" not in done:
+                if not a.oracle_stop or not a.oracle_stop.strip():
+                    raise PermissionError("verify first or give --oracle-stop REASON")
+                state["oracle_stop"] = a.oracle_stop.strip()
             if stage == 0:
                 reports = [
                     json.loads((root / f"{k}-42.probe_12000.json").read_text("utf8"))
@@ -284,6 +306,8 @@ def execute(a):
             return
         e = json.loads(a.evidence.read_text("utf8")) if a.evidence else {}
         gate(a.job, a.seed, state["completed"], e)
+        if "oracle_stop" in state and a.job in ("combine", "fusion", "timing"):
+            raise PermissionError("verifier stopped after oracle")
         if a.total == 16000 and not (e.get("last_delta", 0) > 0.0005 and e.get("last_lower", 0) > 0):
             raise PermissionError("no paired evidence to extend")
         a.ratio = state.get("ratio", 1.0)
@@ -294,6 +318,8 @@ def execute(a):
         if None in cmd:
             raise ValueError("missing input")
         cmd = list(map(str, cmd))
+        if a.job == "p3-eval":
+            cmd += ["--expected-reference", state[f"p3-{a.seed}"], "--expected-start", str(a.total)]
         inputs = {str(p): file_hash(p) for p in map(Path, cmd) if p.is_file()}
         if any(r["cmd"] == cmd for r in state["runs"]):
             raise PermissionError("job already registered")
@@ -364,6 +390,8 @@ def main(argv=None):
     p.add_argument("--seed", type=int, choices=SEEDS, default=42)
     p.add_argument("--pool", choices=("C100", "C+", "Cfull"), default="Cfull")
     p.add_argument("--limit-n", type=int, choices=(100, 200))
+    p.add_argument("--oracle-stop", help="reason for closing stage 1 without verifier training")
+    p.add_argument("--pool-cache", type=Path, help="optional reusable local phase2 pool directory")
     p.add_argument("--protocol", choices=("temporal", "concurrent"), default="temporal")
     p.add_argument("--total", type=int, choices=(12000, 16000), default=12000)
     for key in ("init", "other", "dense", "baseline", "evidence"):

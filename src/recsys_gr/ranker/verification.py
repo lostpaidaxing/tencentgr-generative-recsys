@@ -3,27 +3,38 @@
 import argparse
 import hashlib
 import json
+import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from recsys_gr.data.common import arr, read
+from recsys_gr.data.common import arr, hasher, read
 from recsys_gr.eval.metrics import pool_oracle, retrieval
 from recsys_gr.eval.summarize_suite import verifier_contrasts
-from recsys_gr.generative.probe import development_rows
 from recsys_gr.generative.search import (
-    _cached_pool,
     _rank_pool,
     beam,
     expand_scored,
     recent_states,
     trace_stats,
     user_mean,
+    verifier_pool,
 )
 
-from .cache import digest, file_hash, labels, load_cache, phase2_requests, save_cache
+from .cache import (
+    cohort_binding,
+    digest,
+    file_hash,
+    labels,
+    load_cache,
+    phase2_requests,
+    request_columns,
+    save_cache,
+)
 from .export import Gen
+from .pool_cache import FIELDS, IDS, PoolCache
 from .verifier import FrozenVerifier, MatchedDIN, from_pool, set_mass_loss, time_split
 
 
@@ -57,45 +68,44 @@ class Source:
             raise ValueError("generator changed")
 
     @torch.no_grad()
-    def decode(self, h, skip_beam=False):
+    def decode(self, h):
+        """Timing-only W100 stage. Training and cache generation use verifier_pool."""
         g = self.gen
         anchor = h["valid"].sum(1) - 1
         with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.bf16):
             states = g.model.encode_states(**h)
-            trace = (
-                None
-                if skip_beam
-                else beam(g.model, g.model.memory(states, h["valid"]), anchor, g.trie, 100)
-            )
+            trace = beam(g.model, g.model.memory(states, h["valid"]), anchor, g.trie, 100)
         return recent_states(states, h["valid"], anchor), user_mean(h, anchor), trace
 
     @torch.no_grad()
-    def expand(self, decoded, pool="Cfull", cached=None, limit=None):
+    def expand(self, decoded):
         states, user, trace = decoded
         g = self.gen
-        if pool not in ("C100", "C+", "Cfull") or (pool == "Cfull" and cached is not None):
-            raise ValueError("pool mismatch")
-        if cached is None:
-            expanded = expand_scored(g.trie, *trace[-1], user, g.content)
-            items = _rank_pool(expanded, 100 if pool != "Cfull" else None)
-            if pool == "C+":
-                cached = {**items, "scores": items["joint"]}
-        if cached is not None:
-            items = _cached_pool(g.trie, cached, user, g.content, pool)
-        return (
-            states["query"],
-            states["history"],
-            states["history_mask"],
-            user,
-            *(
-                items[k][:, :limit]
-                for k in ("slots", "joint", "path_logp", "leaf_size", "cosine", "leaf_id")
-            ),
-        )
+        pool = {**states, **_rank_pool(expand_scored(g.trie, *trace[-1], user, g.content))}
+        return tuple(pool[k] for k in FIELDS)
+
+    @torch.no_grad()
+    def pool(self, h, config, cached=None):
+        g = self.gen
+        with torch.autocast(self.device.type, dtype=torch.bfloat16, enabled=self.bf16):
+            result = verifier_pool(
+                g.model,
+                h,
+                h["valid"].sum(1) - 1,
+                g.trie,
+                g.content,
+                pool=config["pool"],
+                cached=cached,
+                return_trace=cached is None,
+            )
+        data, trace = result if cached is None else (result, None)
+        return tuple(
+            data[k] if i < 3 else data[k][:, : config["limit_n"]] for i, k in enumerate(FIELDS)
+        ), trace
 
     @torch.no_grad()
     def features(self, packed):
-        query, h, mask, _, slots, joint, path, size, cosine, leaf_id = packed
+        query, h, mask, valid, slots, joint, path, size, cosine, leaf_id = packed
         pool = {
             "query": query,
             "history": h,
@@ -106,7 +116,7 @@ class Source:
             "leaf_size": size,
             "cosine": cosine,
             "leaf_id": leaf_id,
-            "valid": slots >= 0,
+            "valid": valid,
         }
         return from_pool(pool, self.gen.model, self.codes, self.gen.content, self.behavior, check=False)
 
@@ -145,14 +155,15 @@ def update(model, opt, source, parts):
 class Cohort:
     """Materialize frozen states once on CPU. Keep only supervised rows for fitting."""
 
-    def __init__(self, source, split, config, limit=0, batch=64, baseline=None):
+    def __init__(self, source, split, config, limit=0, batch=64, baseline=None, pool_cache=None):
         q, y = phase2_requests(split, limit, config)
         if not len(q):
             raise ValueError("empty temporal cohort")
         self.q, self.split, self.config = q, split, config
         self.y = labels(q, y, source.n)
+        self.identity = cohort_binding(q, split)
         self.uid = arr("uid")[q[:, 0]]
-        self.dev = np.isin(q[:, 0], development_rows(0)[0][:, 0])
+        self.dev = hasher("phase2-development-v1", self.uid).astype(bool)
         self.gold = np.full((len(q), q[:, 3].max()), -1, "i4")
         rows = np.repeat(np.arange(len(q)), q[:, 3])
         self.gold[rows, np.arange(len(rows)) - np.repeat(q[:, 3].cumsum() - q[:, 3], q[:, 3])] = self.y
@@ -163,11 +174,31 @@ class Cohort:
         self.lengths = np.empty(len(q), dtype="i4")
         self.trace = {}
         cache = None
-        if baseline is not None and config["pool"] != "Cfull":
+        cached_input = baseline is not None and config["pool"] != "Cfull"
+        store = None
+        if pool_cache is not None:
+            metadata = {
+                **config,
+                "generator": source.sha,
+                "sid": digest(source.gen.data.sid),
+                "catalog": digest(source.gen.data.catalog[: source.n]),
+                "trie": source.gen.data.trie_hash,
+                "width": 100,
+                "amp": config["amp"],
+                "batch": batch,
+                "baseline": file_hash(Path(baseline) / f"gen_{split}.npz") if cached_input else None,
+            }
+            store = PoolCache(pool_cache, split, q, metadata)
+        replay = store is not None and store.reuse
+        if replay:
+            self.storage = store.tensors()
+            self.trace = store.trace
+        elif cached_input:
             full, _, cache, m = load_cache(Path(baseline) / f"gen_{split}.npz", split, True)
             indices = np.searchsorted(full[:, 1], q[:, 1])
             if (
                 (indices >= len(full)).any()
+                or "phase2" in m
                 or not np.array_equal(full[indices], q)
                 or m["model_hash"] != source.sha
                 or m["trie_hash"] != source.gen.data.trie_hash
@@ -177,19 +208,21 @@ class Cohort:
                 raise ValueError("incompatible C100 cache")
         for i in range(0, len(q), batch):
             ix = slice(i, i + batch)
-            decoded = source.decode(source.gen.prep(q[ix]), cache is not None)
-            saved = (
-                None
-                if cache is None
-                else {
-                    key: torch.as_tensor(cache[key][indices[ix]], device=source.device)
-                    for key in ("slots", "scores", "path_logp", "leaf_size")
-                }
-            )
-            packed = source.expand(decoded, config["pool"], saved, config["limit_n"])
-            if decoded[-1] is not None:
+            if replay:
+                packed = tuple(x[ix] for x in self.storage)
+            else:
+                saved = (
+                    None
+                    if cache is None
+                    else {
+                        key: torch.as_tensor(cache[key][indices[ix]], device=source.device)
+                        for key in ("slots", "scores", "path_logp", "leaf_size")
+                    }
+                )
+                packed, trace = source.pool(source.gen.prep(q[ix]), config, saved)
+            if not replay and trace is not None:
                 flags = trace_stats(
-                    decoded[-1],
+                    trace,
                     {"slots": packed[4], "valid": packed[4] >= 0},
                     torch.as_tensor(self.gold[ix], device=source.device),
                     source.codes,
@@ -205,6 +238,10 @@ class Cohort:
                 self.oracle[k] += report[k]
             pos = ((slots[:, :, None] == self.gold[ix, None, :]) & (slots[:, :, None] >= 0)).any(2)
             self.active.append(report["hits"] & ((slots >= 0) & ~pos).any(1))
+            if store is not None:
+                if not replay:
+                    store.append(packed)
+                continue
             if self.storage is None:
                 self.storage = [
                     torch.empty(
@@ -219,11 +256,17 @@ class Cohort:
         self.active = np.concatenate(self.active)
         self.oracle["rate"] = self.oracle["hits"] / len(q)
         self.trace = {k: int(v) for k, v in self.trace.items()}
+        if store is not None and not replay:
+            store.finish(self.trace)
+            self.storage = store.tensors()
 
     def get(self, idx, device):
         width = max(1, int(self.lengths[idx].max()))
         return tuple(
-            (x[idx] if i < 4 else x[idx, :width]).to(device) for i, x in enumerate(self.storage)
+            (x[idx] if i < 3 else x[idx, :width]).to(
+                device, dtype=torch.long if FIELDS[i] in IDS else x.dtype
+            )
+            for i, x in enumerate(self.storage)
         ), torch.as_tensor(self.gold[idx], device=device)
 
     def batches(self, rows, batch, device):
@@ -231,6 +274,8 @@ class Cohort:
             yield self.get(rows[i : i + batch], device)
 
     def check(self, split):
+        if cohort_binding(self.q, split) != self.identity:
+            raise ValueError("cohort changed after materialization")
         time_split(
             self.q, arr("ts"), self.config["cuts"], split, self.config["protocol"], assert_selected=True
         )
@@ -288,6 +333,8 @@ def export_fusion(root, baseline, source, data, pred, config, batch):
     i = np.searchsorted(q[:, 1], data.q[:, 1])
     if (
         meta["n"] != source.n
+        or "phase2" in meta
+        or (i >= len(q)).any()
         or not np.array_equal(q[i], data.q)
         or meta.get("inference", {}).get("amp") != config["amp"]
     ):
@@ -324,6 +371,15 @@ def export_fusion(root, baseline, source, data, pred, config, batch):
 
 
 def run(args):
+    if args.pool_cache:
+        return _run(args, args.pool_cache)
+    base = Path("work/phase2")
+    base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=base) as scratch:
+        return _run(args, scratch)
+
+
+def _run(args, pool_cache):
     root = Path(args.output).resolve()
     if "phase2" not in root.parts or root.exists() or args.limit < 0 or args.batch < 1:
         raise ValueError("new phase2 output directory and positive batch required")
@@ -340,7 +396,8 @@ def run(args):
     source = Source(args.checkpoint, args.device, args.amp == "bf16")
     root.mkdir(parents=True, exist_ok=False)
     va, vb = (
-        Cohort(source, split, config, args.limit, args.batch, args.baseline) for split in ("va", "vb")
+        Cohort(source, split, config, args.limit, args.batch, args.baseline, pool_cache)
+        for split in ("va", "vb")
     )
     provenance = {
         **config,
@@ -348,14 +405,15 @@ def run(args):
         "sid": digest(source.gen.data.sid),
         "catalog": digest(source.gen.data.catalog[: source.n]),
         "trie": source.gen.data.trie_hash,
-        "development": "SplitMix64 first half of V-B",
+        "development": "phase2-development-v1",
+        "behavior_input": source.gen.data.behavior,
         "vb_seen": True,
     }
     for data in (va, vb):
         provenance[data.split] = {
             "oracle": data.oracle,
             "survival_counts": data.trace or None,
-            "request_hash": digest(data.q),
+            **data.identity,
             "candidates": data.candidate_hash.hexdigest(),
         }
     pop = arr("counts")[2, arr("catalog")[: source.n]]
@@ -374,27 +432,48 @@ def run(args):
             buckets[label] = np.bincount(rows, mask & hit_target, minlength=len(vb.q))
             buckets[label + "_den"] = np.bincount(rows, mask, minlength=len(vb.q))
         np.savez_compressed(
-            root / f"{name}.npz", uid=vb.uid, end=vb.q[:, 1], value=hits, seed=args.seed, **buckets
+            root / f"{name}.npz",
+            **request_columns(vb.q),
+            end=vb.q[:, 1],
+            split="vb",
+            value=hits,
+            seed=args.seed,
+            **buckets,
         )
         results[name] = rates
 
     all_rows = np.arange(len(vb.q))
     evaluate("joint", predict(source, vb, None, all_rows, args.batch))
     for variant in args.models:
-        model, hist = fit(source, va, vb, variant, args.seed, args.epochs, args.micro)
         ckpt = root / f"{variant}.pt"
-        torch.save(
-            {"model": model.state_dict(), "variant": variant, "history": hist, "source": provenance},
-            ckpt,
-        )
+        if args.replay:
+            report = json.loads((args.replay / "verification.json").read_text("utf8"))
+            shutil.copyfile(args.replay / ckpt.name, ckpt)
+            if file_hash(ckpt) != report["metrics"][variant]["weight_hash"]:
+                raise ValueError("verifier weight digest mismatch")
+            state = torch.load(ckpt, map_location="cpu", weights_only=True)
+            if state["source"] != provenance or state["variant"] != variant:
+                raise ValueError("replay inputs differ from training")
+            model = (MatchedDIN() if variant == "DIN" else FrozenVerifier(variant)).to(source.device)
+            model.load_state_dict(state["model"])
+            model.eval()
+            hist = state["history"]
+        else:
+            model, hist = fit(source, va, vb, variant, args.seed, args.epochs, args.micro)
+            torch.save(
+                {"model": model.state_dict(), "variant": variant, "history": hist, "source": provenance},
+                ckpt,
+            )
         pred = predict(source, vb, model, all_rows, args.micro)
         evaluate(variant, pred)
         results[variant]["dev_history"] = hist
+        results[variant]["weight_hash"] = file_hash(ckpt)
         if variant == "Vb":
             if args.baseline is not None:
                 binding = {
                     **config,
                     "variant": variant,
+                    "stacking": "exploratory in-sample V-A, no out-of-fold predictions",
                     "verifier_hash": file_hash(ckpt),
                     "sid_hash": provenance["sid"],
                     "generator_hash": source.sha,
@@ -421,6 +500,12 @@ def parser():
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--baseline", type=Path)
+    p.add_argument(
+        "--replay", type=Path, help="reuse fitted verifier weights from this run without training"
+    )
+    p.add_argument(
+        "--pool-cache", type=Path, help="optional local phase2 pool store, validated on reuse"
+    )
     p.add_argument("--protocol", choices=["temporal", "concurrent"], default="temporal")
     p.add_argument("--pool", choices=["C100", "C+", "Cfull"], default="Cfull")
     p.add_argument("--limit-n", type=int, choices=[100, 200])
