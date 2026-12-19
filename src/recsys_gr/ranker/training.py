@@ -76,6 +76,10 @@ class Replay:
             "width": mb["width"],
             "n": self.n,
         }
+        if "phase2" in ma or "phase2" in mb:
+            if ma.get("phase2") != mb.get("phase2"):
+                raise ValueError("phase2 route protocol mismatch")
+            self.binding.update(phase2=mb["phase2"], verified_hash=mb["version_hash"])
         amp = inference_amp(ma, mb)
         if amp is not None:
             self.binding["amp"] = amp

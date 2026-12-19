@@ -1,0 +1,42 @@
+{
+  "registration_sha256": "5443cb32ebbe87e2c73726d5b2ef44fba1415623374d4dc7c8622475726ef9df",
+  "original_metrics_sha256": "b09968398123deb6ac5f8697083ebb0ff00920c6c7b84600e8ec6ca19276b699",
+  "checks": {
+    "requests": 411372,
+    "models": 31,
+    "oracle": 8,
+    "users": 411372,
+    "targets": 412402,
+    "covered": 104016,
+    "contexts": 2310,
+    "intervals": 179,
+    "available_hashes": 33,
+    "expected_hashes": 33,
+    "predictions_checked": 31
+  },
+  "continuation": {
+    "same_lock": true,
+    "preserved": [
+      "Legacy",
+      "B1",
+      "B2",
+      "G0",
+      "G3",
+      "CE",
+      "Prefix"
+    ],
+    "blocks": 14,
+    "replayed_top100_exact": [
+      "B2",
+      "G0"
+    ],
+    "tuned": false
+  },
+  "bootstrap": {
+    "numpy": "2.2.6",
+    "seed": 42,
+    "draws": 10000,
+    "cluster": "user",
+    "intervals": 179
+  }
+}

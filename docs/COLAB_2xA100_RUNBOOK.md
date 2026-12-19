@@ -34,7 +34,7 @@ foreach ($s in 'fast200k','full') {
 set -euo pipefail
 export SHARE=/mnt/shared/gr
 export PERSIST="$SHARE/run01"
-export JOB=/content/gr
+export JOB="$HOME/gr"
 mkdir -p "$PERSIST" "$JOB"
 cd "$SHARE"
 sha256sum -c full.zip.sha256
@@ -52,7 +52,7 @@ PY
 项目基准为 Python 3.12，依赖版本见 pyproject.toml。保留运行时可用的 CUDA PyTorch。若项目依赖缺失，先在本地高速盘的独立环境中装齐，再跑预检。不要把 Windows CPU 环境复制到 Linux。
 
 ```bash
-cd /content/gr
+cd "$JOB"
 export ROLE=A
 source scripts/colab/runtime.sh
 python -c 'import numpy, numba, scipy, pyarrow, requests, torch, recsys_gr.generative.training, recsys_gr.ranker.training'
@@ -104,13 +104,13 @@ bash scripts/colab/card_a_dense_ranker.sh fusion
 
 检查 vb/suite.md、vb/cases.md、matrix/suite.json、bench.json、pareto.json 和 freeze.json。E1 使用束宽 20、50、100、200，横向比较生成路 HR 与相应整链路延迟。正式压测 batch 1 和 64 各预热 200 次、测量 2,000 次。六类故障覆盖模拟冷用户和注入式超时，未验证真实网络、异步取消或线上 SLA。W=25 的单生成路实测仅 36–38 个有效项。单路合法候选不足 50 时按 -1 保留缺位，不做热榜补位，不能把 -1 作广告索引。
 
-断连后若已有 release.json，fusion 跳过重新拟合并复验权重。冻结完成后禁止原目录再训练。只有正式方案已批准并确认冻结校验通过后，才允许 A 执行下面的独立命令。普通阶段和 smoke 禁用此开关。
+断连后若已有 release.json，fusion 跳过重新拟合并复验权重。冻结完成后禁止在原目录继续训练。建议从干净检出生成分发包，避免将本地工具打包。
 
-```bash
-bash scripts/colab/card_a_dense_ranker.sh final --unlock-final-test
-```
+## 二期验证与终局盲测
 
-编排层以独占创建 test.started 限制同一正式目录的一次性终测。中断也保留标记，先审查中断现场。不得绕开入口直接调用底层模块重复评价。文件标记依赖共享盘的一致性，由单个 A 进程负责。当前本地验收未生成 Test 分数。
+在新的 PERSIST 下使用 `bash scripts/colab/phase2.sh plan` 查看验证阶段。二期阶段入口只接受验证任务，详情见[训练说明](M3_TRAINING.md)。
+
+本次终测使用[统一冻结评测入口](../src/recsys_gr/eval/blind.py)，未单独运行一期的 final 命令。默认只运行 V-B 小样本。正式评测核对注册清单、权重、源文件与审批摘要，在输入目录独占创建标记，输出至全新目录。标记只保护同一份输入目录，跨副本的一次性执行还依赖外部存储与审计约束。已发布的[终测结果](BLIND_TEST.md)可直接复核，无需再次运行盲测。
 
 ## 本地证据与边界
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from recsys_gr.data.common import arr
+from recsys_gr.data.common import arr, read
 
 from .index import flat
 
@@ -15,6 +15,21 @@ SPLITS = {"va": 1, "va_last": 1, "vb": 2, "test": 3}
 
 def digest(x):
     return hashlib.sha256(np.ascontiguousarray(x)).hexdigest()
+
+
+def request_columns(q):
+    """V1 identity keeps absolute end and its event time, never a history feature."""
+    return {"uid": arr("uid")[q[:, 0]], "req_idx": q[:, 1], "ts": arr("ts")[q[:, 1]]}
+
+
+def cohort_binding(q, split):
+    if split not in ("va", "vb") or not len(q) or not (q[:, 4] == SPLITS[split]).all():
+        raise ValueError("expected validation requests")
+    return {
+        "split": split,
+        "request_hash": digest(q),
+        **{k + "_hash": digest(x) for k, x in request_columns(q).items()},
+    }
 
 
 def file_hash(path):
@@ -111,7 +126,13 @@ def save_cache(
     amp=None,
     batch=None,
     device=None,
+    phase2=None,
 ):
+    if phase2 is not None:
+        if Path(path).exists() or "phase2" not in Path(path).resolve().parts:
+            raise PermissionError("new phase2 cache required")
+        if not np.array_equal(phase2_requests(split, len(q), phase2)[0], q):
+            raise ValueError("unbound temporal cohort")
     if not len(q) or not (q[:, 4] == SPLITS[split]).all() or not model_hash:
         raise ValueError("bad split or checkpoint")
     d = {
@@ -121,6 +142,8 @@ def save_cache(
         "scores": np.asarray(scores, "f4"),
         "valid": slots >= 0,
     }
+    if phase2 is not None:
+        d["ts"] = arr("ts")[q[:, 1]]
     if trie_hash:
         d.update(path_logp=np.asarray(path_logp, "f4"), leaf_size=np.asarray(leaf_size, "i4"))
     check_arrays(d, n, len(q), bool(trie_hash))
@@ -135,6 +158,10 @@ def save_cache(
         "request_hash": digest(q),
         "source_hashes": {k: digest(v) for k, v in d.items()},
     }
+    if phase2 is not None:
+        meta["phase2"] = phase2
+        meta["cohort"] = cohort_binding(q, split)
+        meta["version_hash"] = version_hash(meta)
     if amp is not None:
         import torch
 
@@ -163,7 +190,16 @@ def load_cache(path, split, gen=False, unlock_final_test=False):
         if meta["split"] != split or bool(meta["trie_hash"]) != gen:
             raise ValueError("split or route mismatch")
         d = {k: f[k] for k in f.files if k != "meta"}
-    q, y = requests(split, len(d["slots"]), unlock_final_test)
+    if "phase2" in meta:
+        if version_hash(meta) != meta.get("version_hash"):
+            raise ValueError("phase2 cache version")
+        q, y = phase2_requests(split, len(d["slots"]), meta["phase2"])
+        if meta.get("cohort") != cohort_binding(q, split) or not np.array_equal(
+            d.get("ts"), arr("ts")[q[:, 1]]
+        ):
+            raise ValueError("phase2 timestamp or cohort mismatch")
+    else:
+        q, y = requests(split, len(d["slots"]), unlock_final_test)
     n = meta["n"]
     if (
         n not in (200000, 500000)
@@ -176,3 +212,21 @@ def load_cache(path, split, gen=False, unlock_final_test=False):
         raise ValueError("cache version mismatch")
     check_arrays(d, n, len(q), gen)
     return q, y, d, meta
+
+
+def version_hash(meta):
+    keys = ("catalog_hash", "trie_hash", "model_hash", "group", "width", "phase2")
+    return hashlib.sha256(json.dumps({k: meta[k] for k in keys}, sort_keys=True).encode()).hexdigest()
+
+
+def phase2_requests(split, limit, config):
+    from .verifier import time_split
+
+    if split not in ("va", "vb"):
+        raise PermissionError("phase2 is validation only")
+    q, y = requests(split)
+    cuts = read("events")["cuts"]
+    if config["cuts"] != cuts or config["pool"] not in ("C100", "C+", "Cfull"):
+        raise ValueError("phase2 protocol mismatch")
+    keep = time_split(q, arr("ts"), cuts, split, config["protocol"])
+    return q[keep][: limit or None], y

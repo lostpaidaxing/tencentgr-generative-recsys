@@ -110,3 +110,22 @@ M4 通过 load_cache 检查请求行、候选顺序、类型、唯一性、空�
 | 故障注入 | B=4 CPU BF16，精排超时回 RRF，生成超时或空路径回稠密，稠密故障回生成，无历史或双路故障回热榜。W=25 时单生成路径实际为 36–38 个有效项 |
 
 以上均为工程验收，模型仅小步训练。CPU BF16 运行中 PyTorch 提示 RMSNorm 输入与权重的类型不同，自动使用非融合实现。两路 500 步校准和正式检索效果见[云端结果](CLOUD_500K_RESULTS.md)。服务故障注入与延迟仍须按部署环境单独验收。
+
+## 二期可复现实验入口
+
+使用 [phase2 编排](../scripts/colab/phase2.py)的独立目录进行验证。先运行以下命令查看阶段、种子和预算。训练需要一期冻结数据、基线权重和当前的实际费用输入。阶段完成后才可进入下一阶段。启动前的预算检查只约束给定的费用估算。
+
+```bash
+export PYTHONPATH="$PWD/src"
+python scripts/colab/pipeline.py phase2 plan
+python -m recsys_gr.generative.training --help
+python -m recsys_gr.generative.anchors --help
+python -m recsys_gr.ranker.verification --help
+```
+
+1. G0 的 6k 权重通过 `--init` 初始化续训，`--base-step 6000` 核对来源。附加 6k 步是新训练阶段。意外中断时使用同一阶段的断点恢复模式，保留优化器、调度器和随机状态。开发探针记录 6k、7k、9k 和 12k。
+2. G0-B 在两个阶段都传入 `--behavior`。形状为 [批量, 时间, 64] 的协同输入经零初始化投影加入历史特征，输出码表固定。生成器读出最后一个可用锚点的查询和最多 31 个因果历史状态。
+3. `verifier_pool` 按最终束路径键关联叶分数。C100 只保留前 100 个物品，C+ 在已出现的叶内补齐，Cfull 展开全部束路径。跨块评分前在完整池上统计特征，空槽不得作为训练负例。
+4. `--mode anchored` 读取离线参考邻域，核验偏好行、参考权重和码表绑定。邻域由冻结束确定，覆盖同两码及仅同首码的其他合法叶。每对最多 16 个锚点，连同正负例并行评分。推理不运行参考模型。
+
+具体参数与评测分母见[实验报告](PHASE2.md)和[执行记录](../reports/cloud_500k/phase2/jobs.json)。

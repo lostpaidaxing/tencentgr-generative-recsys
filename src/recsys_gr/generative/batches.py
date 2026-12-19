@@ -11,7 +11,7 @@ from ..tokenizer.build import ROOT, digest, tag
 
 
 class Dataset:
-    def __init__(self, n=200000, group="g0", device="cpu"):
+    def __init__(self, n=200000, group="g0", device="cpu", *, behavior=False):
         self.n, self.group, self.device = n, group, device
         (
             self.ptr,
@@ -41,6 +41,11 @@ class Dataset:
                 "targets",
             ),
         )
+        self.behavior = behavior
+        if behavior:
+            self.gate, self.context = arr(f"g_{n}"), arr(f"c_{n}")
+            if self.gate.shape != (n,) or self.context.shape != (n, 64):
+                raise ValueError("behavior must be indexed by catalog slot")
         self.content = arr(f"content_{n}")
         self.sid = np.load(ROOT / f"sid_{tag(n, group)}.npy", allow_pickle=False)
         info = json.loads(Path("reports/tokenizer_sid_report.json").read_text(encoding="utf8"))[str(n)]
@@ -68,10 +73,10 @@ class Dataset:
         ix = start[:, None] + np.minimum(offsets, (ends - start - 1)[:, None])
         rid = np.where(valid, self.rid[ix], 0)
         slot = self.rank[rid]
-        inside = (slot >= 0) & (slot < self.n)
+        inside = valid & (slot >= 0) & (slot < self.n)
         codes = self.sid[np.where(inside, slot, 0)].astype("i4")
         codes[~inside] = -1
-        return {
+        batch = {
             k: self.tensor(v)
             for k, v in {
                 "hist_sid": codes,
@@ -84,6 +89,13 @@ class Dataset:
                 "valid": valid,
             }.items()
         }
+
+        if self.behavior:
+            selected = slot[inside]
+            x = np.zeros((*valid.shape, 64), dtype="f4")
+            x[inside] = self.context[selected].astype("f4") * self.gate[selected, None]
+            batch["behavior"] = self.tensor(x)
+        return batch
 
     def anchors(self, row_ids):
         row_ids = np.asarray(row_ids)

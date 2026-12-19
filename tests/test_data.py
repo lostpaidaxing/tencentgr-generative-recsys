@@ -1,4 +1,5 @@
 import hashlib
+from pathlib import PureWindowsPath
 
 import numpy as np
 import pytest
@@ -179,7 +180,7 @@ def test_g2m_eligibility():
         "mm_emb/emb_85_3584_parquet/a",
         "mm_emb/emb_86_3584_parquet/a",
         "seq/../x",
-        "E:/path",
+        PureWindowsPath("Z:", "/", "example").as_posix(),
     ],
 )
 def test_download_boundary(p):

@@ -25,12 +25,16 @@
 !/docs/MODEL_AND_EVAL_SPEC.md
 !/docs/TOKENIZER_CSID.md
 !/docs/CLOUD_500K_RESULTS.md
+!/docs/PHASE2.md
+!/docs/BLIND_TEST.md
 !/scripts/
 /scripts/*
 !/scripts/colab/
 /scripts/colab/*
 !/scripts/colab/bundle_for_colab.py
 !/scripts/colab/pipeline.py
+!/scripts/colab/phase2.py
+!/scripts/colab/phase2.sh
 !/scripts/colab/runtime.sh
 !/scripts/colab/card_a_dense_ranker.sh
 !/scripts/colab/card_b_gen_dpo.sh

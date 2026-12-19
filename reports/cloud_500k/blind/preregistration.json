@@ -1,0 +1,409 @@
+{
+  "commit": "34c9cbef6fc486e1842104f605ec4c41520470e4",
+  "contract": {
+    "amp": "bf16",
+    "chunk": 64,
+    "contrasts": [
+      [
+        "B1",
+        "Legacy"
+      ],
+      [
+        "B2",
+        "B1"
+      ],
+      [
+        "G3",
+        "G0"
+      ],
+      [
+        "Prefix",
+        "CE"
+      ],
+      [
+        "G0_42",
+        "G0"
+      ],
+      [
+        "V0",
+        "joint"
+      ],
+      [
+        "Vb",
+        "joint"
+      ],
+      [
+        "Vb",
+        "V0"
+      ],
+      [
+        "Vb",
+        "NBV"
+      ],
+      [
+        "MatchedDIN",
+        "Vb"
+      ],
+      [
+        "MatchedDIN",
+        "joint"
+      ],
+      [
+        "within",
+        "joint"
+      ],
+      [
+        "cross",
+        "joint"
+      ],
+      [
+        "Vb",
+        "within"
+      ],
+      [
+        "Vb",
+        "cross"
+      ],
+      [
+        "GB_Vb",
+        "GB_joint"
+      ],
+      [
+        "GB_MatchedDIN",
+        "GB_joint"
+      ],
+      [
+        "GB_Vb",
+        "Vb"
+      ],
+      [
+        "GB_MatchedDIN",
+        "MatchedDIN"
+      ],
+      [
+        "GB_MatchedDIN",
+        "GB_Vb"
+      ],
+      [
+        "Vb",
+        "B2"
+      ],
+      [
+        "MatchedDIN",
+        "B2"
+      ],
+      [
+        "enhanced_din",
+        "base_din"
+      ],
+      [
+        "enhanced_RRF",
+        "base_RRF"
+      ],
+      [
+        "base_linear",
+        "B2"
+      ],
+      [
+        "base_mlp",
+        "B2"
+      ],
+      [
+        "base_din",
+        "B2"
+      ],
+      [
+        "base_RRF",
+        "B2"
+      ],
+      [
+        "enhanced_linear",
+        "B2"
+      ],
+      [
+        "enhanced_mlp",
+        "B2"
+      ],
+      [
+        "enhanced_din",
+        "B2"
+      ],
+      [
+        "enhanced_RRF",
+        "B2"
+      ],
+      [
+        "base_din",
+        "base_RRF"
+      ],
+      [
+        "enhanced_din",
+        "enhanced_RRF"
+      ]
+    ],
+    "covered": 104016,
+    "cuts": [
+      1747554093,
+      1747809424
+    ],
+    "dense_batch": 256,
+    "exposure": "generator path gaps, common G0/G3 separable same-second 30min, ties half, macro context",
+    "fusion_batch": 128,
+    "generation_batch": 64,
+    "modes": [
+      "within",
+      "cross"
+    ],
+    "n": 500000,
+    "oracle": "C100 sorted joint, C+ its complete leaves, Cfull all W100 leaves",
+    "pools": {
+      "G0_42": [
+        "NBV",
+        "V0",
+        "Vb",
+        "MatchedDIN"
+      ],
+      "GB_42": [
+        "GB_Vb",
+        "GB_MatchedDIN"
+      ]
+    },
+    "primary": "GB minus G0 at 12000, seeds 42/123/2026, equal seed means per user, HR50",
+    "protocol": "frozen temporal verifier trained before Tv; base M4 full VA; enhanced M4 early VA",
+    "requests": 411372,
+    "rrf_dense": {
+      "base": 0.8,
+      "enhanced": 0.5
+    },
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "statistics": "paired whole users, 10000 draws seed 42, out-of-catalog included; target head 51+, mid 4-50",
+    "targets": 412402,
+    "temperature": 0.1,
+    "transition": "prior click group to target, distinct other users before T1",
+    "tv": 1747681758,
+    "width": 100
+  },
+  "fixed_selection": true,
+  "group_steps": {
+    "CE/Prefix": 7000,
+    "G0/GB seeds": 12000,
+    "Legacy/B1/B2/G0/G3": 6000
+  },
+  "hardware": "A100",
+  "timing": "Test ts >= T2, one final eligible click group per user",
+  "tie_policy": "rank_leaves torch.topk for direct routes; joint then slot ascending for expanded pools; stable merge for fusion",
+  "primary_test": "two-sided paired user bootstrap, report all intervals; no tuning",
+  "secondary": "all remaining contrasts exploratory, no familywise correction",
+  "schema": 1,
+  "source_files": {
+    "pyproject.toml": "420665e1fb24ef43a17e444bd110a28cf9303066dcd86e3c155b9ad3682884a2",
+    "scripts/colab/bundle_for_colab.py": "d21f3701d4b55aee859ce5998d5435cff33ea61ff03191d4bc58246cedbdbb92",
+    "scripts/colab/card_a_dense_ranker.sh": "d4993fabf870ceb19299f4482c0bc34b79f8f5f5120f46bdf4e68806a4640ac2",
+    "scripts/colab/card_b_gen_dpo.sh": "d78f681918ebb180c7529fdf1cac4ddbbe36edae7aa017cb953a61b5f668e93d",
+    "scripts/colab/phase2.py": "6a455b151af9070d4b66ecda768eee7d2f3af3ba72e5885731c7ef923ba50a88",
+    "scripts/colab/phase2.sh": "5719d2f44102a723d6a80d407ef69f80c407189faa0d18acd822d0c18c12b898",
+    "scripts/colab/pipeline.py": "d3ceb1742b57882875b9024bd67989234b61e8d654e6028ac772227e286e95cd",
+    "scripts/colab/runtime.sh": "540acaf535c74e98eec0e48b0b0e230b8f6adc95596f9f3f075eb014336e6379",
+    "src/recsys_gr/__init__.py": "923b695f249e8e82ed67f5e7fc13500a64193b6ae42ae70d7dddc342a9d00038",
+    "src/recsys_gr/amazon.py": "1a28d023e418418c2195ef15421b956552e39e0a2a8e6bb9cfb2196d2ffd5f2e",
+    "src/recsys_gr/data/__init__.py": "034a60cb20653b51f968b636b3ef6461afd616a9ee087b12a463d7bd2931e665",
+    "src/recsys_gr/data/__main__.py": "099540a8ffcdd8d87ca45d9b280a71982e99015bdc1f0940209b636ecfc9bfad",
+    "src/recsys_gr/data/audit.py": "4b119b001ad6db6154868b8c46707a7d35c2698da096b9f69c72a4dfa0c62dd6",
+    "src/recsys_gr/data/calibrate.py": "ba9e3fcf73020bc8bce7ddcf46e224031ef38289437ec04729dd1c9fdbc199b1",
+    "src/recsys_gr/data/cold_start.py": "fcf3efd5178f61f47ee5ce72a699090e367ca78012fd55736f3ab8b695f918ca",
+    "src/recsys_gr/data/common.py": "5ac3a34b15988f9757b81d235b27cf67f2ddcabc3c02748711dc429265240e98",
+    "src/recsys_gr/data/creatives.py": "f49c43079c54666ae7f12458e0ac64431baec5e9217a2041b636f98358385a17",
+    "src/recsys_gr/data/csid.py": "3bf1c0430ddacb6ba011637fc5e38432a6c4d3af92a34d256fd914db2d3f8dbc",
+    "src/recsys_gr/data/diagnostics.py": "ee14538b63f91d99f9d17e36981a66df5d0d44e318e43425764de03899164c39",
+    "src/recsys_gr/data/download.py": "b0a0b0ccacb8569f6600c67a55e3765bf16c1f03b06156cc4c0c18c64a1d6b35",
+    "src/recsys_gr/data/embeddings.py": "4743b598af5b7b27200c6179c4762313746486d2f08e8c8abd94b4016dc6ee7a",
+    "src/recsys_gr/data/events.py": "9a41ec4aa08551ef037016d5f133dec85a7b22ab881e4712a16272c38cb1af54",
+    "src/recsys_gr/data/preferences.py": "923239bf7b7957e8951d2821d000146146766d664ffbd058b37e279dd059e90a",
+    "src/recsys_gr/data/reader.py": "73f2c2be95afbe31d5e092fb243e7ae6a9495d9a734c89545a2e396e058736ab",
+    "src/recsys_gr/data/samples.py": "6c99dddfaf61a1a39477094c04a6d0beadcdb90984fe96425239e4e99a168cb9",
+    "src/recsys_gr/data/timeline.py": "9a3651b286ace5dbfbf8753f36653d143bcd6d648c7fd436ca08235b18513211",
+    "src/recsys_gr/data/verify.py": "cda7db85b39f8599a74ad7413c7ccc413963e04583dc2b803ba74efc42d820b5",
+    "src/recsys_gr/dense/__init__.py": "fa375111a3b5bc4cdecdaa75bdf5561d930e2ce1ef934a28e3eab7262d7a2c15",
+    "src/recsys_gr/dense/baselines_b0.py": "09493b3aa80429afb1c39c9291203d5873792276275bc54ad132eb7eb7a3c4b1",
+    "src/recsys_gr/dense/loss.py": "24ec3ed556a0c9c1e00147634c397bf0d848400eb4ec9ae55312599ebe3a902a",
+    "src/recsys_gr/dense/model.py": "69499b0d838d4aaf0cfdfcf126de69b87f0015b1e6f8ce3bfe4596f98e57bf2c",
+    "src/recsys_gr/dense/training.py": "9b940e59414b780c752a9e9bb5dbebca72ae39200151d42684cf60a22d349764",
+    "src/recsys_gr/dense/validation.py": "03cb513cc4a697ee2d68218997e42c6b3eccf1c1c31a3ee0b224498a0346296b",
+    "src/recsys_gr/eval/__init__.py": "0c0985b76cb62dd5a8b7e9d99959fa0664a03dd957b2c780af650a2721f74a5e",
+    "src/recsys_gr/eval/blind.py": "fd71e848de2f82d928d7d7fa330135274bb49d481688247b996ffe81ff2b2788",
+    "src/recsys_gr/eval/blind_metrics.py": "eb2631361a947bc7e11797e839cb5f8cf80b5a0cb75bad9e33e8e4d1a46c44ea",
+    "src/recsys_gr/eval/case_cards.py": "cdb5ecd649e0f881369dce42a15fdcb38d6c8112332e91565485ed1aa3ee4538",
+    "src/recsys_gr/eval/metrics.py": "d46d869b895e83a951939dec99037d67d51b56e32d2d1ac0e85b3c0235151dcb",
+    "src/recsys_gr/eval/phase2.py": "ec6c3c5c76057b9d086d938c385de3b8d3a333c9ce53f9e8246eb2092c9901ab",
+    "src/recsys_gr/eval/serving_bench.py": "f5ed95f64c03d1247881b669aeed4f06d2f237015ec589e0d30f007e2974cc75",
+    "src/recsys_gr/eval/summarize_suite.py": "1298ebf5f0515e281a98f5e4b37b38a23a6b86c0bfbe94aa68f632f2c09b48ad",
+    "src/recsys_gr/generative/__init__.py": "18b5a8183ced2a41b57ee29f33dfd010840d9a1f5961948bc0a43828d3855393",
+    "src/recsys_gr/generative/accept.py": "9d4bca944be36f5bab809185a9878b13a1bfe5c5e3b04d2366ab32f6b7b768b4",
+    "src/recsys_gr/generative/anchors.py": "3a51900562797eaa0ba21e4a734d84949614c4acd2c19b0d9b9a940accfa40b4",
+    "src/recsys_gr/generative/batches.py": "43e436e93d93970c74232eb1670f81c7a9c2384d404c6746d420b93d8debdde3",
+    "src/recsys_gr/generative/export.py": "cf834505f82997e922451dd5d58f24cd0bb5f0c1e9ce2d6fff5554534a455b51",
+    "src/recsys_gr/generative/golden.py": "61f616f1f71eb94762e85f2f3080f45ac7e66c8d51f4f616570a342d422a36b7",
+    "src/recsys_gr/generative/hard.py": "cfbb3d27da61ffc268c77ca5bc7509004277dfab9a5c250ac99e086e821c990d",
+    "src/recsys_gr/generative/legacy.py": "2cc7138f8fd0a9ffa809cf708220f68e74e26d133356ca7392934b529d550d39",
+    "src/recsys_gr/generative/matrix.py": "586a1bc4ea5ac35a68e19d5cf5c89b3128532ea49045a5170256eba989552f71",
+    "src/recsys_gr/generative/model.py": "aaba8abe76148e393bda209a289d248526bef5baadf22f6fba0410f1522e7d2f",
+    "src/recsys_gr/generative/objective.py": "7efa7567b4307eb04823f4252e98c58dbd2c16b67a59f170386c6f71f393dda3",
+    "src/recsys_gr/generative/overfit.py": "4eb2f00a51ac34bbfdac92c3e03034cd55fd07972b91ab9cc0102e0ca0c95248",
+    "src/recsys_gr/generative/probe.py": "701dd32eb53c401cbf863a000d805797129ca0c04a5a5d38727dae04dacc81fa",
+    "src/recsys_gr/generative/replay.py": "d64381c4aa4f869b0b612702fac4969daefc02bc6d27d3e31d0581a79dd7f6ca",
+    "src/recsys_gr/generative/search.py": "07f3c6a86883402c2967617f822a2b0f08bc3572be2af0f6f891817326c861f5",
+    "src/recsys_gr/generative/training.py": "698d74fb87696005a1af1c2d03fdb02d1c92e4977665f384910cf6129f0da575",
+    "src/recsys_gr/ranker/__init__.py": "b20fe1086bd207e4d7cab7ca95baa5598028a930c489bde459fabc0f8ae281d9",
+    "src/recsys_gr/ranker/cache.py": "d67d87a1a0a5d6b6a362a42bc4b5f2b44ddf54be52f95f3cbfd98ca619f3e024",
+    "src/recsys_gr/ranker/export.py": "36f0668d383d39db441e4b291a6a36f442da99ea36bd7d8d6c4508f4a9143f88",
+    "src/recsys_gr/ranker/index.py": "42fbe06793fbb13b829a587e717d1215cd4287984036ce9610cf78308763fc14",
+    "src/recsys_gr/ranker/model.py": "7f99addccd5401f502eeeb6a713fcfd8cb104a9d610d2479747c7b7febe23a1f",
+    "src/recsys_gr/ranker/pool_cache.py": "2c5d0b495584832645aea3909e89cfe5d39e8872846cab6d9fcc4c60ce70b70d",
+    "src/recsys_gr/ranker/training.py": "6ba45aa78ef233aa9856bae4a2edafcb7977a2ec6df5983b636c9e3ade3ba12b",
+    "src/recsys_gr/ranker/verification.py": "eb2f2a877e701b2d3bb28f364a933b8e10cd526197a5a8960d26f2a13d2e08ab",
+    "src/recsys_gr/ranker/verifier.py": "37b97a17890da1b2e6697c48af3c8421c0191ee9940c1b9d45fe2db135dd8358",
+    "src/recsys_gr/snapshot.py": "34120ba2a092059287cb7c71714390b5fde387e3c966219faa78eb5c81537c65",
+    "src/recsys_gr/tokenizer/__init__.py": "6c25477917ff3543d8a199206dc1cce128b520a2028702c96e38d1b94c4e228e",
+    "src/recsys_gr/tokenizer/balanced.py": "37524597715555da25acaa35635d38387a87674e9acf0f739a9a061ab862c2d7",
+    "src/recsys_gr/tokenizer/build.py": "1570205cabfb32c49663e2b901ac28f54b988337c8e002e0a4db63ac498ccf03",
+    "src/recsys_gr/tokenizer/compare.py": "cc4f21226cf6191fe33f2db1da7324217084f4bc69886355e2e295d9d9f3afeb",
+    "src/recsys_gr/tokenizer/diagnostics.py": "0a05e6cff5f5c617005ce342ba7a6829eb008006f9bb3bba8798ba4543d88c64",
+    "src/recsys_gr/tokenizer/ema.py": "feabdc33b9109d6443737a45f4530261dd3239b6ee7b2c860f0861fb2aa9ab7e",
+    "src/recsys_gr/tokenizer/report.py": "93a72db53c0ef01b4c6ba9a55e0d3caa06cfeabca99e8939a9164967ab54f7c2",
+    "src/recsys_gr/tokenizer/trie.py": "d7ecf25295746e3b58946233e538e335a13b315f135426ef849959281282ca6e"
+  },
+  "catalog": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+  "exclusions": "none beyond frozen D1 eligibility; GAUC only for the ten raw generators",
+  "original_manifest_sha256": "5443cb32ebbe87e2c73726d5b2ef44fba1415623374d4dc7c8622475726ef9df",
+  "weights": {
+    "B1": {
+      "sha256": "88a01f5acb88f2dc9b2d1d6ea1395b6bf4829b4a61e355cfc15dd6d6bb16031e",
+      "original_sha256": "60d1f3361f6410c7f7710dc6a5ca3cf28ae9eaa30177758463907ce3b071ba57",
+      "bytes": 150950986
+    },
+    "B2": {
+      "sha256": "4270ce3e6bb142ebac5af296b2ce00ddd66d7ae505b5e0d76b408ee001d0158d",
+      "original_sha256": "c815506b733c484a802b13529bc8168fbbcc990036ea116aa2a3c1047e5726a5",
+      "bytes": 151016522
+    },
+    "CE": {
+      "sha256": "a123e3bbc92ae123cd45a48cd234288508efe17704d1964cec78e39a627dbd87",
+      "original_sha256": "5f96868b2acb842be82120bf65bb8f83bb0f47edaea60495d0319a814417b1d9",
+      "bytes": 17267464
+    },
+    "G0": {
+      "sha256": "d249d7f1d10b5d54ed28ffdb729b257a11e8005d287767995cb8aa7fcc266d7c",
+      "original_sha256": "a75e94faeb0647134f742f3dd60311fca13a4e3d9550239b49a6a6ca6d27dfac",
+      "bytes": 17267400
+    },
+    "G0_123": {
+      "sha256": "deaf7de1d144e06eecb44596989dfe084702e9eb05897c2600faa82dfa2555ab",
+      "original_sha256": "46ae5eb0cea2e945ed66de15b0c1cbb2b525557f2884c2af2b9f44feb76b9cdf",
+      "bytes": 17333573
+    },
+    "G0_2026": {
+      "sha256": "e8a8b3bdc6482429a7db9dff10140d30f5c2eb6f752616fe14216224c0be4dc5",
+      "original_sha256": "6535a4e2d1450846f4661aa176366d5521de0d78a755fdaebb8793ac9c53bfb3",
+      "bytes": 17333637
+    },
+    "G0_42": {
+      "sha256": "f3eefe203b8857fe15c3ad7099e3d38a4d07d6006f844ebec08e5743a064605e",
+      "original_sha256": "26a7fd5e82155129a31b6d76d51a6ff3299418751264d341de834184069f083c",
+      "bytes": 17333573
+    },
+    "G3": {
+      "sha256": "8e011c94197abb3e19e0f5f9d4e07eb9de1e265edec0da83bcb0e7569bb2bcca",
+      "original_sha256": "5811f0f387d270c2b3fcead70daf5fc83e8f06dd2cd5e52fb4c78821af8de32a",
+      "bytes": 17267400
+    },
+    "GB_123": {
+      "sha256": "9db1eacfdfa1704f22cd048afc65e99d48613db2ecf240aae2b8b7d275234866",
+      "original_sha256": "77f7fa897b6a7d263f8b611b2e5fa21151640067aa3888d383e965fa6d767bc3",
+      "bytes": 17333637
+    },
+    "GB_2026": {
+      "sha256": "8878d2c418b447ad7949f4b972d43e15d8ddbf940669704bd9c691a044cd8687",
+      "original_sha256": "d84bb57709f6c633e26e16c7f9bb3d987c9534a04c55861805bf984d756d590a",
+      "bytes": 17333637
+    },
+    "GB_42": {
+      "sha256": "86621af3281ddb291c7bf82f9b7161c7b2f3d96221f92b58122a51e4c7cc899c",
+      "original_sha256": "34e6709bec69174b10c6d0ff5629fc712cac6eb70561c0a076d7cb15d08e44eb",
+      "bytes": 17333637
+    },
+    "GB_MatchedDIN": {
+      "sha256": "f114b97685421f64633ca17eec6fe53b8e67678e9ab24f05b558074da6746809",
+      "original_sha256": "f114b97685421f64633ca17eec6fe53b8e67678e9ab24f05b558074da6746809",
+      "bytes": 2057158
+    },
+    "GB_Vb": {
+      "sha256": "0158db227e673ad34aa9f3e64e2ae633f042d9bc1a6bf25d726c666b2ea825f3",
+      "original_sha256": "0158db227e673ad34aa9f3e64e2ae633f042d9bc1a6bf25d726c666b2ea825f3",
+      "bytes": 2068973
+    },
+    "Legacy": {
+      "sha256": "0bc99c196b60d97c921b65d16b1a04b74feaa6696ddcec0255b503e5d0f71faa",
+      "original_sha256": "891c4fdfb9247a0ec150be47e7e9b1c4446877b36d5cce2370ee0faa9e996f63",
+      "bytes": 152080433
+    },
+    "MatchedDIN": {
+      "sha256": "13b93a4243a78b0fcdae279d75f218316fed83989bbead1c9133428183544bc7",
+      "original_sha256": "13b93a4243a78b0fcdae279d75f218316fed83989bbead1c9133428183544bc7",
+      "bytes": 2057158
+    },
+    "NBV": {
+      "sha256": "e80f80e74fb2d67147e7165d63aa54493c4f80c676b199942705f6d54f1dc439",
+      "original_sha256": "e80f80e74fb2d67147e7165d63aa54493c4f80c676b199942705f6d54f1dc439",
+      "bytes": 1973316
+    },
+    "Prefix": {
+      "sha256": "48e0e23f882b22dbf5f36bbca3624e66c738b691227b0da2fd1532f3dc1fbbb8",
+      "original_sha256": "b912527e9c23f78b7f0c45d051e4b5ddde738aa5bc57ed4a6b9abf6fe9194613",
+      "bytes": 17267464
+    },
+    "V0": {
+      "sha256": "a4ead65789b3ad8ce942f868e2814b6bb25074988cb5117e0c962e6ec8fddde6",
+      "original_sha256": "a4ead65789b3ad8ce942f868e2814b6bb25074988cb5117e0c962e6ec8fddde6",
+      "bytes": 2068973
+    },
+    "Vb": {
+      "sha256": "f4e9c3395cb1114ed3bb804e0cee50b3ced8eddeef027de05f2a220383d06ae5",
+      "original_sha256": "f4e9c3395cb1114ed3bb804e0cee50b3ced8eddeef027de05f2a220383d06ae5",
+      "bytes": 2068973
+    },
+    "base_din": {
+      "sha256": "3ab1c53804426b8bda4b386558c44f41b655fecb25202b142ce4dc4f1afdde3b",
+      "original_sha256": "3ab1c53804426b8bda4b386558c44f41b655fecb25202b142ce4dc4f1afdde3b",
+      "bytes": 2711765
+    },
+    "base_linear": {
+      "sha256": "44fb91769a9bab6fc663bf3330048243f19cd656c6f82225e1e6a3493faf772f",
+      "original_sha256": "44fb91769a9bab6fc663bf3330048243f19cd656c6f82225e1e6a3493faf772f",
+      "bytes": 3534
+    },
+    "base_mlp": {
+      "sha256": "15ef62594f0aadf889fab9feb1b743cb19e684ee0e992756365f35ba2d677bba",
+      "original_sha256": "15ef62594f0aadf889fab9feb1b743cb19e684ee0e992756365f35ba2d677bba",
+      "bytes": 8477
+    },
+    "enhanced_din": {
+      "sha256": "5ff8e5c92d370071d8a547389f550f4ace73259d9b053ecfa48eabf3d965472d",
+      "original_sha256": "5ff8e5c92d370071d8a547389f550f4ace73259d9b053ecfa48eabf3d965472d",
+      "bytes": 2712469
+    },
+    "enhanced_linear": {
+      "sha256": "2fb9f9d9fd3ca94e5dd3b7bd152cfd125a0515cd5538075aea66529a2aad0da4",
+      "original_sha256": "2fb9f9d9fd3ca94e5dd3b7bd152cfd125a0515cd5538075aea66529a2aad0da4",
+      "bytes": 4110
+    },
+    "enhanced_mlp": {
+      "sha256": "39600a155708d52ba7757f0c177204c9f690ffcccd33e3b22086d016450c9828",
+      "original_sha256": "39600a155708d52ba7757f0c177204c9f690ffcccd33e3b22086d016450c9828",
+      "bytes": 9053
+    }
+  }
+}

@@ -374,6 +374,13 @@ def final(root, args):
 
 
 def main():
+    if sys.argv[1:2] == ["phase2"]:
+        if __package__:
+            from .phase2 import main as phase2_main
+        else:
+            from phase2 import main as phase2_main
+
+        return phase2_main(sys.argv[2:])
     p = argparse.ArgumentParser()
     p.add_argument("role", choices=["A", "B"])
     p.add_argument("phase", choices=["plan", "calibrate", "lock", "train", "fusion", "final"])

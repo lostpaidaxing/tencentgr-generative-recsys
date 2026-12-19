@@ -43,6 +43,13 @@ class Block(nn.Module):
         return x + self.down(F.silu(gate) * value)
 
 
+class BehaviorProjection(nn.Linear):
+    """A zero residual, with no random draw even during construction."""
+
+    def reset_parameters(self):
+        nn.init.zeros_(self.weight)
+
+
 class Generator(nn.Module):
     """History [B,L], anchor [B,A] inclusive, prefix [B,A,T] for T=0,1,2."""
 
@@ -68,7 +75,27 @@ class Generator(nn.Module):
         self.blocks = nn.ModuleList([Block(d, heads, inner) for _ in range(2)])
         self.output = nn.Sequential(nn.RMSNorm(d), nn.Linear(d, k, bias=False))
 
-    def encode(self, hist_sid, content, item_cat, has_text, act, log_dt_bucket, ts, valid):
+        self.behavior_proj = BehaviorProjection(64, d, bias=False)
+
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        # The sole missing key allowed when importing a frozen first-stage checkpoint.
+        if "behavior_proj.weight" not in state_dict:
+            state_dict = dict(
+                state_dict, **{"behavior_proj.weight": torch.zeros_like(self.behavior_proj.weight)}
+            )
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
+    def encode(
+        self, hist_sid, content, item_cat, has_text, act, log_dt_bucket, ts, valid, behavior=None
+    ):
+        states = self.encode_states(
+            hist_sid, content, item_cat, has_text, act, log_dt_bucket, ts, valid, behavior
+        )
+        return self.memory(states, valid.bool())
+
+    def encode_states(
+        self, hist_sid, content, item_cat, has_text, act, log_dt_bucket, ts, valid, behavior=None
+    ):
         codes = hist_sid.long()
         index = torch.where((codes < 0) | (codes >= self.k), 3 * self.k, codes + self.levels * self.k)
         key = (item_cat.long() * 2654435761) ^ ((self.fields + 1) * 2246822519)
@@ -89,8 +116,10 @@ class Generator(nn.Module):
             )
         )
         valid = valid.bool()
-        h = self.encoder(x, ts, valid)
-        return self.memory(h, valid)
+        if behavior is None:
+            behavior = x.new_zeros((*x.shape[:2], 64))
+        x = x + self.behavior_proj(behavior.float().masked_fill(~valid[..., None], 0))
+        return self.encoder(x, ts, valid)
 
     def memory(self, h, valid):
         b, l = h.shape[:2]
