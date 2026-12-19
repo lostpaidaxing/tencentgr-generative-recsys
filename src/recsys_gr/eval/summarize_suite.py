@@ -33,6 +33,17 @@ def summarize(data, pred, root):
         "binding": data.binding,
         "metrics": rates,
     }
+    if "phase2" in data.binding:
+        exclusive = hits["Gen"] & ~hits["Dense"]
+        out["gen_exclusive"] = int(exclusive.sum())
+        out["paired_fusion"] = {
+            name: {
+                "exclusive_retained": int((exclusive & h).sum()),
+                "vs_dense": clustered_delta(users, data.q[:, 1], h, hits["Dense"]),
+            }
+            for name, h in hits.items()
+            if name not in ("Dense", "Gen")
+        }
     np.savez_compressed(root / "hits.npz", uid=users, end=data.q[:, 1], **hits)
     write(root, out, users, hits, "Dense")
     return out
@@ -164,3 +175,190 @@ if __name__ == "__main__":
     p.add_argument("runs", nargs="+", type=Path)
     args = p.parse_args()
     aggregate(args.runs, args.dest)
+
+
+def clustered_delta(
+    users,
+    end,
+    treatment,
+    control,
+    *,
+    denominator=None,
+    control_denominator=None,
+    control_users=None,
+    control_end=None,
+    draws=10000,
+    seed=42,
+):
+    """Paired request numerators [seed, row] or [row]; denominators default to 1.
+
+    Identical user sufficient statistics are exchangeable. Multinomial sampling
+    over their multiplicities is exactly user resampling with replacement.
+    """
+    users, end = map(np.asarray, (users, end))
+    if (
+        users.ndim != 1
+        or not len(users)
+        or end.shape != users.shape
+        or draws <= 0
+        or len(np.unique(np.stack((users, end), 1), axis=0)) != len(users)
+        or (control_users is None) != (control_end is None)
+        or (
+            control_users is not None
+            and (not np.array_equal(users, control_users) or not np.array_equal(end, control_end))
+        )
+    ):
+        raise ValueError("unaligned uid/end")
+    a, b = (np.atleast_2d(np.asarray(x, float)) for x in (treatment, control))
+    if a.shape != b.shape or a.ndim != 2 or not len(a) or a.shape[1] != len(users):
+        raise ValueError("paired [seed, request] numerator arrays required")
+
+    def denom(d):
+        x = np.broadcast_to(1.0 if d is None else np.asarray(d, float), a.shape)
+        if (x < 0).any() or (x.sum(1) <= 0).any():
+            raise ValueError("empty denominator")
+        return x
+
+    da = denom(denominator)
+    db = da if control_denominator is None else denom(control_denominator)
+    for x, d in ((a, da), (b, db)):
+        if not np.isfinite(x).all() or not np.isfinite(d).all() or ((d == 0) & (x != 0)).any():
+            raise ValueError("invalid ratio")
+    ids, inv = np.unique(users, return_inverse=True)
+    simple = np.array_equal(da, db) and (da == da[0]).all()
+    stats = np.stack([(a - b).mean(0), da[0]]) if simple else np.concatenate([a, da, b, db])
+    totals = np.stack([np.bincount(inv, x) for x in stats], 1)
+    unique, count = np.unique(totals, axis=0, return_counts=True)
+    rng = np.random.default_rng(seed)
+    values = []
+    block = max(1, min(512, 1_000_000 // len(unique)))
+    for i in range(0, draws, block):
+        n = min(block, draws - i)
+        if len(unique) < 4096:
+            weights = rng.multinomial(len(ids), count / len(ids), size=n)
+            z = weights @ unique
+        else:
+            picks = rng.integers(len(ids), size=(n, len(ids)))
+            z = np.stack([x[picks].sum(1) for x in totals.T], 1)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            if simple:
+                d = z[:, 0] / z[:, 1]
+            else:
+                x, dx, y, dy = np.split(z, 4, axis=1)
+                d = (x / dx - y / dy).mean(1)
+        values.extend(d[np.isfinite(d)])
+    if not values:
+        raise ValueError("no defined bootstrap replicate")
+    ra, rb = a.sum(1) / da.sum(1), b.sum(1) / db.sum(1)
+    diff = ra - rb
+    return {
+        "users": len(ids),
+        "requests": len(users),
+        "seed": seed,
+        "draws": draws,
+        "undefined_draws": draws - len(values),
+        "treatment": ra.tolist(),
+        "control": rb.tolist(),
+        "delta": float(diff.mean()),
+        "per_seed": diff.tolist(),
+        "seed_sd": float(diff.std(ddof=1)) if len(diff) > 1 else None,
+        "gains": (a * db > b * da).sum(1).tolist(),
+        "losses": (a * db < b * da).sum(1).tolist(),
+        "ci95": np.quantile(values, [0.025, 0.975]).tolist(),
+    }
+
+
+def compare_runs(treatment, control, **options):
+    """Enforce uid/end alignment across every seed and arm before combining rows."""
+    if not treatment or len(treatment) != len(control):
+        raise ValueError("missing seed")
+    first = treatment[0]
+    for rows in (treatment, control):
+        if len({x["seed"] for x in rows}) != len(rows):
+            raise ValueError("duplicate seed")
+        for a, b in zip(rows, treatment, strict=True):
+            if a["seed"] != b["seed"] or any(not np.array_equal(a[k], first[k]) for k in ("uid", "end")):
+                raise ValueError("seed or request mismatch")
+
+    def columns(rows):
+        return [x["value"] for x in rows], [x.get("den", np.ones(len(first["uid"]))) for x in rows]
+
+    a, da = columns(treatment)
+    b, db = columns(control)
+    return {
+        "seeds": [r["seed"] for r in treatment],
+        **clustered_delta(
+            first["uid"], first["end"], a, b, denominator=da, control_denominator=db, **options
+        ),
+    }
+
+
+def verifier_contrasts(roots, draws=10000):
+    """Combine matched seed directories without treating seeds as new requests."""
+    arms = {k: [] for k in ("Vb", "V0", "joint")}
+    protocol = None
+    for root in map(Path, roots):
+        report = json.loads((root / "verification.json").read_text("utf8"))
+        meta = report["source"]
+        key = {
+            k: meta[k]
+            for k in (
+                "cuts",
+                "protocol",
+                "pool",
+                "limit_n",
+                "amp",
+                "sid",
+                "catalog",
+                "trie",
+                "development",
+            )
+        }
+        key["cohorts"] = [meta[k]["request_hash"] for k in ("va", "vb")]
+        if protocol is not None and key != protocol:
+            raise ValueError("cohort, feature or protocol mismatch")
+        protocol = key
+        for name, records in arms.items():
+            with np.load(root / f"{name}.npz", allow_pickle=False) as f:
+                row = {k: f[k] for k in f.files}
+            row["seed"] = int(row["seed"])
+            if row["seed"] != meta["seed"] or not np.isclose(
+                row["value"].mean(), report["metrics"][name]["full_hr50"], rtol=0, atol=1e-12
+            ):
+                raise ValueError("report/seed mismatch")
+            records.append(row)
+
+    def contrast(control, metric):
+        def values(name):
+            return [
+                {**r, "value": r[metric], "den": r[metric + "_den"]} if metric != "value" else r
+                for r in arms[name]
+            ]
+
+        if metric != "value" and any(not r[metric + "_den"].sum() for r in arms[control]):
+            return None
+        return compare_runs(values("Vb"), values(control), draws=draws)
+
+    comparisons = {
+        name: {k: contrast(name, k) for k in ("value", "head", "mid")} for name in ("V0", "joint")
+    }
+    primary = comparisons["V0"]
+    evidence = {}
+    if (
+        primary["head"] is not None
+        and protocol["protocol"] == "temporal"
+        and protocol["pool"] == "Cfull"
+        and protocol["limit_n"] is None
+    ):
+        evidence = {
+            "vb_v0": {**primary["value"], "head_low": primary["head"]["ci95"][0]},
+            "vb_joint": comparisons["joint"]["value"]["delta"],
+            "temporal_delta": primary["value"]["delta"],
+        }
+    return {
+        "protocol": protocol,
+        "vb_seen": True,
+        "single_seed": len(arms["Vb"]) == 1,
+        "contrasts": comparisons,
+        "evidence": evidence,
+    }

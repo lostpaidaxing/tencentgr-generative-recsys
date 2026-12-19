@@ -257,3 +257,108 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+@torch.inference_mode()
+def verifier_benchmark(
+    source,
+    verifier,
+    q,
+    batch=1,
+    *,
+    route="Vb",
+    warmup=200,
+    runs=2000,
+    dense=None,
+    features=None,
+    ranker=None,
+):
+    """Live history through W100 to Top-50. No candidate or query-state cache."""
+    from recsys_gr.ranker.verification import ordered
+
+    if route not in ("W100", "Cfull", "Vb", "M4") or not len(q) or (q[:, 4] != 2).any():
+        raise ValueError("expected a V-B timing route")
+    if min(batch, runs) < 1 or warmup < 0 or source.gen.width != 100:
+        raise ValueError("invalid timing settings")
+    if route == "M4" and (dense is None or features is None or ranker is None):
+        raise ValueError("live dual-route M4 dependencies required")
+    if route in ("Vb", "M4") and (verifier.training or verifier.mode != "Vb"):
+        raise ValueError("expected Vb eval mode")
+    device = source.device
+
+    def stamp():
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        return time.perf_counter()
+
+    def run(rows):
+        stamps = [stamp()]
+        h = source.gen.prep(rows)
+        dh = dense.prep(rows) if route == "M4" else None
+        stamps.append(stamp())
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=source.bf16):
+            if route == "M4":
+                ds, dscores, seq = dense.predict(dh)
+        stamps.append(stamp())
+        if route == "W100":
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=source.bf16):
+                trace = source.gen.decode(h)
+        else:
+            decoded = source.decode(h)
+        stamps.append(stamp())
+        if route == "W100":
+            slots, scores = source.gen.rank(trace)
+        else:
+            packed = source.expand(decoded)
+            slots, scores = packed[4:6]
+        stamps.append(stamp())
+        if route in ("Vb", "M4"):
+            scores = source.score(verifier, source.features(packed))
+            slots, scores = ordered(slots, scores, 100)
+        stamps.append(stamp())
+        out = slots[:, :50]
+        if route == "M4":
+            pool = merge(ds, slots)
+            stats = features.stats(dh, pool, (dscores, scores))
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=source.bf16):
+                out = top(pool[0], features.forward(ranker, rows, dh, pool, stats, seq))
+        stamps.append(stamp())
+        if out.shape != (batch, 50):
+            raise ValueError("unexpected output shape")
+        return np.r_[np.diff(stamps), stamps[-1] - stamps[0]] * 1000
+
+    timings = []
+    for i in range(warmup + runs):
+        if i == warmup and device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
+        elapsed = run(q[(i * batch + np.arange(batch)) % len(q)])
+        if i >= warmup:
+            timings.append(elapsed)
+    names = (
+        "feature_prep",
+        "dense_hstu",
+        "gen_beam_decode",
+        "leaf_expand",
+        "verifier",
+        "fusion_ranker",
+        "total_ms",
+    )
+    return {
+        "route": route,
+        "width": 100,
+        "chunk": 64,
+        "batch": batch,
+        "warmup": warmup,
+        "runs": runs,
+        "device": str(device),
+        "amp": "bf16" if source.bf16 else "fp32",
+        "max_memory_allocated": torch.cuda.max_memory_allocated(device)
+        if device.type == "cuda"
+        else None,
+        "percentiles_ms": {
+            name: dict(
+                zip(("p50", "p95", "p99"), np.percentile(col, [50, 95, 99]).tolist(), strict=True)
+            )
+            for name, col in zip(names, np.asarray(timings).T, strict=True)
+        },
+    }
