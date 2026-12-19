@@ -1,0 +1,9 @@
+{
+  "release.json": "2d2c1f3c7c5291941bacde59b35092e577b76aaf4e9c2af4679421f533321286",
+  "din.pt": "3ab1c53804426b8bda4b386558c44f41b655fecb25202b142ce4dc4f1afdde3b",
+  "mlp.pt": "15ef62594f0aadf889fab9feb1b743cb19e684ee0e992756365f35ba2d677bba",
+  "linear.pt": "44fb91769a9bab6fc663bf3330048243f19cd656c6f82225e1e6a3493faf772f",
+  "A_ready.json": "e94f67abf0505d39fa9f874569f83bb5f8aaa9eaa154a79e11b2dfa5b6c3f32e",
+  "B_ready.json": "d1233de73233608e93489c7eeb1c77d4547e54c81dfc0702a3a59e7cbd8a6257",
+  "ranker_status.json": "55dec5892bcad22a48b01634c078c3d3f1aeb05dc6676ee8b9b146d818c0d79e"
+}

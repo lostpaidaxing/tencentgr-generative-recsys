@@ -1,0 +1,67 @@
+{
+  "n": 500000,
+  "split": "vb",
+  "binding": {
+    "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+    "group": "g0",
+    "inference": {
+      "amp": "bf16",
+      "batch": 64,
+      "device": "cuda",
+      "torch": "2.14.1+cu130"
+    },
+    "model_hash": "a75e94faeb0647134f742f3dd60311fca13a4e3d9550239b49a6a6ca6d27dfac",
+    "n": 500000,
+    "request_hash": "fec417d7e71b6c753739b225049a795bbf3ca3c98db21348c54d3587962ce901",
+    "split": "vb",
+    "trie_hash": "d1c3b15df6920d5ae307abaf0dab6271def4aed04bcd6aa4d068070a79d87f60",
+    "width": 100
+  },
+  "metrics": {
+    "model": {
+      "requests": 246977,
+      "hits": 9596,
+      "covered": 106943,
+      "coverage": 0.4330079319126882,
+      "full_hr50": 0.038853820396231226,
+      "in_catalog_hr50": 0.08973004310707573,
+      "recall50": 0.03876069431566502,
+      "ndcg10": 0.010068418862590746,
+      "mean_returned": 50.0,
+      "targets": 247547,
+      "out_of_catalog": 140461,
+      "in_catalog_buckets": {
+        "0": {
+          "targets": 1362,
+          "hits": 0,
+          "hr50": 0.0
+        },
+        "1-3": {
+          "targets": 9532,
+          "hits": 13,
+          "hr50": 0.0013638271086865296
+        },
+        "4-50": {
+          "targets": 49096,
+          "hits": 319,
+          "hr50": 0.006497474335994785
+        },
+        "4-5": {
+          "targets": 6176,
+          "hits": 13,
+          "hr50": 0.0021049222797927462
+        },
+        "6-50": {
+          "targets": 42920,
+          "hits": 306,
+          "hr50": 0.0071295433364398884
+        },
+        "51+": {
+          "targets": 47096,
+          "hits": 9266,
+          "hr50": 0.19674706981484627
+        }
+      }
+    }
+  }
+}

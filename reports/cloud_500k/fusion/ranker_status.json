@@ -1,0 +1,35 @@
+{
+  "state": "ready",
+  "weights": {
+    "linear.pt": "44fb91769a9bab6fc663bf3330048243f19cd656c6f82225e1e6a3493faf772f",
+    "mlp.pt": "15ef62594f0aadf889fab9feb1b743cb19e684ee0e992756365f35ba2d677bba",
+    "din.pt": "3ab1c53804426b8bda4b386558c44f41b655fecb25202b142ce4dc4f1afdde3b"
+  },
+  "split": "va",
+  "va_lists": 491096,
+  "va_positive": 51453,
+  "weight": 0.8,
+  "grid": {
+    "0.5": 12741,
+    "0.0": 9596,
+    "0.1": 9976,
+    "0.2": 10471,
+    "0.3": 10724,
+    "0.4": 11241,
+    "0.6": 13401,
+    "0.7": 13420,
+    "0.8": 13423,
+    "0.9": 13226,
+    "1.0": 13006
+  },
+  "binding": {
+    "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+    "dense_hash": "c815506b733c484a802b13529bc8168fbbcc990036ea116aa2a3c1047e5726a5",
+    "gen_hash": "a75e94faeb0647134f742f3dd60311fca13a4e3d9550239b49a6a6ca6d27dfac",
+    "trie_hash": "d1c3b15df6920d5ae307abaf0dab6271def4aed04bcd6aa4d068070a79d87f60",
+    "group": "g0",
+    "width": 100,
+    "n": 500000,
+    "amp": "bf16"
+  }
+}

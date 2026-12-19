@@ -1,0 +1,38 @@
+{
+  "split": "vb",
+  "requests": 246977,
+  "cohorts_by_single_route_top50": {
+    "both": {
+      "requests": 6435,
+      "rrf_hits": 6435,
+      "din_hits": 6303
+    },
+    "dense_only": {
+      "requests": 6571,
+      "rrf_hits": 5914,
+      "din_hits": 5814
+    },
+    "gen_only": {
+      "requests": 3161,
+      "rrf_hits": 878,
+      "din_hits": 2677
+    },
+    "neither": {
+      "requests": 230810,
+      "rrf_hits": 196,
+      "din_hits": 4058
+    }
+  },
+  "din_vs_rrf": {
+    "gained": 6265,
+    "lost": 836,
+    "delta": 0.021981803973649367,
+    "ci95": [
+      0.021277183705365278,
+      0.022621640881539576
+    ],
+    "users": 246977,
+    "draws": 1000,
+    "seed": 42
+  }
+}
