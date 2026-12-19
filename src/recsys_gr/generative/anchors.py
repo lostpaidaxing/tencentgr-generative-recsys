@@ -16,21 +16,24 @@ from .search import beam, leaf_keys
 
 
 class Neighborhood:
-    """One representative per legal leaf. The positive defines both prefix neighborhoods."""
+    """One representative per legal leaf. Center on the frozen reference beam."""
 
     def __init__(self, sid, k=256):
         self.k = k
         self.keys = np.asarray(sid, dtype="i8") @ np.array([k * k, k, 1])
         self.unique = np.unique(self.keys)
 
-    def draw(self, positive, excluded, rng, quota=8):
+    def draw(self, beam_keys, excluded, rng, quota=8):
         k = self.k
-        parent = positive // k
-        start = (positive // (k * k)) * k * k
-        lo, hi = np.searchsorted(self.unique, [start, start + k * k])
-        candidates = self.unique[lo:hi]
-        candidates = candidates[~np.isin(candidates, excluded)]
-        near = candidates // k == parent
+        keys = np.atleast_1d(beam_keys)
+        keys = keys[(keys >= 0) & (keys < k**3)]
+        starts = np.unique(keys // (k * k)) * k * k
+        lo = np.searchsorted(self.unique, starts)
+        hi = np.searchsorted(self.unique, starts + k * k)
+        parts = [self.unique[i:j] for i, j in zip(lo, hi, strict=True)]
+        candidates = np.concatenate(parts) if parts else self.unique[:0]
+        candidates = candidates[~np.isin(candidates, np.r_[keys, excluded])]
+        near = np.isin(candidates // k, keys // k)
         a, b = rng.permutation(candidates[near]), rng.permutation(candidates[~near])
         chosen = np.concatenate((a[:quota], b[:quota], a[quota:], b[quota:]))[: 2 * quota]
         codes = np.zeros((2 * quota, 3), dtype="i2")
@@ -54,7 +57,7 @@ def forbidden(data, row, neighborhood, beam_keys):
 
 def binding(data, rows, reference_hash, seed, amp="off"):
     return {
-        "schema": 1,
+        "schema": 2,
         "amp": amp,
         "reference": reference_hash,
         "seed": seed,
@@ -114,8 +117,7 @@ def build_cache(model, predictor, rows, seed, batch=64, amp="off"):
             keys = leaf_keys(paths, model.k).masked_fill(~scores.isfinite(), -1).cpu().numpy()
             for i, row in enumerate(block):
                 ban = forbidden(data, row, neighborhood, keys[i])
-                positive = neighborhood.keys[data.rank[data.rid[row[2]]]]
-                out["sid"][start + i], out["mask"][start + i] = neighborhood.draw(positive, ban, rng)
+                out["sid"][start + i], out["mask"][start + i] = neighborhood.draw(keys[i], ban, rng)
             sid = torch.cat((win, lose, data.tensor(out["sid"][sl]).long()), 1)
             lp = token_logp(model.decode(memory, anchor.expand(-1, sid.size(1)), sid[..., :2]), sid)
         diff = win[:, 0] != lose[:, 0]

@@ -16,6 +16,8 @@ from .search import Trie, beam, rank_leaves, user_mean
 def loader(path, device):
     state = torch.load(path, map_location="cpu", weights_only=True)
     info = state["meta"]
+    if info.get("behavior", False) and "behavior_proj.weight" not in state["model"]:
+        raise ValueError("missing behavior projection")
     n, g = info["n"], info["group"]
     data = Dataset(n, g, device, behavior=info.get("behavior", False))
     if data.trie_hash != info["trie_hash"]:

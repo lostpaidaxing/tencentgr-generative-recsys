@@ -374,6 +374,8 @@ def main():
             raise ValueError("incompatible checkpoint")
         if a.resume:
             check_resume(state, a, device)
+        if a.behavior and "behavior_proj.weight" not in state["model"]:
+            raise ValueError("missing behavior projection")
         model.load_state_dict(state["model"])
     phase_start = (
         (state["steps"] + state.get("phase_start", 0))

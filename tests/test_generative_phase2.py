@@ -134,7 +134,7 @@ def test_excludes_beam_aliases_and_all_clicked_leaves():
     d.ts = np.array([0, 0, 0, 0, 0, 1, 2])
     d.ptr = np.array([0, 7])
     ban = forbidden(d, [0, 0, 1, 2, 0, 0], nb, np.array([0]))
-    out, mask = nb.draw(1, ban, np.random.default_rng(42))
+    out, mask = nb.draw(np.array([0]), ban, np.random.default_rng(42))
     assert mask.sum() == 2
     np.testing.assert_array_equal(out[mask], sid[[4, 5]])
     with pytest.raises(ValueError):
@@ -227,3 +227,16 @@ def test_reference_cache_rejects_stale_payload_and_binding(tmp_path):
     np.savez(path, meta=json.dumps(meta), **out)
     with pytest.raises(ValueError, match="payload"):
         load_cache(path, d, rows, "reference", 42)
+
+
+def test_beam_neighborhood_not_positive_centered():
+    sid = np.array([[x, y, z] for x in range(4) for y in range(4) for z in range(4)])
+    nb = Neighborhood(sid, 4)
+    rng = np.random.default_rng(42)
+    beam = np.array([16, 32, 48, -1])
+    out, mask = nb.draw(beam, [0, 1, 17], rng)
+    assert mask.all() and (out[:, 0] != 0).all()
+    assert (out[:, 1] == 0).sum() == 8
+    keys = out @ np.array([16, 4, 1])
+    assert len(np.unique(keys)) == 16 and not np.isin(keys, np.r_[beam, 17]).any()
+    assert not nb.draw([-1], [3], rng)[1].any()

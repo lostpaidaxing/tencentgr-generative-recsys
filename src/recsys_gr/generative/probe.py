@@ -81,7 +81,7 @@ def checkpoint_probe(model, predictor, *, limit=4096, batch=32, amp="off", subse
                 ("head", popularity >= 51),
                 ("mid", (popularity >= 4) & (popularity <= 50)),
             ):
-                use = mask & which
+                use = mask & which & (slots >= 0)
                 buckets[name]["targets"] += int(use.sum())
                 for j in (10, 50, 100):
                     hits = (pred[:, None, :j] == slots[..., None]).any(-1) & (slots >= 0)
