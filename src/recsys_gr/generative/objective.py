@@ -113,3 +113,65 @@ def mixed_loss(
         mode,
         offset,
     )
+
+
+def anchor_scores(model, pair_batch, anchor_sid):
+    """One history pass, two preference paths plus up to 16 protected paths."""
+    history, anchor, win, lose = pair_batch
+    sid = torch.cat((win, lose, anchor_sid.long()), 1)
+    training = model.training
+    try:
+        model.eval()
+        mem = model.encode(**history)
+        logits = model.decode(mem, anchor.expand(-1, sid.size(1)), sid[..., :2])
+        lp = token_logp(logits, sid)
+    finally:
+        model.train(training)
+    diff = win[:, 0] != lose[:, 0]
+    first = diff.int().argmax(-1, keepdim=True)
+    level = (first + 1) * diff.any(-1, keepdim=True)
+    gap = (lp[:, 0] - lp[:, 1]).gather(1, first)
+    return gap, level, lp[:, 2:].sum(-1)
+
+
+def neighborhood_kl(scores, ref_scores, mask):
+    """KL(reference || policy) on each eligible neighborhood, averaged over eligible pairs."""
+    if mask.dtype != torch.bool or scores.shape != mask.shape or ref_scores.shape != mask.shape:
+        raise ValueError("expected aligned [batch, neighbors]")
+    eligible = mask.sum(-1) >= 2
+    valid = mask & eligible[:, None]
+
+    def normalized(x):
+        logits = x.float().masked_fill(~valid, -torch.inf).masked_fill(~eligible[:, None], 0)
+        return logits.log_softmax(-1).masked_fill(~valid, 0)
+
+    ref = normalized(ref_scores.detach())
+    policy = normalized(scores)
+    kl = (ref.exp() * (ref - policy)).sum(-1)
+    return kl.sum() / eligible.sum().clamp_min(1), eligible
+
+
+def anchored_prefix_loss(
+    model,
+    ce,
+    pair_batch,
+    anchor_sid,
+    mask,
+    ref_scores,
+    ref_gap,
+    *,
+    beta=0.1,
+    weight=0.3,
+    fine_mass=8167 / 95151,
+    anchor_weight=0.1,
+):
+    """Stratified first-fork preference plus an independently weighted frozen-beam KL."""
+    if anchor_weight < 0 or anchor_sid.shape != (*mask.shape, 3) or ref_gap.shape != (len(mask), 1):
+        raise ValueError("invalid anchor contract")
+    gap, level, scores = anchor_scores(model, pair_batch, anchor_sid.masked_fill(~mask[..., None], 0))
+    loss, stats = alignment(ce, gap, ref_gap, level, beta, weight, fine_mass)
+    kl, eligible = neighborhood_kl(scores, ref_scores, mask)
+    stats.update(
+        kl_sum=kl.detach() * eligible.sum(), kl_count=eligible.sum(), kl_skipped=(~eligible).sum()
+    )
+    return loss + anchor_weight * kl, stats

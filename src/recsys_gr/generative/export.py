@@ -17,7 +17,7 @@ def loader(path, device):
     state = torch.load(path, map_location="cpu", weights_only=True)
     info = state["meta"]
     n, g = info["n"], info["group"]
-    data = Dataset(n, g, device)
+    data = Dataset(n, g, device, behavior=info.get("behavior", False))
     if data.trie_hash != info["trie_hash"]:
         raise ValueError("checkpoint/trie mismatch")
     model = make_model(info.get("legacy", False))

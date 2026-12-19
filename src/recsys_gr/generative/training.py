@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -9,11 +10,28 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from ..ranker.cache import file_hash
 from ..tokenizer.build import digest
+from .anchors import load_cache
 from .batches import Dataset
 from .export import Predictor
 from .legacy import make_model
-from .objective import group_ce, mixed_loss, reference
+from .objective import anchored_prefix_loss, group_ce, mixed_loss, reference
+from .probe import checkpoint_probe
+
+
+def build_schedule(total, warmup=0, min_ratio=1.0):
+    """LambdaLR multiplier for zero-based optimizer updates, last update at the floor."""
+    if total < 1 or warmup < 0 or not 0 <= min_ratio <= 1 or (min_ratio < 1 and warmup >= total):
+        raise ValueError("invalid learning rate schedule")
+
+    def ratio(step):
+        if step < warmup:
+            return (step + 1) / warmup
+        progress = min(1, (step - max(0, warmup - 1)) / max(1, total - max(1, warmup)))
+        return min_ratio + (1 - min_ratio) * (1 + math.cos(math.pi * progress)) / 2
+
+    return ratio
 
 
 class StratifiedPairs:
@@ -44,10 +62,13 @@ class StratifiedPairs:
         return np.concatenate(indices)
 
     def sample(self, size):
+        return self.rows[self.indices(size)]
+
+    def indices(self, size):
         if size < 4:
             raise ValueError("need at least four pairs")
         fine = size // 4
-        return self.rows[np.r_[self.take(0, size - fine), self.take(1, fine)]]
+        return np.r_[self.take(0, size - fine), self.take(1, fine)]
 
 
 def strata(data, variant, prior, seed, hard=False):
@@ -148,6 +169,16 @@ def check_resume(state, args, device):
     ):
         if getattr(args, key) != saved.get(key):
             raise ValueError("resume configuration changed: " + key)
+    for key, default in (
+        ("min_ratio", 1.0),
+        ("behavior", False),
+        ("anchor_weight", 0.1),
+        ("base_step", None),
+    ):
+        if saved.get(key, default) != getattr(args, key, default):
+            raise ValueError("resume configuration changed: " + key)
+    if saved.get("min_ratio", 1.0) != 1 and args.steps != saved["steps"]:
+        raise ValueError("cannot change cosine horizon on resume")
     if args.mode == "ce" and state["bad"] >= args.patience:
         raise ValueError("CE already early-stopped; use --init for a separate continuation")
     if state["steps"] >= args.steps:
@@ -212,7 +243,9 @@ def parser():
         type=str.lower,
     )
     p.add_argument(
-        "--mode", choices=["ce", "ce-eq", "prefix", "full", "margin", "simpo", "hard"], default="ce"
+        "--mode",
+        choices=["ce", "ce-eq", "prefix", "full", "margin", "simpo", "hard", "anchored"],
+        default="ce",
     )
     p.add_argument("--init", type=Path)
     p.add_argument("--resume", type=Path)
@@ -228,10 +261,16 @@ def parser():
     p.add_argument("--prior", action="store_true")
     p.add_argument("--fine-boost", action="store_true")
     p.add_argument("--beta", type=float, default=0.1)
-    p.add_argument("--weight", type=float, default=0.1)
+    p.add_argument("--weight", type=float, default=None)
     p.add_argument("--margin", type=float, default=0.5)
     p.add_argument("--lr", type=float, default=0.0003)
     p.add_argument("--warmup", type=int, default=0)
+    p.add_argument("--behavior", action="store_true")
+    p.add_argument("--min-ratio", type=float, default=1.0)
+    p.add_argument("--base-step", type=int)
+    p.add_argument("--probe-steps", nargs="+", type=int, default=[])
+    p.add_argument("--anchor-cache", type=Path)
+    p.add_argument("--anchor-weight", type=float, default=0.1)
     p.add_argument("--eval-every", type=int, default=0)
     p.add_argument("--eval-limit", type=int, default=0)
     p.add_argument("--eval-batch", type=int, default=32)
@@ -265,6 +304,21 @@ def validate_vb(model, predictor, args):
 def main():
     p = parser()
     a = p.parse_args()
+    if a.weight is None:
+        a.weight = 0.3 if a.mode == "anchored" else 0.1
+    if a.mode == "anchored" and (
+        a.group != "g0"
+        or a.variant != "pairs"
+        or a.behavior
+        or not a.anchor_cache
+        or a.prior
+        or a.fine_boost
+    ):
+        p.error("anchored requires G0, --variant pairs and --anchor-cache")
+    if a.behavior and a.group != "g0":
+        p.error("only G0-B supports the behavior residual")
+    if a.probe_steps and (a.benchmark_steps or a.group != "g0"):
+        p.error("probe is a G0 validation hook, not a throughput benchmark")
     if (
         min(a.threads, a.batch, a.accum, a.steps, a.eval_batch, a.patience) < 1
         or min(a.benchmark_steps, a.eval_every, a.warmup, a.eval_limit, a.save_every) < 0
@@ -286,6 +340,8 @@ def main():
             p.error("benchmark without validation, resume or periodic I/O")
     if a.mode not in ("ce", "ce-eq") and (a.pair_batch < 4 or a.pair_batch % 4):
         p.error("pair batch must be divisible by four")
+    if a.anchor_cache and a.mode != "anchored":
+        p.error("--anchor-cache is only valid in anchored mode")
     if a.output and a.output.suffix != ".pt":
         p.error("expected .pt output")
     device = torch.device(a.device)
@@ -303,33 +359,56 @@ def main():
     torch.manual_seed(a.seed)
     legacy = a.group == "g-legacy"
     group = "g0" if legacy else a.group
-    data = Dataset(a.n, group, device)
+    data = Dataset(a.n, group, device, behavior=True) if a.behavior else Dataset(a.n, group, device)
     model = make_model(legacy).to(device)
     meta = {"n": a.n, "group": group, "seed": a.seed, "trie_hash": data.trie_hash, "legacy": legacy}
+    if a.behavior:
+        meta["behavior"] = True
+    reference_hash = cache_hash = None
     if a.init or a.resume:
         state = torch.load(a.init or a.resume, map_location="cpu", weights_only=True)
-        if {"legacy": False, **state["meta"]} != meta or (a.init and state["mode"] != "ce"):
+        reference_hash = file_hash(a.init) if a.init else state.get("reference_hash")
+        if {"legacy": False, **state["meta"]} != meta or (
+            a.init and state["mode"] not in ("ce", "ce-eq")
+        ):
             raise ValueError("incompatible checkpoint")
         if a.resume:
             check_resume(state, a, device)
         model.load_state_dict(state["model"])
-    phase_start = state["steps"] if a.init else (state["phase_start"] if a.resume else 0)
+    phase_start = (
+        (state["steps"] + state.get("phase_start", 0))
+        if a.init
+        else (state["phase_start"] if a.resume else 0)
+    )
+    if a.base_step is not None and a.base_step != phase_start:
+        raise ValueError("base step differs from the actual checkpoint")
+    if a.mode == "anchored":
+        cache_hash = file_hash(a.anchor_cache)
+        if a.resume and cache_hash != state["anchor_hash"]:
+            raise ValueError("anchor cache changed on resume")
     stream = Stream(data, a.batch, a.seed + phase_start)
     sampler = ref = None
     if a.mode not in ("ce", "ce-eq"):
         sampler = strata(data, a.variant, a.prior, a.seed, a.mode == "hard")
+        if a.mode == "anchored":
+            cache = load_cache(a.anchor_cache, data, sampler.rows, reference_hash, a.seed, a.amp)
         if a.mode in ("prefix", "full", "hard"):
             ref = reference(model)
         print("training pairs", len(sampler.rows), "fine fraction", sampler.p, flush=True)
     optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr)
     scheduler = torch.optim.lr_scheduler.LambdaLR(
-        optimizer, lambda s: min(1.0, (s + 1) / max(a.warmup, 1))
+        optimizer, build_schedule(a.steps, a.warmup, a.min_ratio)
     )
     cfg = {k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()}
     best = -1.0
     bad = done = 0
     metrics = {}
     if a.resume:
+        if "behavior_proj.weight" not in state["model"]:
+            # Old AdamW has no slot for the new, initially zero weight.
+            group_ids = state["optimizer"]["param_groups"][0]["params"]
+            index = list(dict(model.named_parameters())).index("behavior_proj.weight")
+            group_ids.insert(index, len(group_ids))
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
         stream.cursor = state["cursor"]
@@ -355,6 +434,8 @@ def main():
             dest,
             {
                 "model": model.state_dict(),
+                "reference_hash": reference_hash,
+                "anchor_hash": cache_hash,
                 "optimizer": optimizer.state_dict(),
                 "scheduler": scheduler.state_dict(),
                 "rng": rng_state(device),
@@ -373,6 +454,25 @@ def main():
         )
 
     evaluator = Predictor(data) if a.eval_every else None
+
+    probe_predictor = (evaluator or Predictor(data)) if a.probe_steps else None
+
+    def probe(step):
+        absolute = phase_start + step
+        if absolute not in a.probe_steps:
+            return
+        stats = checkpoint_probe(
+            model, probe_predictor, limit=a.eval_limit or 4096, batch=a.eval_batch, amp=a.amp
+        )
+        stats.update(step=absolute, lr=optimizer.param_groups[0]["lr"], reference_hash=reference_hash)
+        dest = path.with_suffix(f".probe_{absolute}.json")
+        dest.parent.mkdir(exist_ok=True, parents=True)
+        tmp = dest.with_suffix(".tmp")
+        tmp.write_text(json.dumps(stats, indent=2), encoding="utf8")
+        tmp.replace(dest)
+        print("probe", absolute, stats["rates"], flush=True)
+
+    probe(done)
 
     def sync():
         if device.type == "cuda":
@@ -393,31 +493,49 @@ def main():
         micro = [stream.next_rows() for _ in range(a.accum)]
         count = sum(len(idx) for idx, _ in micro)
         groups += count
-        for idx, num in micro:
+        if a.mode == "anchored":
+            selected = [sampler.indices(a.pair_batch) for _ in micro]
+            eligible = [int((cache["mask"][idx].sum(1) >= 2).sum()) for idx in selected]
+        for j, (idx, num) in enumerate(micro):
             samples += num
             h, anchors, y, w = data.anchors(idx)
             with torch.autocast(device.type, dtype=torch.bfloat16, enabled=a.amp == "bf16"):
                 ce = group_ce(model(h, anchors, y), y, w) * (len(idx) / count)
                 loss = ce
                 if sampler:
-                    pairs = data.preference(sampler.sample(a.pair_batch))
-                    loss, stats = mixed_loss(
-                        model,
-                        ce,
-                        ref,
-                        pairs,
-                        "prefix" if a.mode == "hard" else a.mode,
-                        a.beta,
-                        a.weight / a.accum,
-                        0.25 if a.fine_boost else sampler.p,
-                        a.margin,
-                    )
+                    if a.mode == "anchored":
+                        ix = selected[j]
+                        pairs = data.preference(sampler.rows[ix])
+                        loss, stats = anchored_prefix_loss(
+                            model,
+                            ce,
+                            pairs,
+                            *(data.tensor(cache[k][ix]) for k in ("sid", "mask", "scores", "gap")),
+                            beta=a.beta,
+                            weight=a.weight / a.accum,
+                            fine_mass=sampler.p,
+                            anchor_weight=a.anchor_weight * eligible[j] / max(1, sum(eligible)),
+                        )
+                    else:
+                        pairs = data.preference(sampler.sample(a.pair_batch))
+                        loss, stats = mixed_loss(
+                            model,
+                            ce,
+                            ref,
+                            pairs,
+                            "prefix" if a.mode == "hard" else a.mode,
+                            a.beta,
+                            a.weight / a.accum,
+                            0.25 if a.fine_boost else sampler.p,
+                            a.margin,
+                        )
                     for key, v in stats.items():
                         metrics[key] = metrics.get(key, 0) + v.float()
             loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         scheduler.step()
+        probe(step)
         if step % 50 == 0 or step == done + 1:
             print("step", step, "last_micro_loss", float(loss.detach()), flush=True)
         if evaluator and step % a.eval_every == 0:
