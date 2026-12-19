@@ -1,0 +1,34 @@
+{
+  "device": "cpu",
+  "amp": "bf16",
+  "split": "vb",
+  "requests": 8,
+  "width": 100,
+  "batch": 4,
+  "results": {
+    "g3_500k": {
+      "valid": 800,
+      "identical": true,
+      "request_hash": "a4f702e0d882e296a3155e0bff3ccdac0ec899d5270016dd2caa6717711bdc2b",
+      "model_hash": "b226d9b7752324831995430dc73a0940a73bfce1225cd4cfcacb76aada70ec92"
+    },
+    "legacy": {
+      "valid": 800,
+      "identical": true,
+      "request_hash": "a4f702e0d882e296a3155e0bff3ccdac0ec899d5270016dd2caa6717711bdc2b",
+      "model_hash": "2d2af24181602217b272cd24a23cefa0dbab58a8838b7b1e826b06bd4f5e85f6"
+    },
+    "ema82": {
+      "valid": 800,
+      "identical": true,
+      "request_hash": "a4f702e0d882e296a3155e0bff3ccdac0ec899d5270016dd2caa6717711bdc2b",
+      "model_hash": "5fa43810ec049977e6c67cf0c08ca3a71a4cd35ee3fc1600bf46efd58d9f01ed"
+    },
+    "g0": {
+      "valid": 800,
+      "identical": true,
+      "request_hash": "a4f702e0d882e296a3155e0bff3ccdac0ec899d5270016dd2caa6717711bdc2b",
+      "model_hash": "4c3ac35bbe861cf731e6dc49cb30480de59730b7e8f6aa5e7b70646cb9008ebd"
+    }
+  }
+}

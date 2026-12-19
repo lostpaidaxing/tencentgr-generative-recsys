@@ -1,0 +1,74 @@
+{
+  "n": 500000,
+  "split": "vb",
+  "binding": {
+    "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+    "group": "",
+    "inference": {
+      "amp": "bf16",
+      "batch": 64,
+      "device": "cuda",
+      "torch": "2.14.1+cu130"
+    },
+    "model_hash": "c665e6675db3a3ed5a82079d8c5b993ca6f3e1f6d7bfbebef8a44ca0b08767b7",
+    "n": 500000,
+    "request_hash": "fec417d7e71b6c753739b225049a795bbf3ca3c98db21348c54d3587962ce901",
+    "source_hashes": {
+      "req_idx": "4ff21ec3fd1870252ba72b819dce2bcba2a8ceefc341abe8409bf3d4a87f3696",
+      "scores": "86fbf0502d4027bce579d15275ad6d2b4a5b2486afaf28d0a9356e6d500c2578",
+      "slots": "aa7fbed591e8ee51bca838fb4bc56f0c07ee4b2245148835f8dee8dbb8a61473",
+      "uid": "d4fec48bc48c44219d3781930a12791417d3fad11431c88d569c71ad8b8bc5d3",
+      "valid": "94207a89b038bb4f1f9df3d5b0b47e1d06d07f0db35bde1df258c69949c60027"
+    },
+    "split": "vb",
+    "trie_hash": "",
+    "width": 100
+  },
+  "metrics": {
+    "model": {
+      "requests": 246977,
+      "hits": 12294,
+      "covered": 106943,
+      "coverage": 0.4330079319126882,
+      "full_hr50": 0.04977791454264972,
+      "in_catalog_hr50": 0.11495843580224979,
+      "recall50": 0.04966656814197273,
+      "ndcg10": 0.010597599098348818,
+      "mean_returned": 50.0,
+      "targets": 247547,
+      "out_of_catalog": 140461,
+      "in_catalog_buckets": {
+        "0": {
+          "targets": 1362,
+          "hits": 1,
+          "hr50": 0.0007342143906020558
+        },
+        "1-3": {
+          "targets": 9532,
+          "hits": 17,
+          "hr50": 0.0017834662190516156
+        },
+        "4-50": {
+          "targets": 49096,
+          "hits": 1060,
+          "hr50": 0.02159035359296073
+        },
+        "4-5": {
+          "targets": 6176,
+          "hits": 23,
+          "hr50": 0.0037240932642487044
+        },
+        "6-50": {
+          "targets": 42920,
+          "hits": 1037,
+          "hr50": 0.024161230195712955
+        },
+        "51+": {
+          "targets": 47096,
+          "hits": 11218,
+          "hr50": 0.23819432648207917
+        }
+      }
+    }
+  }
+}

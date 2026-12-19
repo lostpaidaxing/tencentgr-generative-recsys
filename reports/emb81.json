@@ -1,0 +1,12 @@
+{
+  "shards": 5,
+  "rows": 4742961,
+  "mapped": 4595474,
+  "null_keys": 0,
+  "empty": 0,
+  "null_lists": 9678,
+  "unmatched": 147487,
+  "nonfinite_or_zero": 7036,
+  "valid": 4588438,
+  "missing": 194716
+}

@@ -1,0 +1,21 @@
+{
+  "steps": 500,
+  "timed_steps": 480,
+  "ms_per_step": 80.14178405208318,
+  "max_memory_allocated_gib": 3.0963034629821777,
+  "config": {
+    "variant": "B1",
+    "n": 200000,
+    "seed": 42,
+    "amp": "bf16",
+    "batch": 256,
+    "accum": 2,
+    "layers": null,
+    "dim": 256,
+    "lr": 0.001,
+    "warmup": 0,
+    "hash_size": 524288,
+    "hard_protocol": null
+  },
+  "users_per_epoch": 963084
+}

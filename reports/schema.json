@@ -1,0 +1,115 @@
+{
+  "candidate": {
+    "schema": "item_id: int64\nretrieval_id: int32\n100: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n101: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n102: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n112: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n114: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n115: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n116: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n117: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n118: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n119: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n120: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n121: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string\n122: struct<cold_start: int64, feature_value: string>\n  child 0, cold_start: int64\n  child 1, feature_value: string",
+    "arrow_sha256": "0d0c01fadffe9390e29e47bd6d6c2ae8d12f9f483d2075ddd8396e6f4f2f91bd",
+    "shards": 1,
+    "rows": 660000,
+    "bytes": 20077113,
+    "leaf_nulls": {
+      "item_id": 0,
+      "retrieval_id": 0,
+      "100.cold_start": 794,
+      "100.feature_value": 794,
+      "101.cold_start": 794,
+      "101.feature_value": 794,
+      "102.cold_start": 6148,
+      "102.feature_value": 6148,
+      "112.cold_start": 5107,
+      "112.feature_value": 5107,
+      "114.cold_start": 907,
+      "114.feature_value": 907,
+      "115.cold_start": 464448,
+      "115.feature_value": 464448,
+      "116.cold_start": 910,
+      "116.feature_value": 910,
+      "117.cold_start": 5107,
+      "117.feature_value": 5107,
+      "118.cold_start": 5114,
+      "118.feature_value": 5114,
+      "119.cold_start": 5118,
+      "119.feature_value": 5118,
+      "120.cold_start": 5130,
+      "120.feature_value": 5130,
+      "121.cold_start": 0,
+      "121.feature_value": 0,
+      "122.cold_start": 794,
+      "122.feature_value": 794
+    }
+  },
+  "item_feat": {
+    "schema": "item_id: int64\n100: int64\n101: int64\n102: int64\n112: int64\n114: int64\n115: int64\n116: int64\n117: int64\n118: int64\n119: int64\n120: int64\n121: int64\n122: int64",
+    "arrow_sha256": "5d78a44b0a93ea6191a61cfba33a9ce2935a5f9dd3a18266c2a1115add85c6d9",
+    "shards": 10,
+    "rows": 4783154,
+    "bytes": 108004087,
+    "leaf_nulls": {
+      "item_id": 0,
+      "100": 4109,
+      "101": 4109,
+      "102": 47237,
+      "112": 81414,
+      "114": 4827,
+      "115": 3251739,
+      "116": 5008,
+      "117": 81414,
+      "118": 82451,
+      "119": 83260,
+      "120": 88172,
+      "121": 0,
+      "122": 4109
+    }
+  },
+  "emb_81_32_parquet": {
+    "schema": "anonymous_cid: string\nemb: list<element: double>\n  child 0, element: double",
+    "arrow_sha256": "1cf8394118f9e5fda86a2813cfbd4316eaefeb43d59f04ea6f8722e65abb252e",
+    "shards": 5,
+    "rows": 4742961,
+    "bytes": 944309202,
+    "leaf_nulls": {
+      "anonymous_cid": 0,
+      "emb.list.element": 9678
+    }
+  },
+  "emb_82_1024_parquet": {
+    "schema": "anonymous_cid: string\nemb: list<element: double>\n  child 0, element: double",
+    "arrow_sha256": "1cf8394118f9e5fda86a2813cfbd4316eaefeb43d59f04ea6f8722e65abb252e",
+    "shards": 80,
+    "rows": 4896667,
+    "bytes": 10084071424,
+    "leaf_nulls": {
+      "anonymous_cid": 0,
+      "emb.list.element": 0
+    }
+  },
+  "seq": {
+    "schema": "user_id: int64\nseq: list<element: struct<item_id: int64, action_type: int32, timestamp: int64> not null>\n  child 0, element: struct<item_id: int64, action_type: int32, timestamp: int64> not null\n      child 0, item_id: int64\n      child 1, action_type: int32\n      child 2, timestamp: int64",
+    "arrow_sha256": "827de9ea3fc31a2077e12053da8a7c5959087d122092b16973a25ea877c9c5d4",
+    "shards": 10,
+    "rows": 1001845,
+    "bytes": 923682156,
+    "leaf_nulls": {
+      "user_id": 0,
+      "seq.list.element.item_id": 0,
+      "seq.list.element.action_type": 790581,
+      "seq.list.element.timestamp": 0
+    }
+  },
+  "user_feat": {
+    "schema": "user_id: int64\n103: int64\n104: int64\n105: int64\n106: list<element: int64>\n  child 0, element: int64\n107: list<element: int64>\n  child 0, element: int64\n108: list<element: int64>\n  child 0, element: int64\n109: int64\n110: list<element: int64>\n  child 0, element: int64",
+    "arrow_sha256": "b0bd9108548a777b21e06a78d1192c5826165076e159161d6206a98bf6a695ad",
+    "shards": 10,
+    "rows": 1001845,
+    "bytes": 8729001,
+    "leaf_nulls": {
+      "user_id": 0,
+      "103": 881,
+      "104": 3802,
+      "105": 142243,
+      "106.list.element": 121091,
+      "107.list.element": 614159,
+      "108.list.element": 831167,
+      "109": 378,
+      "110.list.element": 571247
+    }
+  }
+}

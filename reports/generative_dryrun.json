@@ -1,0 +1,23 @@
+{
+  "va": 256,
+  "vb": 256,
+  "ce_resume_diff": 0.0,
+  "prefix_resume_diff": 0.0,
+  "dryrun_modes": [
+    "legacy",
+    "g0",
+    "g1",
+    "g2",
+    "g2m",
+    "g3",
+    "b81",
+    "ema82",
+    "ce-eq",
+    "prefix",
+    "full",
+    "margin",
+    "simpo",
+    "hard"
+  ],
+  "test_locked": true
+}

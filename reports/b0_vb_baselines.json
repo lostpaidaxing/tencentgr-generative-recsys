@@ -1,0 +1,355 @@
+{
+  "split": "V-B",
+  "k": 50,
+  "neighbors": 100,
+  "fill": false,
+  "scoring": "IUF over all distinct train clicks, cosine denominator on unweighted degree. Sum unique in-catalog prefix click neighbors. Slot ascending ties. Pair score ties count 0.5.",
+  "catalogs": {
+    "200000": {
+      "preference_protocol": {
+        "source": "pairs_200000",
+        "same_second_only": true,
+        "followup_seconds": 1800
+      },
+      "popular": {
+        "requests": 246977,
+        "hits": 2755,
+        "covered": 90486,
+        "coverage": 0.3663741967875551,
+        "full_hr50": 0.0111548848678217,
+        "in_catalog_hr50": 0.03044669893685211,
+        "recall50": 0.011124517667637068,
+        "ndcg10": 0.005083959742829593,
+        "mean_returned": 50.0,
+        "targets": 247547,
+        "out_of_catalog": 156955,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 72,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "1-3": {
+            "targets": 1680,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "4-50": {
+            "targets": 41744,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "4-5": {
+            "targets": 2583,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "6-50": {
+            "targets": 39161,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 2755,
+            "hr50": 0.058497536945812806
+          }
+        },
+        "preference": {
+          "pairs": 2345,
+          "contexts": 2345,
+          "win_rate": 0.49957356076759063,
+          "tie_rate": 0.00810234541577825,
+          "gauc": 0.49957356076759063
+        }
+      },
+      "recent_exposure": {
+        "requests": 246977,
+        "hits": 573,
+        "covered": 90486,
+        "coverage": 0.3663741967875551,
+        "full_hr50": 0.002320054094105929,
+        "in_catalog_hr50": 0.006332471321530402,
+        "recall50": 0.002316005134081311,
+        "ndcg10": 0.0004125628631606262,
+        "mean_returned": 43.990586167942766,
+        "targets": 247547,
+        "out_of_catalog": 156955,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 72,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "1-3": {
+            "targets": 1680,
+            "hits": 1,
+            "hr50": 0.0005952380952380953
+          },
+          "4-50": {
+            "targets": 41744,
+            "hits": 162,
+            "hr50": 0.0038807972403219625
+          },
+          "4-5": {
+            "targets": 2583,
+            "hits": 7,
+            "hr50": 0.0027100271002710027
+          },
+          "6-50": {
+            "targets": 39161,
+            "hits": 155,
+            "hr50": 0.003958019458134368
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 410,
+            "hr50": 0.008705622558179039
+          }
+        },
+        "preference": {
+          "pairs": 2345,
+          "contexts": 2345,
+          "win_rate": 0.49936034115138594,
+          "tie_rate": 0.9884861407249467,
+          "gauc": 0.49936034115138594
+        }
+      },
+      "itemcf": {
+        "requests": 246977,
+        "hits": 1496,
+        "covered": 90486,
+        "coverage": 0.3663741967875551,
+        "full_hr50": 0.006057244196828045,
+        "in_catalog_hr50": 0.016532944322878676,
+        "recall50": 0.006045097316754192,
+        "ndcg10": 0.0007845095334043415,
+        "mean_returned": 48.1247201156383,
+        "targets": 247547,
+        "out_of_catalog": 156955,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 72,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "1-3": {
+            "targets": 1680,
+            "hits": 9,
+            "hr50": 0.005357142857142857
+          },
+          "4-50": {
+            "targets": 41744,
+            "hits": 489,
+            "hr50": 0.011714258336527405
+          },
+          "4-5": {
+            "targets": 2583,
+            "hits": 31,
+            "hr50": 0.012001548586914441
+          },
+          "6-50": {
+            "targets": 39161,
+            "hits": 458,
+            "hr50": 0.011695309108551875
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 1000,
+            "hr50": 0.02123322575165619
+          }
+        },
+        "preference": {
+          "pairs": 2345,
+          "contexts": 2345,
+          "win_rate": 0.4965884861407249,
+          "tie_rate": 0.8925373134328358,
+          "gauc": 0.4965884861407249
+        }
+      },
+      "itemcf_minus_popular": {
+        "delta": -0.005097640670993655,
+        "ci95": [
+          -0.005628256882219802,
+          -0.004627961308138005
+        ],
+        "users": 246977,
+        "draws": 1000,
+        "seed": 42
+      }
+    },
+    "500000": {
+      "preference_protocol": {
+        "source": "pairs_500000",
+        "same_second_only": true,
+        "followup_seconds": 1800
+      },
+      "popular": {
+        "requests": 246977,
+        "hits": 2755,
+        "covered": 106943,
+        "coverage": 0.4330079319126882,
+        "full_hr50": 0.0111548848678217,
+        "in_catalog_hr50": 0.02576138690704394,
+        "recall50": 0.011124517667637068,
+        "ndcg10": 0.005083959742829593,
+        "mean_returned": 50.0,
+        "targets": 247547,
+        "out_of_catalog": 140461,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 1362,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "1-3": {
+            "targets": 9532,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "4-50": {
+            "targets": 49096,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "4-5": {
+            "targets": 6176,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "6-50": {
+            "targets": 42920,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 2755,
+            "hr50": 0.058497536945812806
+          }
+        },
+        "preference": {
+          "pairs": 3194,
+          "contexts": 3194,
+          "win_rate": 0.5023481527864746,
+          "tie_rate": 0.014088916718847839,
+          "gauc": 0.5023481527864746
+        }
+      },
+      "recent_exposure": {
+        "requests": 246977,
+        "hits": 573,
+        "covered": 106943,
+        "coverage": 0.4330079319126882,
+        "full_hr50": 0.002320054094105929,
+        "in_catalog_hr50": 0.0053579944456392655,
+        "recall50": 0.002316005134081311,
+        "ndcg10": 0.0003846867570807673,
+        "mean_returned": 46.707195406859746,
+        "targets": 247547,
+        "out_of_catalog": 140461,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 1362,
+            "hits": 1,
+            "hr50": 0.0007342143906020558
+          },
+          "1-3": {
+            "targets": 9532,
+            "hits": 11,
+            "hr50": 0.0011540075535039866
+          },
+          "4-50": {
+            "targets": 49096,
+            "hits": 161,
+            "hr50": 0.003279289555157243
+          },
+          "4-5": {
+            "targets": 6176,
+            "hits": 10,
+            "hr50": 0.0016191709844559584
+          },
+          "6-50": {
+            "targets": 42920,
+            "hits": 151,
+            "hr50": 0.003518173345759553
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 400,
+            "hr50": 0.008493290300662476
+          }
+        },
+        "preference": {
+          "pairs": 3194,
+          "contexts": 3194,
+          "win_rate": 0.4996869129618034,
+          "tie_rate": 0.9906073888541015,
+          "gauc": 0.4996869129618034
+        }
+      },
+      "itemcf": {
+        "requests": 246977,
+        "hits": 784,
+        "covered": 106943,
+        "coverage": 0.4330079319126882,
+        "full_hr50": 0.0031743846593002586,
+        "in_catalog_hr50": 0.007331008107122486,
+        "recall50": 0.0031683112192633324,
+        "ndcg10": 0.0003119982160058361,
+        "mean_returned": 48.44888795312924,
+        "targets": 247547,
+        "out_of_catalog": 140461,
+        "in_catalog_buckets": {
+          "0": {
+            "targets": 1362,
+            "hits": 0,
+            "hr50": 0.0
+          },
+          "1-3": {
+            "targets": 9532,
+            "hits": 62,
+            "hr50": 0.006504406210658833
+          },
+          "4-50": {
+            "targets": 49096,
+            "hits": 350,
+            "hr50": 0.007128890337298354
+          },
+          "4-5": {
+            "targets": 6176,
+            "hits": 50,
+            "hr50": 0.008095854922279792
+          },
+          "6-50": {
+            "targets": 42920,
+            "hits": 300,
+            "hr50": 0.006989748369058714
+          },
+          "51+": {
+            "targets": 47096,
+            "hits": 373,
+            "hr50": 0.00791999320536776
+          }
+        },
+        "preference": {
+          "pairs": 3194,
+          "contexts": 3194,
+          "win_rate": 0.49874765184721354,
+          "tie_rate": 0.9273638071383845,
+          "gauc": 0.49874765184721354
+        }
+      },
+      "itemcf_minus_popular": {
+        "delta": -0.007980500208521441,
+        "ci95": [
+          -0.00848267247557465,
+          -0.007555156957935354
+        ],
+        "users": 246977,
+        "draws": 1000,
+        "seed": 42
+      }
+    }
+  }
+}

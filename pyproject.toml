@@ -1,0 +1,12 @@
+[project]
+name = "recsys-gr"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy==2.5.5","pyarrow==26.0.1","requests==2.34.2","numba==0.68.1","scipy==1.18.1"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+cache_dir = "work/pytest_cache"
+[tool.ruff]
+cache-dir = "work/ruff"
+line-length = 105

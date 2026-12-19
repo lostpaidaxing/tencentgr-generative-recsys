@@ -1,0 +1,33 @@
+{
+  "va_rows": 8192,
+  "vb_rows": 8192,
+  "binding": {
+    "catalog_hash": "5cd997a3181f3f4d3ac10f847151a3f3031c22902c3ae023f47ca3ee66d7676d",
+    "dense_hash": "40fd6972e6f7f96ca82f6fe6326d71a74d1139d779e7d12402d481b5245694fc",
+    "gen_hash": "101b0d86b6c7f01ec53d66302072582e730e79f87f24d794a930aadbd86c1eec",
+    "trie_hash": "9f4cf38027b809fcf53ad69f653d9a40d055ded00d03e662f9b5bf9c024ed3a6",
+    "group": "g0",
+    "width": 25,
+    "n": 200000
+  },
+  "all_cache_hashes_checked": true,
+  "disjoint_users": true,
+  "matched_hits": {
+    "Dense": 31,
+    "Gen": 1,
+    "RRF": 31,
+    "linear": 30,
+    "mlp": 20,
+    "din": 35
+  },
+  "union": 39,
+  "online_smoke": "CPU BF16 B=4",
+  "verified_routes": {
+    "rank_timeout": "rrf",
+    "gen_timeout": "dense",
+    "empty_paths": "dense",
+    "dense_error": "gen",
+    "no_history": "popular",
+    "both": "popular"
+  }
+}

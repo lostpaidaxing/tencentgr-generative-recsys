@@ -1,0 +1,27 @@
+{
+  "fast200k": {
+    "archive_bytes": 3660402856,
+    "sizes": [
+      200000
+    ],
+    "file_count": 140,
+    "stale": [],
+    "manifest_sha256": "7f52e6d7feecc4e16484c0a3d44d8bbb75db44dc6ba0c72d4b45c1e4d3dd9625",
+    "shell_lf_no_bom": true,
+    "sha256": "4593ede5003be68e4d09ee09c95bd76fbe20b2909b636bcb2a8a2394c538b6ce",
+    "matched_verified_staging": true
+  },
+  "full": {
+    "archive_bytes": 5527273293,
+    "sizes": [
+      200000,
+      500000
+    ],
+    "file_count": 186,
+    "stale": [],
+    "manifest_sha256": "2090219f0ce8a145a6602c19f7238d2017ce987d5977a9ae0af08cd7f8da68e5",
+    "shell_lf_no_bom": true,
+    "sha256": "22d8d27404520aea85829ecfd0411b7570e98db70f7c621c7171d70656ae07f1",
+    "matched_verified_staging": true
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "200000": {
+    "missing": 3169,
+    "missing_fraction": 0.015845,
+    "g0": {
+      "largest_missing_only": 400,
+      "largest_touching_missing": 401
+    },
+    "g3": {
+      "largest_missing_only": 382,
+      "largest_touching_missing": 382
+    },
+    "train": {
+      "same": {
+        "kept": 6252,
+        "common": 6232,
+        "fine": 611
+      },
+      "prior": {
+        "kept": 50106,
+        "common": 50038,
+        "fine": 3932
+      }
+    },
+    "vb": {
+      "same": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      },
+      "prior": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      }
+    },
+    "test": {
+      "same": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      },
+      "prior": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      }
+    }
+  },
+  "500000": {
+    "missing": 7761,
+    "missing_fraction": 0.015522,
+    "g0": {
+      "largest_missing_only": 1179,
+      "largest_touching_missing": 1179
+    },
+    "g3": {
+      "largest_missing_only": 1179,
+      "largest_touching_missing": 1184
+    },
+    "train": {
+      "same": {
+        "kept": 10647,
+        "common": 10600,
+        "fine": 1063
+      },
+      "prior": {
+        "kept": 84522,
+        "common": 84355,
+        "fine": 7693
+      }
+    },
+    "vb": {
+      "same": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      },
+      "prior": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      }
+    },
+    "test": {
+      "same": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      },
+      "prior": {
+        "kept": 0,
+        "common": 0,
+        "fine": 0
+      }
+    }
+  }
+}

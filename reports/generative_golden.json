@@ -1,0 +1,10 @@
+{
+  "requests": 100,
+  "items": 14,
+  "leaves": 10,
+  "k": 10,
+  "ordered_exact": 100,
+  "all_paths": 100,
+  "max_path_error": 9.5367431640625e-07,
+  "max_score_error": 9.5367431640625e-07
+}

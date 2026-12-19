@@ -1,0 +1,22 @@
+{
+  "pairs_200000": {
+    "total": 73040,
+    "alternatives": 0,
+    "changed": 0
+  },
+  "pairs_p95_200000": {
+    "total": 6248,
+    "alternatives": 0,
+    "changed": 0
+  },
+  "pairs_500000": {
+    "total": 95151,
+    "alternatives": 0,
+    "changed": 0
+  },
+  "pairs_p95_500000": {
+    "total": 10641,
+    "alternatives": 0,
+    "changed": 0
+  }
+}

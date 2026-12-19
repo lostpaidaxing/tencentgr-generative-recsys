@@ -1,0 +1,50 @@
+{
+  "users_inverted": 0,
+  "inversions": 0,
+  "duplicates": 7,
+  "equal_deltas": 264461,
+  "tie_groups": 264457,
+  "long_all_click": 0,
+  "long_zero_span": 0,
+  "users_missing": 344817,
+  "users_empty": 0,
+  "long_all_expose": 13467,
+  "raw": 90223574,
+  "raw_empty": 0,
+  "missing_action": 790581,
+  "raw_exp": 80656635,
+  "raw_click": 8776358,
+  "events": 89432986,
+  "clicks": 8776357,
+  "time": [
+    1728921670,
+    1744424410,
+    1746851475,
+    1747554093,
+    1747809424,
+    1748907455
+  ],
+  "cuts": [
+    1747554093,
+    1747809424
+  ],
+  "scale": 1,
+  "lengths": [
+    5.0,
+    30.0,
+    75.0,
+    86.0,
+    94.0,
+    97.0,
+    99.0,
+    100.0,
+    100.0,
+    100.0
+  ],
+  "salt_joint": [
+    250529,
+    250246,
+    250812,
+    250258
+  ]
+}

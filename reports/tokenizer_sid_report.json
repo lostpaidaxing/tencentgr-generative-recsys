@@ -1,0 +1,1182 @@
+{
+  "200000": {
+    "n": 200000,
+    "real": 196831,
+    "seed": 42,
+    "iterations": 8,
+    "leaf_cap": 8,
+    "catalog_hash": "5cd997a3181f3f4d3ac10f847151a3f3031c22902c3ae023f47ca3ee66d7676d",
+    "alpha": 0.5,
+    "groups": {
+      "g0": {
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "residual_mse_sum": 0.27203720808029175,
+        "elapsed_s": 9.430001800064929,
+        "sid_hash": "1097b43399d18a0d9927dcaed17807da60ec5d093f5e15d9b94e4173b539c3d4",
+        "books_hash": "66fc44d0ecac816ff8539b0fe55f3758e410b05d08ed1c7c04218cbacfb58f34",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.67005726622745,
+          255.52015987798677,
+          255.93747035933185
+        ],
+        "leaves": 152212,
+        "collision": 0.23894000000000004,
+        "p95": 3.0,
+        "max": 8,
+        "missing_leaves": 533,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.2290442054351195,
+        "assignment_audit": {
+          "changed": [
+            22908,
+            29220,
+            37577
+          ],
+          "nearest_last_collision": 0.27215,
+          "nearest_last_max": 64,
+          "nearest_last_residual": 0.2666424810886383,
+          "actual_residual": 0.27203720808029175
+        },
+        "trie_hash": "9f4cf38027b809fcf53ad69f653d9a40d055ded00d03e662f9b5bf9c024ed3a6"
+      },
+      "g1": {
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "residual_mse_sum": 0.27203720808029175,
+        "elapsed_s": 5.2538395000156015,
+        "sid_hash": "1097b43399d18a0d9927dcaed17807da60ec5d093f5e15d9b94e4173b539c3d4",
+        "books_hash": "66fc44d0ecac816ff8539b0fe55f3758e410b05d08ed1c7c04218cbacfb58f34",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.67005726622745,
+          255.52015987798677,
+          255.93747035933185
+        ],
+        "leaves": 152212,
+        "collision": 0.23894000000000004,
+        "p95": 3.0,
+        "max": 8,
+        "missing_leaves": 533,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.2290442054351195,
+        "trie_hash": "9f4cf38027b809fcf53ad69f653d9a40d055ded00d03e662f9b5bf9c024ed3a6"
+      },
+      "g2": {
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "residual_mse_sum": 0.3105630874633789,
+        "elapsed_s": 5.140743399970233,
+        "sid_hash": "b504c844568df29cc2ca20f3eb602a925ffe9923eb60f5771bd1d765553bc6db",
+        "books_hash": "9f42b6540ca5255be8379d02743b17f1631a578c7001a0f6c33b1fb733c99d20",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.67005726622745,
+          255.6890085320909,
+          255.92552868028736
+        ],
+        "leaves": 147766,
+        "collision": 0.26117,
+        "p95": 3.0,
+        "max": 8,
+        "missing_leaves": 778,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.2525466008911198,
+        "trie_hash": "8b85a9cbeaa6a7aa73d5582bd8f4d1844b71f57275186ff4f1d24b107a696aa3"
+      },
+      "g2m": {
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "residual_mse_sum": 0.3085181415081024,
+        "elapsed_s": 5.216842600028031,
+        "sid_hash": "c77aa1782c406762ca6c83604a123f30492259f824bdcbec1d5850af55791f3b",
+        "books_hash": "8bd08a1a20d83c26faff7e68c2298539954453891e9197ce2c380de2de30d451",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.67005726622745,
+          255.74162995389418,
+          255.9155393637844
+        ],
+        "leaves": 147621,
+        "collision": 0.261895,
+        "p95": 3.0,
+        "max": 8,
+        "missing_leaves": 800,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.2534356884840294,
+        "trie_hash": "72ea3257bac592e3adec5dc9a82bf802e25d1e97b1662f842684aaa25ccd06b4"
+      },
+      "g3": {
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "residual_mse_sum": 0.28875917196273804,
+        "elapsed_s": 5.710194999934174,
+        "sid_hash": "9076975f7d1d02dfc588d4933ea93887154255d4289229d504743bed1c397fa7",
+        "books_hash": "c0a55f55e1dd5d47cc4a612190ce965eaaca9fc52be01fb5c824e764cbc921be",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.67005726622745,
+          255.70854234200698,
+          255.8957477895012
+        ],
+        "leaves": 149081,
+        "collision": 0.254595,
+        "p95": 3.0,
+        "max": 8,
+        "missing_leaves": 639,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.24527640463138434,
+        "assignment_audit": {
+          "changed": [
+            22908,
+            33186,
+            38059
+          ],
+          "nearest_last_collision": 0.29157,
+          "nearest_last_max": 64,
+          "nearest_last_residual": 0.28270846605300903,
+          "actual_residual": 0.28875917196273804
+        },
+        "trie_hash": "fa3caa05a2da13d957dbf3e435113228e6d810a28f017ede228108d8e378ae16"
+      },
+      "ema82": {
+        "fit": 196831,
+        "seed": 42,
+        "batch": 2048,
+        "device": "cpu",
+        "source": 82,
+        "catalog_hash": "5cd997a3181f3f4d3ac10f847151a3f3031c22902c3ae023f47ca3ee66d7676d",
+        "sid_hash": "77611c7a99fc7befd85ab86d6eb5d62f64ce40a1aae1a8b2c5b48db35a3e93aa",
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.1621280908584595,
+            "reconstruction": 1.1545109748840332,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 20.12277710007038
+          },
+          {
+            "epoch": 2,
+            "loss": 0.8719613552093506,
+            "reconstruction": 0.8506196141242981,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 34.982934300089255
+          },
+          {
+            "epoch": 3,
+            "loss": 0.784742534160614,
+            "reconstruction": 0.7453041672706604,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 49.179543400066905
+          },
+          {
+            "epoch": 4,
+            "loss": 0.7292508482933044,
+            "reconstruction": 0.678579568862915,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 60.458356000017375
+          },
+          {
+            "epoch": 5,
+            "loss": 0.6940059065818787,
+            "reconstruction": 0.6378905773162842,
+            "restarts": [
+              241,
+              135,
+              0
+            ],
+            "elapsed_s": 70.74396790005267
+          }
+        ],
+        "used": [
+          255,
+          256,
+          256
+        ],
+        "perplexity": [
+          53.45436023368129,
+          111.2751847765814,
+          233.72401153895427
+        ],
+        "leaves": 64571,
+        "collision": 0.677145,
+        "p95": 9.0,
+        "max": 1382,
+        "missing_leaves": 184,
+        "max_missing": 400,
+        "max_touching_missing": 531,
+        "real_collision": 0.6721451397391671,
+        "trie_hash": "88ee6fd2dd9f62df138aa9867532ccc215a11e3945c1978f30b4fe91316a9bd2"
+      },
+      "ema82_slow": {
+        "fit": 196831,
+        "seed": 42,
+        "batch": 2048,
+        "device": "cpu",
+        "source": 82,
+        "slow": true,
+        "catalog_hash": "5cd997a3181f3f4d3ac10f847151a3f3031c22902c3ae023f47ca3ee66d7676d",
+        "sid_hash": "6f4dd96bb1c16a12dae65260461609c9e939fa07ed7895cbc70a841e406e4c3c",
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.2439625263214111,
+            "reconstruction": 1.2438571453094482,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 18.638360999990255
+          },
+          {
+            "epoch": 2,
+            "loss": 1.0525927543640137,
+            "reconstruction": 1.0521517992019653,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 31.516259199939668
+          },
+          {
+            "epoch": 3,
+            "loss": 0.8727558255195618,
+            "reconstruction": 0.8717646598815918,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 46.506620300002396
+          },
+          {
+            "epoch": 4,
+            "loss": 0.7978959679603577,
+            "reconstruction": 0.7924480438232422,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 60.239979599951766
+          },
+          {
+            "epoch": 5,
+            "loss": 0.7597278356552124,
+            "reconstruction": 0.7375020980834961,
+            "restarts": [
+              213,
+              121,
+              44
+            ],
+            "elapsed_s": 73.58763349999208
+          }
+        ],
+        "used": [
+          252,
+          256,
+          254
+        ],
+        "perplexity": [
+          109.55850852118007,
+          139.31475451517127,
+          145.52095791800164
+        ],
+        "leaves": 78714,
+        "collision": 0.60643,
+        "p95": 7.0,
+        "max": 949,
+        "missing_leaves": 180,
+        "max_missing": 400,
+        "max_touching_missing": 400,
+        "real_collision": 0.6007285437761328,
+        "trie_hash": "8628606ec68fbff445503e524e288ced52848a8ec6f705c800adc812c2477671"
+      },
+      "b81": {
+        "catalog_hash": "5cd997a3181f3f4d3ac10f847151a3f3031c22902c3ae023f47ca3ee66d7676d",
+        "fit": 186517,
+        "seed": 42,
+        "source": 81,
+        "books_hash": "280ccde251595ea266ba748fc3485f2d9093f301e8fbe2897fbd2f59d510f8a2",
+        "marginal_overflow": [
+          0,
+          0,
+          0
+        ],
+        "sid_hash": "e9224e39c9bef6984f011d03c928aeafbc41d95873f4fadc10e92f55f97bfc7d",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          222.26029286948193,
+          255.8642423578093,
+          248.66712454297632
+        ],
+        "leaves": 85599,
+        "collision": 0.572005,
+        "p95": 8.0,
+        "max": 8,
+        "missing_leaves": 1702,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.5501804125093155,
+        "trie_hash": "13ec282473930c3e35f4001a67fdaf3d24696f12d66e81182f667c8fb127871c"
+      }
+    },
+    "preferences": {
+      "pairs": {
+        "train": {
+          "rows": 73153,
+          "common": 73040,
+          "fine": 5678,
+          "matrix": [
+            [
+              17,
+              0,
+              32,
+              13
+            ],
+            [
+              0,
+              67362,
+              0,
+              0
+            ],
+            [
+              29,
+              0,
+              5248,
+              197
+            ],
+            [
+              22,
+              0,
+              105,
+              128
+            ]
+          ],
+          "common_same": 73040,
+          "fine_same": 5678
+        },
+        "vb": {
+          "rows": 2345,
+          "common": 2341,
+          "fine": 196,
+          "matrix": [
+            [
+              0,
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              2145,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              180,
+              8
+            ],
+            [
+              0,
+              0,
+              5,
+              3
+            ]
+          ],
+          "common_same": 2341,
+          "fine_same": 196
+        },
+        "test": {
+          "rows": 1734,
+          "common": 1729,
+          "fine": 210,
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1519,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              192,
+              6
+            ],
+            [
+              3,
+              0,
+              6,
+              6
+            ]
+          ],
+          "common_same": 1729,
+          "fine_same": 210
+        }
+      },
+      "pairs_p95": {
+        "train": {
+          "rows": 56358,
+          "common": 56332,
+          "fine": 3874,
+          "matrix": [
+            [
+              3,
+              0,
+              1,
+              7
+            ],
+            [
+              0,
+              52458,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              3616,
+              135
+            ],
+            [
+              6,
+              0,
+              52,
+              71
+            ]
+          ],
+          "common_same": 6248,
+          "fine_same": 558
+        },
+        "vb": {
+          "rows": 0,
+          "common": 0,
+          "fine": 0,
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "common_same": 0,
+          "fine_same": 0
+        },
+        "test": {
+          "rows": 0,
+          "common": 0,
+          "fine": 0,
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "common_same": 0,
+          "fine_same": 0
+        }
+      }
+    }
+  },
+  "500000": {
+    "n": 500000,
+    "real": 492239,
+    "seed": 42,
+    "iterations": 8,
+    "leaf_cap": 8,
+    "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+    "alpha": 0.5,
+    "groups": {
+      "g0": {
+        "marginal_overflow": [
+          0,
+          11,
+          0
+        ],
+        "residual_mse_sum": 0.27690887451171875,
+        "elapsed_s": 27.653123699943535,
+        "sid_hash": "018b8627e7ae2388419a523e8440895f4da862ed56cdbbc691ffbc90d6879cce",
+        "books_hash": "8152214c76afaf9a5299f664740e69b3b473253bc50dc39451aa579ba1514725",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.63641409941607,
+          255.80241991303419,
+          255.9620243355038
+        ],
+        "leaves": 342905,
+        "collision": 0.31418999999999997,
+        "p95": 4.0,
+        "max": 8,
+        "missing_leaves": 1210,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.30542074073773107,
+        "assignment_audit": {
+          "changed": [
+            52884,
+            104706,
+            106599
+          ],
+          "nearest_last_collision": 0.359676,
+          "nearest_last_max": 64,
+          "nearest_last_residual": 0.2697572410106659,
+          "actual_residual": 0.27690887451171875
+        },
+        "trie_hash": "d1c3b15df6920d5ae307abaf0dab6271def4aed04bcd6aa4d068070a79d87f60"
+      },
+      "g1": {
+        "marginal_overflow": [
+          0,
+          11,
+          0
+        ],
+        "residual_mse_sum": 0.27690887451171875,
+        "elapsed_s": 13.64077180007007,
+        "sid_hash": "018b8627e7ae2388419a523e8440895f4da862ed56cdbbc691ffbc90d6879cce",
+        "books_hash": "8152214c76afaf9a5299f664740e69b3b473253bc50dc39451aa579ba1514725",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.63641409941607,
+          255.80241991303419,
+          255.9620243355038
+        ],
+        "leaves": 342905,
+        "collision": 0.31418999999999997,
+        "p95": 4.0,
+        "max": 8,
+        "missing_leaves": 1210,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.30542074073773107,
+        "trie_hash": "d1c3b15df6920d5ae307abaf0dab6271def4aed04bcd6aa4d068070a79d87f60"
+      },
+      "g2": {
+        "marginal_overflow": [
+          0,
+          10,
+          0
+        ],
+        "residual_mse_sum": 0.301513135433197,
+        "elapsed_s": 15.949477400048636,
+        "sid_hash": "6effc92639ea8689598071dfa38fd7d56099a62411a22d747840b072ca2c7301",
+        "books_hash": "a26a78596f4064ae974a236968b6ff84367ef6c9bbf6db24cec28bcede9ee452",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.63641409941607,
+          255.82945621385005,
+          255.9543131912602
+        ],
+        "leaves": 337956,
+        "collision": 0.32408800000000004,
+        "p95": 4.0,
+        "max": 8,
+        "missing_leaves": 1613,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.31611066981689784,
+        "trie_hash": "c22212f6cc603ef3103bd59486e20c8226961038f25a01320b62c12fdc988fc1"
+      },
+      "g2m": {
+        "marginal_overflow": [
+          0,
+          11,
+          0
+        ],
+        "residual_mse_sum": 0.2971424162387848,
+        "elapsed_s": 23.6099384999834,
+        "sid_hash": "70745e2b1407cc3885de9698e51d923a4a51e4609faaa5ed56384a9c4d7de43d",
+        "books_hash": "f811f7c155ffe3b0e1970a3d1443bf9f5cb924fd15676efdf168e75805876725",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.63641409941607,
+          255.8558681433459,
+          255.9503980983793
+        ],
+        "leaves": 339900,
+        "collision": 0.32020000000000004,
+        "p95": 4.0,
+        "max": 8,
+        "missing_leaves": 1526,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.3120191614236174,
+        "trie_hash": "87f065acc669dd064f8a6fec98ac9c90afa69d0242796d426e294f17afce6b24"
+      },
+      "g3": {
+        "marginal_overflow": [
+          0,
+          14,
+          1
+        ],
+        "residual_mse_sum": 0.28641754388809204,
+        "elapsed_s": 22.24515730002895,
+        "sid_hash": "4bef8fad02c81bafd481d90eee5c1777d698be1e864006185e3c4ef7453ef2d7",
+        "books_hash": "943d170302c53e51061a86654c65ffc20275cb8f9ee9fc3e6bcf32ebe47886ef",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          255.63641409941607,
+          255.82178880088915,
+          255.96109372667752
+        ],
+        "leaves": 341250,
+        "collision": 0.3175,
+        "p95": 4.0,
+        "max": 8,
+        "missing_leaves": 1340,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.3090043657654107,
+        "assignment_audit": {
+          "changed": [
+            52884,
+            121722,
+            107064
+          ],
+          "nearest_last_collision": 0.36523399999999995,
+          "nearest_last_max": 64,
+          "nearest_last_residual": 0.278937429189682,
+          "actual_residual": 0.28641754388809204
+        },
+        "trie_hash": "730f3fc58da38434c05462d577e58e249a18ed04f12fc9eb7efe58a99fc6c7c0"
+      },
+      "ema82": {
+        "fit": 492239,
+        "seed": 42,
+        "batch": 2048,
+        "device": "cpu",
+        "source": 82,
+        "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+        "sid_hash": "af62187bb778c9834daa522ad981cfb3832120738e75ea621facbbda2831f158",
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 0.9688466191291809,
+            "reconstruction": 0.950368344783783,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 31.918290699948557
+          },
+          {
+            "epoch": 2,
+            "loss": 0.7248408794403076,
+            "reconstruction": 0.6718425750732422,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 68.88350939995144
+          },
+          {
+            "epoch": 3,
+            "loss": 0.6552343964576721,
+            "reconstruction": 0.5910829305648804,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 98.26203949993942
+          },
+          {
+            "epoch": 4,
+            "loss": 0.6172458529472351,
+            "reconstruction": 0.5488975048065186,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 127.94990509992931
+          },
+          {
+            "epoch": 5,
+            "loss": 0.6001507043838501,
+            "reconstruction": 0.5278884172439575,
+            "restarts": [
+              232,
+              0,
+              0
+            ],
+            "elapsed_s": 156.0339828999713
+          }
+        ],
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          58.13501616755541,
+          185.46614482929212,
+          229.75828913343304
+        ],
+        "leaves": 128427,
+        "collision": 0.743146,
+        "p95": 13.0,
+        "max": 1472,
+        "missing_leaves": 248,
+        "max_missing": 1179,
+        "max_touching_missing": 1472,
+        "real_collision": 0.7392140809647346,
+        "trie_hash": "d747c2d3688e32550020be5969b847d1b8480ed1acebb3282dbabe05df6c63da"
+      },
+      "ema82_slow": {
+        "fit": 492239,
+        "seed": 42,
+        "batch": 2048,
+        "device": "cpu",
+        "source": 82,
+        "slow": true,
+        "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+        "sid_hash": "33b5453753292680d2416885a90558dac4b433c31fe9c1a6ef7a4e6e3d3df75a",
+        "history": [
+          {
+            "epoch": 1,
+            "loss": 1.0967087745666504,
+            "reconstruction": 1.096318244934082,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 45.931810199981555
+          },
+          {
+            "epoch": 2,
+            "loss": 0.7951874732971191,
+            "reconstruction": 0.7858239412307739,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 85.3780002000276
+          },
+          {
+            "epoch": 3,
+            "loss": 0.7025946378707886,
+            "reconstruction": 0.6708786487579346,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 114.8100226999959
+          },
+          {
+            "epoch": 4,
+            "loss": 0.6378927826881409,
+            "reconstruction": 0.6044535040855408,
+            "restarts": [
+              0,
+              0,
+              0
+            ],
+            "elapsed_s": 144.06360340001993
+          },
+          {
+            "epoch": 5,
+            "loss": 0.6030992865562439,
+            "reconstruction": 0.5665413737297058,
+            "restarts": [
+              206,
+              0,
+              0
+            ],
+            "elapsed_s": 173.04905589995906
+          }
+        ],
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          78.5295348107724,
+          209.5448385446651,
+          240.7687568779678
+        ],
+        "leaves": 192680,
+        "collision": 0.6146400000000001,
+        "p95": 8.0,
+        "max": 1295,
+        "missing_leaves": 241,
+        "max_missing": 1179,
+        "max_touching_missing": 1295,
+        "real_collision": 0.6087936957453595,
+        "trie_hash": "44aa7cc3c9e8345a298ca2e86ddf128ce0e428845fe3d404605603e0f9318b1e"
+      },
+      "b81": {
+        "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+        "fit": 465965,
+        "seed": 42,
+        "source": 81,
+        "books_hash": "29919aefb4edf898dbdbe3134b0179a45433f77e263cc124a3aeec63a9ab342c",
+        "marginal_overflow": [
+          0,
+          0,
+          17
+        ],
+        "sid_hash": "c3cb9bf9cbd241cef99a753604984be3b48d0bcdeaee85d7c6e692aa520036bc",
+        "used": [
+          256,
+          256,
+          256
+        ],
+        "perplexity": [
+          233.70477280060504,
+          255.94561286866917,
+          251.1881829833749
+        ],
+        "leaves": 182910,
+        "collision": 0.63418,
+        "p95": 8.0,
+        "max": 8,
+        "missing_leaves": 4342,
+        "max_missing": 8,
+        "max_touching_missing": 8,
+        "real_collision": 0.6167351625122058,
+        "trie_hash": "c59fed779d9d64405a2b3dacf8f26c791d564318b0341648b3dc67c0162fbfec"
+      }
+    },
+    "preferences": {
+      "pairs": {
+        "train": {
+          "rows": 95257,
+          "common": 95151,
+          "fine": 8167,
+          "matrix": [
+            [
+              17,
+              0,
+              19,
+              24
+            ],
+            [
+              0,
+              86984,
+              0,
+              0
+            ],
+            [
+              23,
+              0,
+              7715,
+              168
+            ],
+            [
+              23,
+              0,
+              112,
+              172
+            ]
+          ],
+          "common_same": 95151,
+          "fine_same": 8167
+        },
+        "vb": {
+          "rows": 3194,
+          "common": 3189,
+          "fine": 286,
+          "matrix": [
+            [
+              2,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2903,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              275,
+              7
+            ],
+            [
+              1,
+              0,
+              2,
+              2
+            ]
+          ],
+          "common_same": 3189,
+          "fine_same": 286
+        },
+        "test": {
+          "rows": 2313,
+          "common": 2310,
+          "fine": 313,
+          "matrix": [
+            [
+              1,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1997,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              295,
+              6
+            ],
+            [
+              0,
+              0,
+              1,
+              11
+            ]
+          ],
+          "common_same": 2310,
+          "fine_same": 313
+        }
+      },
+      "pairs_p95": {
+        "train": {
+          "rows": 95169,
+          "common": 95133,
+          "fine": 7343,
+          "matrix": [
+            [
+              7,
+              0,
+              7,
+              4
+            ],
+            [
+              0,
+              87790,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              7045,
+              131
+            ],
+            [
+              9,
+              0,
+              81,
+              86
+            ]
+          ],
+          "common_same": 10641,
+          "fine_same": 963
+        },
+        "vb": {
+          "rows": 0,
+          "common": 0,
+          "fine": 0,
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "common_same": 0,
+          "fine_same": 0
+        },
+        "test": {
+          "rows": 0,
+          "common": 0,
+          "fine": 0,
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "common_same": 0,
+          "fine_same": 0
+        }
+      }
+    }
+  }
+}

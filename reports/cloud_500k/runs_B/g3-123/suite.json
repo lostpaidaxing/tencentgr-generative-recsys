@@ -1,0 +1,76 @@
+{
+  "n": 500000,
+  "split": "vb",
+  "binding": {
+    "catalog_hash": "0971691e0b4d35681685fd0806b130611e446c68d895b42ae8216d862ed9e179",
+    "group": "g3",
+    "inference": {
+      "amp": "bf16",
+      "batch": 64,
+      "device": "cuda",
+      "torch": "2.14.1+cu130"
+    },
+    "model_hash": "d401b846de97fa9ff8c15de551d2abbf31902ddf0a16f6fbfefbea4d11708ab0",
+    "n": 500000,
+    "request_hash": "fec417d7e71b6c753739b225049a795bbf3ca3c98db21348c54d3587962ce901",
+    "source_hashes": {
+      "leaf_size": "34af0236f77564d16acff47c9640bde46c6eea1eda728672d029628d4d7cb088",
+      "path_logp": "68e08e444580e0885d789e9934c9e015a4f21bdf623843e10b5b8fdbe24cb17a",
+      "req_idx": "4ff21ec3fd1870252ba72b819dce2bcba2a8ceefc341abe8409bf3d4a87f3696",
+      "scores": "a870a8ce5c9f65bf926c3b2d7e56f367725ed1096863e2620994b61a258eb53b",
+      "slots": "f004162bd26d23f1e1b819260f6b3fbc725e2378c7bb39939d1e819d5f5f2ba2",
+      "uid": "d4fec48bc48c44219d3781930a12791417d3fad11431c88d569c71ad8b8bc5d3",
+      "valid": "94207a89b038bb4f1f9df3d5b0b47e1d06d07f0db35bde1df258c69949c60027"
+    },
+    "split": "vb",
+    "trie_hash": "730f3fc58da38434c05462d577e58e249a18ed04f12fc9eb7efe58a99fc6c7c0",
+    "width": 100
+  },
+  "metrics": {
+    "model": {
+      "requests": 246977,
+      "hits": 9177,
+      "covered": 106943,
+      "coverage": 0.4330079319126882,
+      "full_hr50": 0.03715730614591642,
+      "in_catalog_hr50": 0.08581206811104981,
+      "recall50": 0.037078351425436376,
+      "ndcg10": 0.00960910702260847,
+      "mean_returned": 50.0,
+      "targets": 247547,
+      "out_of_catalog": 140461,
+      "in_catalog_buckets": {
+        "0": {
+          "targets": 1362,
+          "hits": 0,
+          "hr50": 0.0
+        },
+        "1-3": {
+          "targets": 9532,
+          "hits": 15,
+          "hr50": 0.0015736466638690725
+        },
+        "4-50": {
+          "targets": 49096,
+          "hits": 438,
+          "hr50": 0.008921297050676227
+        },
+        "4-5": {
+          "targets": 6176,
+          "hits": 7,
+          "hr50": 0.0011334196891191709
+        },
+        "6-50": {
+          "targets": 42920,
+          "hits": 431,
+          "hr50": 0.010041938490214352
+        },
+        "51+": {
+          "targets": 47096,
+          "hits": 8725,
+          "hr50": 0.18525989468320028
+        }
+      }
+    }
+  }
+}

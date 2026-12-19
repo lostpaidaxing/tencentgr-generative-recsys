@@ -1,0 +1,65 @@
+{
+  "window": "vb",
+  "limit": 128,
+  "mode": "ce",
+  "steps": 2,
+  "meta": {
+    "trie_hash": "9f4cf38027b809fcf53ad69f653d9a40d055ded00d03e662f9b5bf9c024ed3a6",
+    "n": 200000,
+    "group": "g0",
+    "seed": 42
+  },
+  "width": 100,
+  "replay_seconds": 3.9283974999561906,
+  "metrics": {
+    "requests": 128,
+    "hits": 0,
+    "covered": 46,
+    "coverage": 0.359375,
+    "full_hr50": 0.0,
+    "in_catalog_hr50": 0.0,
+    "recall50": 0.0,
+    "ndcg10": 0.0,
+    "mean_returned": 50.0,
+    "targets": 129,
+    "out_of_catalog": 83,
+    "in_catalog_buckets": {
+      "0": {
+        "targets": 0,
+        "hits": 0,
+        "hr50": null
+      },
+      "1-3": {
+        "targets": 0,
+        "hits": 0,
+        "hr50": null
+      },
+      "4-50": {
+        "targets": 21,
+        "hits": 0,
+        "hr50": 0.0
+      },
+      "4-5": {
+        "targets": 0,
+        "hits": 0,
+        "hr50": null
+      },
+      "6-50": {
+        "targets": 21,
+        "hits": 0,
+        "hr50": 0.0
+      },
+      "51+": {
+        "targets": 25,
+        "hits": 0,
+        "hr50": 0.0
+      }
+    }
+  },
+  "surviving_requests": [
+    19,
+    1,
+    0
+  ],
+  "path_hit_item_miss": 0
+}

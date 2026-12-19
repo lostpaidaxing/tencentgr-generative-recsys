@@ -1,0 +1,53 @@
+{
+  "early_stop_source": "54757436e48cae34b5d51fa2756ab0b98bb0db1a34693ff2827f6fe7443c8ee5",
+  "device": "cpu",
+  "early_stop_step": 2,
+  "exports": [
+    {
+      "model": "g0_200000_722_prefix_pairs_0_1.pt",
+      "rows": 13,
+      "identical_columns": 7,
+      "inference": {
+        "amp": "fp32",
+        "batch": 8,
+        "device": "cpu",
+        "torch": "2.16.0+cpu"
+      }
+    },
+    {
+      "model": "g0_200000_722_prefix_pairs_0_1.pt",
+      "rows": 13,
+      "identical_columns": 7,
+      "inference": {
+        "amp": "bf16",
+        "batch": 8,
+        "device": "cpu",
+        "torch": "2.16.0+cpu"
+      }
+    },
+    {
+      "model": "g-legacy.pt",
+      "rows": 13,
+      "identical_columns": 7,
+      "inference": {
+        "amp": "fp32",
+        "batch": 8,
+        "device": "cpu",
+        "torch": "2.16.0+cpu"
+      }
+    },
+    {
+      "model": "g-legacy.pt",
+      "rows": 13,
+      "identical_columns": 7,
+      "inference": {
+        "amp": "bf16",
+        "batch": 8,
+        "device": "cpu",
+        "torch": "2.16.0+cpu"
+      }
+    }
+  ],
+  "guard": "CE already early-stopped; use --init for a separate continuation",
+  "extra_updates": 0
+}

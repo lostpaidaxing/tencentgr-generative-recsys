@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 510" role="img" aria-labelledby="title desc">
+<title id="title">冻结候选库的时效性</title>
+<desc id="desc">按距 T1 的时间等分十段，曲线为两库请求覆盖及新目标比例。下方列出各段请求量。</desc>
+<rect width="960" height="510" rx="15" fill="#f7fafc"/>
+<g font-family="Microsoft YaHei, sans-serif" fill="#163047" font-size="14">
+<text x="42" y="43" font-size="23" font-weight="bold">冻结候选库覆盖率随时间变化</text>
+<text x="42" y="72">V-B 与 Test · 距 T1 共 15.66 天 · 等时分成十段 · 覆盖率分母保留库外请求</text>
+<path d="M80 390.0 H930" stroke="#d7e1e9"/><text x="68" y="394.0" text-anchor="end">0%</text>
+<path d="M80 340.0 H930" stroke="#d7e1e9"/><text x="68" y="344.0" text-anchor="end">20%</text>
+<path d="M80 290.0 H930" stroke="#d7e1e9"/><text x="68" y="294.0" text-anchor="end">40%</text>
+<path d="M80 240.0 H930" stroke="#d7e1e9"/><text x="68" y="244.0" text-anchor="end">60%</text>
+<path d="M80 190.0 H930" stroke="#d7e1e9"/><text x="68" y="194.0" text-anchor="end">80%</text>
+<path d="M80 140.0 H930" stroke="#d7e1e9"/><text x="68" y="144.0" text-anchor="end">100%</text>
+<path d="M85 105 h28" stroke="#1958b2" stroke-width="4"/><text x="123" y="110">20 万库请求覆盖率</text>
+<circle cx="120" cy="266.4477297960615" r="5" fill="#1958b2"><title>第 1 段 · 20 万库请求覆盖率 49.42%</title></circle>
+<path d="M120 266.4477297960615 L204 315.8240677242015" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="204" cy="315.8240677242015" r="5" fill="#1958b2"><title>第 2 段 · 20 万库请求覆盖率 29.67%</title></circle>
+<path d="M204 315.8240677242015 L288 329.955036076386" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="288" cy="329.955036076386" r="5" fill="#1958b2"><title>第 3 段 · 20 万库请求覆盖率 24.02%</title></circle>
+<path d="M288 329.955036076386 L372 338.0866090861763" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="372" cy="338.0866090861763" r="5" fill="#1958b2"><title>第 4 段 · 20 万库请求覆盖率 20.77%</title></circle>
+<path d="M372 338.0866090861763 L456 346.46102284011914" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="456" cy="346.46102284011914" r="5" fill="#1958b2"><title>第 5 段 · 20 万库请求覆盖率 17.42%</title></circle>
+<path d="M456 346.46102284011914 L540 346.2976080733589" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="540" cy="346.2976080733589" r="5" fill="#1958b2"><title>第 6 段 · 20 万库请求覆盖率 17.48%</title></circle>
+<path d="M540 346.2976080733589 L624 352.47585940517575" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="624" cy="352.47585940517575" r="5" fill="#1958b2"><title>第 7 段 · 20 万库请求覆盖率 15.01%</title></circle>
+<path d="M624 352.47585940517575 L708 355.16441920984147" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="708" cy="355.16441920984147" r="5" fill="#1958b2"><title>第 8 段 · 20 万库请求覆盖率 13.93%</title></circle>
+<path d="M708 355.16441920984147 L792 356.3187855787476" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="792" cy="356.3187855787476" r="5" fill="#1958b2"><title>第 9 段 · 20 万库请求覆盖率 13.47%</title></circle>
+<path d="M792 356.3187855787476 L876 351.02150537634407" stroke="#1958b2" stroke-width="3" fill="none"/>
+<circle cx="876" cy="351.02150537634407" r="5" fill="#1958b2"><title>第 10 段 · 20 万库请求覆盖率 15.59%</title></circle>
+<path d="M365 105 h28" stroke="#007866" stroke-width="4"/><text x="403" y="110">50 万库请求覆盖率</text>
+<circle cx="120" cy="245.0341845380705" r="5" fill="#007866"><title>第 1 段 · 50 万库请求覆盖率 57.99%</title></circle>
+<path d="M120 245.0341845380705 L204 301.8385254471664" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="204" cy="301.8385254471664" r="5" fill="#007866"><title>第 2 段 · 50 万库请求覆盖率 35.26%</title></circle>
+<path d="M204 301.8385254471664 L288 319.98579163402053" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="288" cy="319.98579163402053" r="5" fill="#007866"><title>第 3 段 · 50 万库请求覆盖率 28.01%</title></circle>
+<path d="M288 319.98579163402053 L372 329.7349290279686" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="372" cy="329.7349290279686" r="5" fill="#007866"><title>第 4 段 · 50 万库请求覆盖率 24.11%</title></circle>
+<path d="M372 329.7349290279686 L456 339.6751903343264" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="456" cy="339.6751903343264" r="5" fill="#007866"><title>第 5 段 · 50 万库请求覆盖率 20.13%</title></circle>
+<path d="M456 339.6751903343264 L540 340.05094367085536" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="540" cy="340.05094367085536" r="5" fill="#007866"><title>第 6 段 · 50 万库请求覆盖率 19.98%</title></circle>
+<path d="M540 340.05094367085536 L624 347.2808033989958" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="624" cy="347.2808033989958" r="5" fill="#007866"><title>第 7 段 · 50 万库请求覆盖率 17.09%</title></circle>
+<path d="M624 347.2808033989958 L708 350.018925952212" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="708" cy="350.018925952212" r="5" fill="#007866"><title>第 8 段 · 50 万库请求覆盖率 15.99%</title></circle>
+<path d="M708 350.018925952212 L792 349.79601518026567" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="792" cy="349.79601518026567" r="5" fill="#007866"><title>第 9 段 · 50 万库请求覆盖率 16.08%</title></circle>
+<path d="M792 349.79601518026567 L876 343.6290322580645" stroke="#007866" stroke-width="3" fill="none"/>
+<circle cx="876" cy="343.6290322580645" r="5" fill="#007866"><title>第 10 段 · 50 万库请求覆盖率 18.55%</title></circle>
+<path d="M645 105 h28" stroke="#ad4813" stroke-width="4"/><text x="683" y="110">训练未见目标占比</text>
+<circle cx="120" cy="317.10726070683165" r="5" fill="#ad4813"><title>第 1 段 · 训练未见目标占比 29.16%</title></circle>
+<path d="M120 317.10726070683165 L204 249.75736296279678" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="204" cy="249.75736296279678" r="5" fill="#ad4813"><title>第 2 段 · 训练未见目标占比 56.10%</title></circle>
+<path d="M204 249.75736296279678 L288 224.21953252992378" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="288" cy="224.21953252992378" r="5" fill="#ad4813"><title>第 3 段 · 训练未见目标占比 66.31%</title></circle>
+<path d="M288 224.21953252992378 L372 211.8809055980376" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="372" cy="211.8809055980376" r="5" fill="#ad4813"><title>第 4 段 · 训练未见目标占比 71.25%</title></circle>
+<path d="M372 211.8809055980376 L456 201.6585446435946" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="456" cy="201.6585446435946" r="5" fill="#ad4813"><title>第 5 段 · 训练未见目标占比 75.34%</title></circle>
+<path d="M456 201.6585446435946 L540 199.76577622919086" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="540" cy="199.76577622919086" r="5" fill="#ad4813"><title>第 6 段 · 训练未见目标占比 76.09%</title></circle>
+<path d="M540 199.76577622919086 L624 192.41655746550526" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="624" cy="192.41655746550526" r="5" fill="#ad4813"><title>第 7 段 · 训练未见目标占比 79.03%</title></circle>
+<path d="M624 192.41655746550526 L708 188.7012987012987" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="708" cy="188.7012987012987" r="5" fill="#ad4813"><title>第 8 段 · 训练未见目标占比 80.52%</title></circle>
+<path d="M708 188.7012987012987 L792 189.24242424242425" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="792" cy="189.24242424242425" r="5" fill="#ad4813"><title>第 9 段 · 训练未见目标占比 80.30%</title></circle>
+<path d="M792 189.24242424242425 L876 195.10752688172045" stroke="#ad4813" stroke-width="3" fill="none"/>
+<circle cx="876" cy="195.10752688172045" r="5" fill="#ad4813"><title>第 10 段 · 训练未见目标占比 77.96%</title></circle>
+<text x="30" y="416">时段</text><text x="23" y="444">请求数</text>
+<g text-anchor="middle"><text x="120" y="416">1</text><text x="120" y="444">85,565</text></g>
+<g text-anchor="middle"><text x="204" y="416">2</text><text x="204" y="444">177,898</text></g>
+<g text-anchor="middle"><text x="288" y="416">3</text><text x="288" y="444">171,026</text></g>
+<g text-anchor="middle"><text x="372" y="416">4</text><text x="372" y="444">159,429</text></g>
+<g text-anchor="middle"><text x="456" y="416">5</text><text x="456" y="444">24,168</text></g>
+<g text-anchor="middle"><text x="540" y="416">6</text><text x="540" y="444">20,611</text></g>
+<g text-anchor="middle"><text x="624" y="416">7</text><text x="624" y="444">12,945</text></g>
+<g text-anchor="middle"><text x="708" y="416">8</text><text x="708" y="444">4,227</text></g>
+<g text-anchor="middle"><text x="792" y="416">9</text><text x="792" y="444">2,108</text></g>
+<g text-anchor="middle"><text x="876" y="416">10</text><text x="876" y="444">372</text></g>
+<text x="42" y="482" fill="#465c70">末段样本量较小。新目标占比按点击物品数计算，与请求覆盖率分母不同。</text></g></svg>

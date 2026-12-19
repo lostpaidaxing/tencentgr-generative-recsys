@@ -1,0 +1,13 @@
+{
+  "n": 500000,
+  "bundle": "2090219f0ce8a145a6602c19f7238d2017ce987d5977a9ae0af08cd7f8da68e5",
+  "training_gpu_hours": 5.120259655542824,
+  "reserved_gpu_hours": 32.4810386221713,
+  "budget": [
+    6000,
+    1000,
+    256,
+    2
+  ],
+  "over_15_minutes": false
+}

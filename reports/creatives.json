@@ -1,0 +1,68 @@
+{
+  "threshold": 0.9999,
+  "projected_candidates": 16501,
+  "200000": {
+    "real": 196831,
+    "exact": {
+      "pairs": 0,
+      "clusters": 0,
+      "cluster_fraction": 0.0,
+      "items": 0,
+      "item_fraction": 0.0,
+      "largest": 1,
+      "excess": 0
+    },
+    "near_including_exact": {
+      "pairs": 172,
+      "clusters": 112,
+      "cluster_fraction": 0.0005694181766416529,
+      "items": 251,
+      "item_fraction": 0.0012752056332589886,
+      "largest": 5,
+      "excess": 139
+    },
+    "distinct_near_pairs": 172,
+    "lower_bound_real": 0.0,
+    "lower_bound_catalog": 0.0,
+    "g0": {
+      "exact_split": 0,
+      "near_split": 0
+    },
+    "g3": {
+      "exact_split": 0,
+      "near_split": 22
+    }
+  },
+  "500000": {
+    "real": 492239,
+    "exact": {
+      "pairs": 11,
+      "clusters": 11,
+      "cluster_fraction": 2.2347367480110843e-05,
+      "items": 22,
+      "item_fraction": 4.469373617287537e-05,
+      "largest": 2,
+      "excess": 11
+    },
+    "near_including_exact": {
+      "pairs": 859,
+      "clusters": 442,
+      "cluster_fraction": 0.0008990098687689667,
+      "items": 1029,
+      "item_fraction": 0.0020904479328131254,
+      "largest": 12,
+      "excess": 587
+    },
+    "distinct_near_pairs": 848,
+    "lower_bound_real": 2.2346868086437686e-05,
+    "lower_bound_catalog": 2.2e-05,
+    "g0": {
+      "exact_split": 0,
+      "near_split": 16
+    },
+    "g3": {
+      "exact_split": 0,
+      "near_split": 90
+    }
+  }
+}
