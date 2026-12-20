@@ -1,61 +1,196 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="566" viewBox="0 0 1160 566" role="img" aria-labelledby="title desc">
-  <title id="title">TencentGR-1M 双路广告推荐架构</title>
-  <desc id="desc">按时间构建冻结候选库。请求历史分别进入 HSTU 稠密检索和语义 ID 生成检索。两路各取前一百，去重后用 DIN 与 DCN-v2 精排得到前五十。二期另测全叶校验。</desc>
-  <rect width="1160" height="566" rx="20" fill="#f3f6fa"/>
-  <g font-family="Inter, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142c46">
-    <rect x="22" y="20" width="1116" height="74" rx="14" fill="#142c46"/>
-    <text x="45" y="65" font-size="22" font-weight="700" fill="#fff">离线准备</text>
-    <text x="181" y="65" font-size="21" font-weight="500" fill="#fff">曝光与点击日志</text>
-    <text x="401" y="65" font-size="21" font-weight="500" fill="#fff">按时间切分</text>
-    <text x="582" y="65" font-size="21" font-weight="500" fill="#fff">冻结 50 万候选</text>
-    <text x="812" y="65" font-size="20" font-weight="500" fill="#fff">物品向量表  /  三级语义 ID 索引</text>
-    <path d="M345 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M529 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M757 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="22" y="180" width="206" height="210" rx="14" fill="#fff"/>
-    <text x="43" y="222" font-size="25" font-weight="700" fill="#142c46">请求历史</text>
-    <text x="43" y="258" font-size="20" font-weight="500" fill="#455d78">仅用预测时刻前</text>
-    <text x="43" y="286" font-size="20" font-weight="500" fill="#455d78">的曝光与点击</text>
-    <path d="M53 336H195" fill="none" stroke="#455d78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M203 336l-11 -7v14z" fill="#455d78"/>
-    <rect x="45" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
-    <rect x="74" y="328" width="16" height="16" rx="8" fill="#007164"/>
-    <rect x="103" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
-    <rect x="132" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
-    <rect x="161" y="328" width="16" height="16" rx="8" fill="#007164"/>
-    <path d="M228 285H255V193H277" fill="none" stroke="#1555b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M284 193l-11 -7v14z" fill="#1555b3"/>
-    <path d="M810 193H840V285H865" fill="none" stroke="#1555b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M874 285l-11 -7v14z" fill="#1555b3"/>
-    <path d="M228 285H255V377H277" fill="none" stroke="#007164" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M284 377l-11 -7v14z" fill="#007164"/>
-    <path d="M810 377H840V285H865" fill="none" stroke="#007164" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M874 285l-11 -7v14z" fill="#007164"/>
-    <rect x="286" y="116" width="524" height="154" rx="14" fill="#fff"/>
-    <rect x="286" y="132" width="5" height="122" rx="2" fill="#1555b3"/>
-    <text x="310" y="153" font-size="21" font-weight="700" fill="#1555b3">A   稠密召回</text>
-    <rect x="681" y="129" width="108" height="32" rx="16" fill="#1555b3"/>
-    <text x="696" y="152" font-size="19" font-weight="700" fill="#fff">Top-100</text>
-    <text x="310" y="201" font-size="25" font-weight="700" fill="#142c46">HSTU  →  用户向量</text>
-    <text x="310" y="241" font-size="20" font-weight="500" fill="#455d78">与全库物品向量做点积，精确取前 100</text>
-    <rect x="286" y="300" width="524" height="154" rx="14" fill="#fff"/>
-    <rect x="286" y="316" width="5" height="122" rx="2" fill="#007164"/>
-    <text x="310" y="337" font-size="21" font-weight="700" fill="#007164">B   生成召回</text>
-    <rect x="681" y="313" width="108" height="32" rx="16" fill="#007164"/>
-    <text x="696" y="336" font-size="19" font-weight="700" fill="#fff">Top-100</text>
-    <text x="310" y="385" font-size="25" font-weight="700" fill="#142c46">HSTU  →  三级语义 ID</text>
-    <text x="310" y="425" font-size="20" font-weight="500" fill="#455d78">Trie 约束束搜索，展开叶子后按物品打分</text>
-    <rect x="876" y="145" width="262" height="280" rx="14" fill="#fff"/>
-    <text x="899" y="188" font-size="24" font-weight="700" fill="#142c46">双路合并</text>
-    <text x="899" y="223" font-size="20" font-weight="500" fill="#455d78">去重后最多 200 件</text>
-    <path d="M900 246h211" fill="none" stroke="#d6e0ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="899" y="287" font-size="25" font-weight="700" fill="#142c46">DIN + DCN-v2</text>
-    <text x="899" y="321" font-size="20" font-weight="500" fill="#455d78">结合历史与召回特征</text>
-    <rect x="898" y="347" width="218" height="55" rx="10" fill="#142c46"/>
-    <text x="922" y="382" font-size="22" font-weight="700" fill="#fff">精排  →  Top-50</text>
-    <rect x="22" y="478" width="1116" height="68" rx="14" fill="#ebe6fa"/>
-    <text x="44" y="520" font-size="21" font-weight="700" fill="#6941aa">二期可选实验</text>
-    <text x="218" y="520" font-size="20" font-weight="500" fill="#6941aa">历史端加入连续协同向量</text>
-    <text x="501" y="520" font-size="20" font-weight="500" fill="#6941aa">生成路展开全部候选叶，使用 Vb 或 MatchedDIN 重排后再合并</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="824" viewBox="0 0 1120 824" role="img" aria-labelledby="title desc">
+  <title id="title">腾讯广告推荐 · 双路召回与精排</title>
+  <desc id="desc">历史序列进入稠密向量检索和语义 ID 生成。两路各选 100 条广告，去重后精排至 50 条。验证集案例中，目标在两路排名 70 和 3，最终排第 1。</desc>
+  <g font-family="Inter, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Request history. Solid circles are clicks, hollow circles are impressions. -->
+    <rect x="1" y="1" width="1118" height="822" rx="20" fill="#f7f9fc" stroke="#dbe3ed" stroke-width="1.6"/>
+    <rect x="28" y="24" width="1064" height="92" rx="14" fill="#ffffff" stroke="#dce4ef" stroke-width="1.6"/>
+    <text x="53" y="63" font-size="24" font-weight="700" fill="#152440" text-anchor="start">用户行为序列</text>
+    <text x="53" y="92" font-size="18" font-weight="500" fill="#455670" text-anchor="start">仅使用预测前的历史</text>
+    <path d="M265 70H711" fill="none" stroke="#a1afc2" stroke-width="2"/>
+    <path d="M707 64l8 6 -8 6" fill="none" stroke="#455670" stroke-width="3"/>
+    <circle cx="271" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <circle cx="321" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <circle cx="371" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
+    <circle cx="421" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <circle cx="471" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <circle cx="521" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
+    <circle cx="571" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
+    <circle cx="621" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <circle cx="671" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
+    <path d="M740 40v60" fill="none" stroke="#152440" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="758" y="77" font-size="20" font-weight="700" fill="#152440" text-anchor="start">预测时刻</text>
+    <circle cx="909" cy="69" r="7" fill="#ffffff" stroke="#64738b" stroke-width="2"/>
+    <text x="926" y="76" font-size="19" font-weight="500" fill="#455670" text-anchor="start">曝光</text>
+    <circle cx="1000" cy="69" r="8" fill="#152440" stroke="none" stroke-width="2"/>
+    <text x="1017" y="76" font-size="19" font-weight="500" fill="#455670" text-anchor="start">点击</text>
+    <!-- B2 -->
+    <path d="M287 116v39" fill="none" stroke="#1857c6" stroke-width="3"/>
+    <path d="M281 145l6 9 6 -9" fill="none" stroke="#1857c6" stroke-width="3"/>
+    <rect x="28" y="160" width="519" height="388" rx="16" fill="#ffffff" stroke="#bdd4f9" stroke-width="2"/>
+    <rect x="51" y="182" width="53" height="34" rx="8" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+    <text x="77" y="207" font-size="21" font-weight="700" fill="#1857c6" text-anchor="middle">B2</text>
+    <text x="116" y="208" font-size="26" font-weight="700" fill="#1857c6" text-anchor="start">稠密召回</text>
+    <text x="51" y="244" font-size="21" font-weight="500" fill="#455670" text-anchor="start">HSTU 编码历史，计算全库向量相似度</text>
+    <rect x="43" y="470" width="489" height="62" rx="9" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
+    <text x="64" y="509" font-size="23" font-weight="700" fill="#1857c6" text-anchor="start">Top 100</text>
+    <path d="M182 487v28" fill="none" stroke="#bdd4f9" stroke-width="2"/>
+    <path d="M264 491l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
+    <text x="286" y="509" font-size="20" font-weight="600" fill="#152440" text-anchor="start">目标广告</text>
+    <text x="485" y="510" font-size="23" font-weight="700" fill="#1857c6" text-anchor="end">第 70 名</text>
+    <!-- G0 -->
+    <path d="M832 116v39" fill="none" stroke="#b84614" stroke-width="3"/>
+    <path d="M826 145l6 9 6 -9" fill="none" stroke="#b84614" stroke-width="3"/>
+    <rect x="573" y="160" width="519" height="388" rx="16" fill="#ffffff" stroke="#f6cfb5" stroke-width="2"/>
+    <rect x="596" y="182" width="53" height="34" rx="8" fill="#fff3e9" stroke="none" stroke-width="1.6"/>
+    <text x="622" y="207" font-size="21" font-weight="700" fill="#b84614" text-anchor="middle">G0</text>
+    <text x="661" y="208" font-size="26" font-weight="700" fill="#b84614" text-anchor="start">生成式召回</text>
+    <text x="596" y="244" font-size="21" font-weight="500" fill="#455670" text-anchor="start">HSTU 编码历史，解码器逐级生成语义 ID</text>
+    <rect x="588" y="470" width="489" height="62" rx="9" fill="#fff3e9" stroke="none" stroke-width="1.6"/>
+    <text x="609" y="509" font-size="23" font-weight="700" fill="#b84614" text-anchor="start">Top 100</text>
+    <path d="M727 487v28" fill="none" stroke="#f6cfb5" stroke-width="2"/>
+    <path d="M809 491l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
+    <text x="831" y="509" font-size="20" font-weight="600" fill="#152440" text-anchor="start">目标广告</text>
+    <text x="1030" y="510" font-size="23" font-weight="700" fill="#b84614" text-anchor="end">第 3 名</text>
+    <!-- Dense retrieval: query and item vectors, exact dot products -->
+    <rect x="62" y="328" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="283" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="283" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="283" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="283" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="283" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="283" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="283" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="78" y="328" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="301" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="301" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="301" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="301" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="301" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="301" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="301" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="94" y="328" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="319" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="319" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="319" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="319" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="319" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="319" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="319" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <rect x="110" y="328" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="337" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="337" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="337" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="337" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="337" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="337" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="337" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="126" y="328" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="355" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="355" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="355" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="355" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="355" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="355" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="355" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="142" y="328" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
+    <rect x="219" y="373" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
+    <rect x="238" y="373" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
+    <rect x="257" y="373" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
+    <rect x="276" y="373" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
+    <rect x="295" y="373" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="314" y="373" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
+    <rect x="333" y="373" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
+    <path d="M57 321h-5v28h5 M162 321h5v28h-5 M212 277h-6v116h6 M355 277h6v116h-6" fill="none" stroke="#1857c6" stroke-width="2"/>
+    <text x="186" y="345" font-size="31" font-weight="500" fill="#455670" text-anchor="middle">×</text>
+    <path d="M381 335H405" fill="none" stroke="#1857c6" stroke-width="2.5"/>
+    <path d="M397 329l8 6 -8 6" fill="none" stroke="#1857c6" stroke-width="3"/>
+    <rect x="421" y="282" width="91" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="298" width="78" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="314" width="69" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="330" width="57" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="346" width="45" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="362" width="35" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
+    <rect x="421" y="378" width="24" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
+    <text x="109" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">用户向量</text>
+    <text x="109" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">256 维</text>
+    <text x="283" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">广告向量表</text>
+    <text x="283" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">50 万条广告</text>
+    <text x="466" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">点积排序</text>
+    <text x="466" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">精确检索</text>
+    <!-- Constrained decoding: a path through a three-level prefix tree -->
+    <path d="M621 335C658 335 658 298 695 298" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M621 335C658 335 658 371 695 371" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M621 335C658 335 658 298 695 298" fill="none" stroke="#e56628" stroke-width="4.5"/>
+    <path d="M695 298C734 298 734 279 773 279" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M695 298C734 298 734 319 773 319" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M695 371C734 371 734 362 773 362" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M695 371C734 371 734 394 773 394" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M695 298C734 298 734 319 773 319" fill="none" stroke="#e56628" stroke-width="4.5"/>
+    <path d="M773 279C812.5 279 812.5 276 852 276" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M773 319C812.5 319 812.5 306 852 306" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M773 319C812.5 319 812.5 335 852 335" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M773 362C812.5 362 812.5 365 852 365" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M773 394C812.5 394 812.5 394 852 394" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
+    <path d="M773 319C812.5 319 812.5 335 852 335" fill="none" stroke="#e56628" stroke-width="4.5"/>
+    <circle cx="621" cy="335" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
+    <circle cx="621" cy="335" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
+    <circle cx="695" cy="298" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
+    <circle cx="695" cy="298" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
+    <circle cx="695" cy="371" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="773" cy="279" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="773" cy="319" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
+    <circle cx="773" cy="319" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
+    <circle cx="773" cy="362" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="773" cy="394" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="852" cy="276" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="852" cy="306" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="852" cy="335" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
+    <circle cx="852" cy="335" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
+    <circle cx="852" cy="365" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <circle cx="852" cy="394" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
+    <path d="M872 335H908" fill="none" stroke="#b84614" stroke-width="2.5"/>
+    <path d="M900 329l8 6 -8 6" fill="none" stroke="#b84614" stroke-width="3"/>
+    <rect x="923" y="273" width="134" height="124" rx="10" fill="#fff8f2" stroke="#f4d5bf" stroke-width="1.6"/>
+    <rect x="936" y="287" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
+    <rect x="963" y="290" width="74" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
+    <rect x="936" y="314" width="15" height="15" rx="3" fill="#ffcfab" stroke="none" stroke-width="1.6"/>
+    <rect x="963" y="317" width="58" height="9" rx="3" fill="#cc511d" stroke="none" stroke-width="1.6"/>
+    <rect x="936" y="341" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
+    <rect x="963" y="344" width="37" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
+    <rect x="936" y="368" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
+    <rect x="963" y="371" width="25" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
+    <text x="735" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">前缀树约束解码</text>
+    <text x="735" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">三级路径 · 束宽 100</text>
+    <text x="990" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">叶内消歧</text>
+    <text x="990" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">路径分 + 叶内分</text>
+    <!-- Union and ranking -->
+    <path d="M287 548v12q0 16 16 16H560" fill="none" stroke="#1857c6" stroke-width="3"/>
+    <path d="M832 548v12q0 16 -16 16H560" fill="none" stroke="#b84614" stroke-width="3"/>
+    <path d="M560 576v26" fill="none" stroke="#6139b9" stroke-width="3"/>
+    <circle cx="560" cy="576" r="5" fill="#6139b9" stroke="none" stroke-width="2"/>
+    <path d="M554 592l6 9 6 -9" fill="none" stroke="#6139b9" stroke-width="3"/>
+    <rect x="28" y="608" width="1064" height="128" rx="16" fill="#182844" stroke="none" stroke-width="1.6"/>
+    <rect x="56" y="649" width="33" height="42" rx="5" fill="#7eaaff" stroke="#182844" stroke-width="2"/>
+    <path d="M65 662h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
+    <rect x="74" y="654" width="33" height="42" rx="5" fill="#ffaf74" stroke="#182844" stroke-width="2"/>
+    <path d="M83 667h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
+    <rect x="92" y="659" width="33" height="42" rx="5" fill="#b9abff" stroke="#182844" stroke-width="2"/>
+    <path d="M101 672h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
+    <text x="145" y="665" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start">候选合并去重</text>
+    <text x="145" y="698" font-size="19" font-weight="500" fill="#c7d4ee" text-anchor="start">最多 200 条广告</text>
+    <path d="M340 672H389" fill="none" stroke="#acbbd5" stroke-width="2.5"/>
+    <path d="M381 666l8 6 -8 6" fill="none" stroke="#acbbd5" stroke-width="3"/>
+    <text x="557" y="664" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">DIN + DCN-v2</text>
+    <text x="557" y="699" font-size="20" font-weight="500" fill="#dbe3f4" text-anchor="middle">历史注意力与特征交叉</text>
+    <path d="M730 672H779" fill="none" stroke="#acbbd5" stroke-width="2.5"/>
+    <path d="M771 666l8 6 -8 6" fill="none" stroke="#acbbd5" stroke-width="3"/>
+    <text x="835" y="664" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">精排 Top 50</text>
+    <path d="M846 684l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
+    <text x="868" y="701" font-size="19" font-weight="500" fill="#ffffff" text-anchor="start">目标广告</text>
+    <text x="967" y="702" font-size="23" font-weight="700" fill="#ffdc65" text-anchor="start">第 1 名</text>
+    <path d="M51 770l9 9 -9 9 -9 -9Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
+    <text x="74" y="786" font-size="20" font-weight="700" fill="#152440" text-anchor="start">验证集真实案例</text>
+    <text x="247" y="786" font-size="20" font-weight="500" fill="#455670" text-anchor="start">同一条被点击的广告在 RRF 融合中排第 32，经 DIN 精排后排第 1。</text>
   </g>
 </svg>
