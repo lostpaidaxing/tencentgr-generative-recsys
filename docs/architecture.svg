@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="566" viewBox="0 0 1160 566" role="img" aria-labelledby="title desc">
+  <title id="title">TencentGR-1M 双路广告推荐架构</title>
+  <desc id="desc">按时间构建冻结候选库。请求历史分别进入 HSTU 稠密检索和语义 ID 生成检索。两路各取前一百，去重后用 DIN 与 DCN-v2 精排得到前五十。二期另测全叶校验。</desc>
+  <rect width="1160" height="566" rx="20" fill="#f3f6fa"/>
+  <g font-family="Inter, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#142c46">
+    <rect x="22" y="20" width="1116" height="74" rx="14" fill="#142c46"/>
+    <text x="45" y="65" font-size="22" font-weight="700" fill="#fff">离线准备</text>
+    <text x="181" y="65" font-size="21" font-weight="500" fill="#fff">曝光与点击日志</text>
+    <text x="401" y="65" font-size="21" font-weight="500" fill="#fff">按时间切分</text>
+    <text x="582" y="65" font-size="21" font-weight="500" fill="#fff">冻结 50 万候选</text>
+    <text x="812" y="65" font-size="20" font-weight="500" fill="#fff">物品向量表  /  三级语义 ID 索引</text>
+    <path d="M345 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M529 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M757 57h26m-7 -7 7 7 -7 7" fill="none" stroke="#85b8e7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="22" y="180" width="206" height="210" rx="14" fill="#fff"/>
+    <text x="43" y="222" font-size="25" font-weight="700" fill="#142c46">请求历史</text>
+    <text x="43" y="258" font-size="20" font-weight="500" fill="#455d78">仅用预测时刻前</text>
+    <text x="43" y="286" font-size="20" font-weight="500" fill="#455d78">的曝光与点击</text>
+    <path d="M53 336H195" fill="none" stroke="#455d78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M203 336l-11 -7v14z" fill="#455d78"/>
+    <rect x="45" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
+    <rect x="74" y="328" width="16" height="16" rx="8" fill="#007164"/>
+    <rect x="103" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
+    <rect x="132" y="328" width="16" height="16" rx="8" fill="#b7c7db"/>
+    <rect x="161" y="328" width="16" height="16" rx="8" fill="#007164"/>
+    <path d="M228 285H255V193H277" fill="none" stroke="#1555b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M284 193l-11 -7v14z" fill="#1555b3"/>
+    <path d="M810 193H840V285H865" fill="none" stroke="#1555b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M874 285l-11 -7v14z" fill="#1555b3"/>
+    <path d="M228 285H255V377H277" fill="none" stroke="#007164" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M284 377l-11 -7v14z" fill="#007164"/>
+    <path d="M810 377H840V285H865" fill="none" stroke="#007164" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M874 285l-11 -7v14z" fill="#007164"/>
+    <rect x="286" y="116" width="524" height="154" rx="14" fill="#fff"/>
+    <rect x="286" y="132" width="5" height="122" rx="2" fill="#1555b3"/>
+    <text x="310" y="153" font-size="21" font-weight="700" fill="#1555b3">A   稠密召回</text>
+    <rect x="681" y="129" width="108" height="32" rx="16" fill="#1555b3"/>
+    <text x="696" y="152" font-size="19" font-weight="700" fill="#fff">Top-100</text>
+    <text x="310" y="201" font-size="25" font-weight="700" fill="#142c46">HSTU  →  用户向量</text>
+    <text x="310" y="241" font-size="20" font-weight="500" fill="#455d78">与全库物品向量做点积，精确取前 100</text>
+    <rect x="286" y="300" width="524" height="154" rx="14" fill="#fff"/>
+    <rect x="286" y="316" width="5" height="122" rx="2" fill="#007164"/>
+    <text x="310" y="337" font-size="21" font-weight="700" fill="#007164">B   生成召回</text>
+    <rect x="681" y="313" width="108" height="32" rx="16" fill="#007164"/>
+    <text x="696" y="336" font-size="19" font-weight="700" fill="#fff">Top-100</text>
+    <text x="310" y="385" font-size="25" font-weight="700" fill="#142c46">HSTU  →  三级语义 ID</text>
+    <text x="310" y="425" font-size="20" font-weight="500" fill="#455d78">Trie 约束束搜索，展开叶子后按物品打分</text>
+    <rect x="876" y="145" width="262" height="280" rx="14" fill="#fff"/>
+    <text x="899" y="188" font-size="24" font-weight="700" fill="#142c46">双路合并</text>
+    <text x="899" y="223" font-size="20" font-weight="500" fill="#455d78">去重后最多 200 件</text>
+    <path d="M900 246h211" fill="none" stroke="#d6e0ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="899" y="287" font-size="25" font-weight="700" fill="#142c46">DIN + DCN-v2</text>
+    <text x="899" y="321" font-size="20" font-weight="500" fill="#455d78">结合历史与召回特征</text>
+    <rect x="898" y="347" width="218" height="55" rx="10" fill="#142c46"/>
+    <text x="922" y="382" font-size="22" font-weight="700" fill="#fff">精排  →  Top-50</text>
+    <rect x="22" y="478" width="1116" height="68" rx="14" fill="#ebe6fa"/>
+    <text x="44" y="520" font-size="21" font-weight="700" fill="#6941aa">二期可选实验</text>
+    <text x="218" y="520" font-size="20" font-weight="500" fill="#6941aa">历史端加入连续协同向量</text>
+    <text x="501" y="520" font-size="20" font-weight="500" fill="#6941aa">生成路展开全部候选叶，使用 Vb 或 MatchedDIN 重排后再合并</text>
+  </g>
+</svg>
