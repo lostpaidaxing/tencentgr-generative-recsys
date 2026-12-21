@@ -1,196 +1,304 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="824" viewBox="0 0 1120 824" role="img" aria-labelledby="title desc">
-  <title id="title">腾讯广告推荐 · 双路召回与精排</title>
-  <desc id="desc">历史序列进入稠密向量检索和语义 ID 生成。两路各选 100 条广告，去重后精排至 50 条。验证集案例中，目标在两路排名 70 和 3，最终排第 1。</desc>
-  <g font-family="Inter, Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" stroke-linejoin="round" stroke-linecap="round">
-    <!-- Request history. Solid circles are clicks, hollow circles are impressions. -->
-    <rect x="1" y="1" width="1118" height="822" rx="20" fill="#f7f9fc" stroke="#dbe3ed" stroke-width="1.6"/>
-    <rect x="28" y="24" width="1064" height="92" rx="14" fill="#ffffff" stroke="#dce4ef" stroke-width="1.6"/>
-    <text x="53" y="63" font-size="24" font-weight="700" fill="#152440" text-anchor="start">用户行为序列</text>
-    <text x="53" y="92" font-size="18" font-weight="500" fill="#455670" text-anchor="start">仅使用预测前的历史</text>
-    <path d="M265 70H711" fill="none" stroke="#a1afc2" stroke-width="2"/>
-    <path d="M707 64l8 6 -8 6" fill="none" stroke="#455670" stroke-width="3"/>
-    <circle cx="271" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <circle cx="321" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <circle cx="371" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
-    <circle cx="421" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <circle cx="471" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <circle cx="521" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
-    <circle cx="571" cy="70" r="10" fill="#152440" stroke="#152440" stroke-width="2.5"/>
-    <circle cx="621" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <circle cx="671" cy="70" r="8" fill="#ffffff" stroke="#64738b" stroke-width="2.5"/>
-    <path d="M740 40v60" fill="none" stroke="#152440" stroke-width="2" stroke-dasharray="5 5"/>
-    <text x="758" y="77" font-size="20" font-weight="700" fill="#152440" text-anchor="start">预测时刻</text>
-    <circle cx="909" cy="69" r="7" fill="#ffffff" stroke="#64738b" stroke-width="2"/>
-    <text x="926" y="76" font-size="19" font-weight="500" fill="#455670" text-anchor="start">曝光</text>
-    <circle cx="1000" cy="69" r="8" fill="#152440" stroke="none" stroke-width="2"/>
-    <text x="1017" y="76" font-size="19" font-weight="500" fill="#455670" text-anchor="start">点击</text>
-    <!-- B2 -->
-    <path d="M287 116v39" fill="none" stroke="#1857c6" stroke-width="3"/>
-    <path d="M281 145l6 9 6 -9" fill="none" stroke="#1857c6" stroke-width="3"/>
-    <rect x="28" y="160" width="519" height="388" rx="16" fill="#ffffff" stroke="#bdd4f9" stroke-width="2"/>
-    <rect x="51" y="182" width="53" height="34" rx="8" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-    <text x="77" y="207" font-size="21" font-weight="700" fill="#1857c6" text-anchor="middle">B2</text>
-    <text x="116" y="208" font-size="26" font-weight="700" fill="#1857c6" text-anchor="start">稠密召回</text>
-    <text x="51" y="244" font-size="21" font-weight="500" fill="#455670" text-anchor="start">HSTU 编码历史，计算全库向量相似度</text>
-    <rect x="43" y="470" width="489" height="62" rx="9" fill="#edf4ff" stroke="none" stroke-width="1.6"/>
-    <text x="64" y="509" font-size="23" font-weight="700" fill="#1857c6" text-anchor="start">Top 100</text>
-    <path d="M182 487v28" fill="none" stroke="#bdd4f9" stroke-width="2"/>
-    <path d="M264 491l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
-    <text x="286" y="509" font-size="20" font-weight="600" fill="#152440" text-anchor="start">目标广告</text>
-    <text x="485" y="510" font-size="23" font-weight="700" fill="#1857c6" text-anchor="end">第 70 名</text>
-    <!-- G0 -->
-    <path d="M832 116v39" fill="none" stroke="#b84614" stroke-width="3"/>
-    <path d="M826 145l6 9 6 -9" fill="none" stroke="#b84614" stroke-width="3"/>
-    <rect x="573" y="160" width="519" height="388" rx="16" fill="#ffffff" stroke="#f6cfb5" stroke-width="2"/>
-    <rect x="596" y="182" width="53" height="34" rx="8" fill="#fff3e9" stroke="none" stroke-width="1.6"/>
-    <text x="622" y="207" font-size="21" font-weight="700" fill="#b84614" text-anchor="middle">G0</text>
-    <text x="661" y="208" font-size="26" font-weight="700" fill="#b84614" text-anchor="start">生成式召回</text>
-    <text x="596" y="244" font-size="21" font-weight="500" fill="#455670" text-anchor="start">HSTU 编码历史，解码器逐级生成语义 ID</text>
-    <rect x="588" y="470" width="489" height="62" rx="9" fill="#fff3e9" stroke="none" stroke-width="1.6"/>
-    <text x="609" y="509" font-size="23" font-weight="700" fill="#b84614" text-anchor="start">Top 100</text>
-    <path d="M727 487v28" fill="none" stroke="#f6cfb5" stroke-width="2"/>
-    <path d="M809 491l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
-    <text x="831" y="509" font-size="20" font-weight="600" fill="#152440" text-anchor="start">目标广告</text>
-    <text x="1030" y="510" font-size="23" font-weight="700" fill="#b84614" text-anchor="end">第 3 名</text>
-    <!-- Dense retrieval: query and item vectors, exact dot products -->
-    <rect x="62" y="328" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="283" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="283" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="283" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="283" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="283" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="283" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="283" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="78" y="328" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="301" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="301" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="301" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="301" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="301" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="301" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="301" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="94" y="328" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="319" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="319" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="319" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="319" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="319" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="319" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="319" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <rect x="110" y="328" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="337" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="337" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="337" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="337" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="337" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="337" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="337" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="126" y="328" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="355" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="355" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="355" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="355" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="355" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="355" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="355" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="142" y="328" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
-    <rect x="219" y="373" width="15" height="14" rx="2" fill="#e3efff" stroke="none" stroke-width="1.6"/>
-    <rect x="238" y="373" width="15" height="14" rx="2" fill="#568eee" stroke="none" stroke-width="1.6"/>
-    <rect x="257" y="373" width="15" height="14" rx="2" fill="#c0d9fc" stroke="none" stroke-width="1.6"/>
-    <rect x="276" y="373" width="15" height="14" rx="2" fill="#17489d" stroke="none" stroke-width="1.6"/>
-    <rect x="295" y="373" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="314" y="373" width="15" height="14" rx="2" fill="#8fb8fc" stroke="none" stroke-width="1.6"/>
-    <rect x="333" y="373" width="15" height="14" rx="2" fill="#2466db" stroke="none" stroke-width="1.6"/>
-    <path d="M57 321h-5v28h5 M162 321h5v28h-5 M212 277h-6v116h6 M355 277h6v116h-6" fill="none" stroke="#1857c6" stroke-width="2"/>
-    <text x="186" y="345" font-size="31" font-weight="500" fill="#455670" text-anchor="middle">×</text>
-    <path d="M381 335H405" fill="none" stroke="#1857c6" stroke-width="2.5"/>
-    <path d="M397 329l8 6 -8 6" fill="none" stroke="#1857c6" stroke-width="3"/>
-    <rect x="421" y="282" width="91" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="298" width="78" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="314" width="69" height="10" rx="3" fill="#1857c6" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="330" width="57" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="346" width="45" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="362" width="35" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
-    <rect x="421" y="378" width="24" height="10" rx="3" fill="#abcafa" stroke="none" stroke-width="1.6"/>
-    <text x="109" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">用户向量</text>
-    <text x="109" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">256 维</text>
-    <text x="283" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">广告向量表</text>
-    <text x="283" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">50 万条广告</text>
-    <text x="466" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">点积排序</text>
-    <text x="466" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">精确检索</text>
-    <!-- Constrained decoding: a path through a three-level prefix tree -->
-    <path d="M621 335C658 335 658 298 695 298" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M621 335C658 335 658 371 695 371" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M621 335C658 335 658 298 695 298" fill="none" stroke="#e56628" stroke-width="4.5"/>
-    <path d="M695 298C734 298 734 279 773 279" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M695 298C734 298 734 319 773 319" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M695 371C734 371 734 362 773 362" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M695 371C734 371 734 394 773 394" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M695 298C734 298 734 319 773 319" fill="none" stroke="#e56628" stroke-width="4.5"/>
-    <path d="M773 279C812.5 279 812.5 276 852 276" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M773 319C812.5 319 812.5 306 852 306" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M773 319C812.5 319 812.5 335 852 335" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M773 362C812.5 362 812.5 365 852 365" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M773 394C812.5 394 812.5 394 852 394" fill="none" stroke="#c9d2df" stroke-width="2.4"/>
-    <path d="M773 319C812.5 319 812.5 335 852 335" fill="none" stroke="#e56628" stroke-width="4.5"/>
-    <circle cx="621" cy="335" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
-    <circle cx="621" cy="335" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
-    <circle cx="695" cy="298" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
-    <circle cx="695" cy="298" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
-    <circle cx="695" cy="371" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="773" cy="279" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="773" cy="319" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
-    <circle cx="773" cy="319" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
-    <circle cx="773" cy="362" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="773" cy="394" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="852" cy="276" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="852" cy="306" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="852" cy="335" r="12" fill="#ffe5cf" stroke="none" stroke-width="2"/>
-    <circle cx="852" cy="335" r="7" fill="#d6531b" stroke="none" stroke-width="2"/>
-    <circle cx="852" cy="365" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <circle cx="852" cy="394" r="5.6" fill="#ffffff" stroke="#9daec1" stroke-width="2"/>
-    <path d="M872 335H908" fill="none" stroke="#b84614" stroke-width="2.5"/>
-    <path d="M900 329l8 6 -8 6" fill="none" stroke="#b84614" stroke-width="3"/>
-    <rect x="923" y="273" width="134" height="124" rx="10" fill="#fff8f2" stroke="#f4d5bf" stroke-width="1.6"/>
-    <rect x="936" y="287" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
-    <rect x="963" y="290" width="74" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
-    <rect x="936" y="314" width="15" height="15" rx="3" fill="#ffcfab" stroke="none" stroke-width="1.6"/>
-    <rect x="963" y="317" width="58" height="9" rx="3" fill="#cc511d" stroke="none" stroke-width="1.6"/>
-    <rect x="936" y="341" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
-    <rect x="963" y="344" width="37" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
-    <rect x="936" y="368" width="15" height="15" rx="3" fill="#ffdabc" stroke="none" stroke-width="1.6"/>
-    <rect x="963" y="371" width="25" height="9" rx="3" fill="#eca675" stroke="none" stroke-width="1.6"/>
-    <text x="735" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">前缀树约束解码</text>
-    <text x="735" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">三级路径 · 束宽 100</text>
-    <text x="990" y="425" font-size="19" font-weight="700" fill="#152440" text-anchor="middle">叶内消歧</text>
-    <text x="990" y="450" font-size="17" font-weight="500" fill="#455670" text-anchor="middle">路径分 + 叶内分</text>
-    <!-- Union and ranking -->
-    <path d="M287 548v12q0 16 16 16H560" fill="none" stroke="#1857c6" stroke-width="3"/>
-    <path d="M832 548v12q0 16 -16 16H560" fill="none" stroke="#b84614" stroke-width="3"/>
-    <path d="M560 576v26" fill="none" stroke="#6139b9" stroke-width="3"/>
-    <circle cx="560" cy="576" r="5" fill="#6139b9" stroke="none" stroke-width="2"/>
-    <path d="M554 592l6 9 6 -9" fill="none" stroke="#6139b9" stroke-width="3"/>
-    <rect x="28" y="608" width="1064" height="128" rx="16" fill="#182844" stroke="none" stroke-width="1.6"/>
-    <rect x="56" y="649" width="33" height="42" rx="5" fill="#7eaaff" stroke="#182844" stroke-width="2"/>
-    <path d="M65 662h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
-    <rect x="74" y="654" width="33" height="42" rx="5" fill="#ffaf74" stroke="#182844" stroke-width="2"/>
-    <path d="M83 667h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
-    <rect x="92" y="659" width="33" height="42" rx="5" fill="#b9abff" stroke="#182844" stroke-width="2"/>
-    <path d="M101 672h15m-15 8h10" fill="none" stroke="#263956" stroke-width="2"/>
-    <text x="145" y="665" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start">候选合并去重</text>
-    <text x="145" y="698" font-size="19" font-weight="500" fill="#c7d4ee" text-anchor="start">最多 200 条广告</text>
-    <path d="M340 672H389" fill="none" stroke="#acbbd5" stroke-width="2.5"/>
-    <path d="M381 666l8 6 -8 6" fill="none" stroke="#acbbd5" stroke-width="3"/>
-    <text x="557" y="664" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">DIN + DCN-v2</text>
-    <text x="557" y="699" font-size="20" font-weight="500" fill="#dbe3f4" text-anchor="middle">历史注意力与特征交叉</text>
-    <path d="M730 672H779" fill="none" stroke="#acbbd5" stroke-width="2.5"/>
-    <path d="M771 666l8 6 -8 6" fill="none" stroke="#acbbd5" stroke-width="3"/>
-    <text x="835" y="664" font-size="24" font-weight="700" fill="#ffffff" text-anchor="start">精排 Top 50</text>
-    <path d="M846 684l10 10 -10 10 -10 -10Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
-    <text x="868" y="701" font-size="19" font-weight="500" fill="#ffffff" text-anchor="start">目标广告</text>
-    <text x="967" y="702" font-size="23" font-weight="700" fill="#ffdc65" text-anchor="start">第 1 名</text>
-    <path d="M51 770l9 9 -9 9 -9 -9Z" fill="#ffdc65" stroke="#89500d" stroke-width="1.7"/>
-    <text x="74" y="786" font-size="20" font-weight="700" fill="#152440" text-anchor="start">验证集真实案例</text>
-    <text x="247" y="786" font-size="20" font-weight="500" fill="#455670" text-anchor="start">同一条被点击的广告在 RRF 融合中排第 32，经 DIN 精排后排第 1。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="540" viewBox="0 0 1360 540" role="img" aria-labelledby="fig-title fig-desc">
+  <title id="fig-title">System Architecture: Dual-Route Heterogeneous Retrieval, Continuous Verification, and Cascade Fusion Ranking</title>
+  <desc id="fig-desc">Clean academic architecture overview showing: (a) M0 causal feature engineering (Conan 1024d soft-whitened PCA, A/B cross-group leave-one-out collaborative vector, causal user sequence); (b-1) M1 dense retrieval (gated item tower, Meta HSTU x4 with RAB, LogQ-corrected MIPS); (b-2) M2/M3 generative SID retrieval (Balanced RQ-KMeans 3x256, HSTU encoder + Lazy Cross-Attention decoder, CSR Prefix-Trie beam search + full-leaf C_full + Phase-2 Vb/MatchedDIN continuous verifier); (c) M4/M5 cascade fusion ranker (16-dim cross-route features, parallel 4-head DIN + low-rank DCN-v2, RRF deterministic fallback, Top-50 output).</desc>
+  <defs>
+    <style>
+      .sans { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; fill: #1F2328; }
+      .sub { font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; fill: #4B5563; }
+      .math { font-family: 'Times New Roman', 'STIX Two Text', Georgia, serif; font-style: italic; fill: #111827; }
+      .math-rm { font-family: 'Times New Roman', 'STIX Two Text', Georgia, serif; font-style: normal; fill: #111827; }
+      .panel-bg { fill: #FAFBFC; stroke: #9CA3AF; stroke-width: 1.25; stroke-dasharray: 5 3.5; }
+      .panel-title { font-size: 13px; font-weight: 700; fill: #1F2328; }
+      .mod-blue { fill: #DAE8FC; stroke: #5B7FA6; stroke-width: 1.35; }
+      .mod-blue-light { fill: #EEF5FF; stroke: #7A9CC6; stroke-width: 1.2; }
+      .mod-orange { fill: #FFE6CC; stroke: #C88719; stroke-width: 1.35; }
+      .mod-orange-light { fill: #FFF6EB; stroke: #D6A146; stroke-width: 1.2; }
+      .mod-green { fill: #D5E8D4; stroke: #5E9148; stroke-width: 1.35; }
+      .mod-green-light { fill: #F1F9F0; stroke: #7BAE65; stroke-width: 1.2; }
+      .mod-purple { fill: #E1D5E7; stroke: #8A679C; stroke-width: 1.35; }
+      .mod-purple-light { fill: #F6F1F9; stroke: #9E7FB0; stroke-width: 1.2; }
+      .mod-rose { fill: #FCE8E6; stroke: #C2635E; stroke-width: 1.2; }
+      .mod-white { fill: #FFFFFF; stroke: #7D8590; stroke-width: 1.2; }
+      .badge-blue { fill: #3B6291; }
+      .badge-orange { fill: #B87300; }
+      .badge-green { fill: #467A33; }
+      .badge-purple { fill: #6F4E82; }
+      .wire { fill: none; stroke: #374151; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-blue { fill: none; stroke: #3B6291; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-orange { fill: none; stroke: #B87300; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-green { fill: none; stroke: #467A33; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-purple { fill: none; stroke: #6F4E82; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-dash { fill: none; stroke: #B85450; stroke-width: 1.25; stroke-dasharray: 4 3; stroke-linecap: round; stroke-linejoin: round; }
+      .op-circle { fill: #FFFFFF; stroke: #374151; stroke-width: 1.3; }
+    </style>
+    <marker id="mkDark" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#374151"/>
+    </marker>
+    <marker id="mkBlue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#3B6291"/>
+    </marker>
+    <marker id="mkOrange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#B87300"/>
+    </marker>
+    <marker id="mkGreen" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#467A33"/>
+    </marker>
+    <marker id="mkPurple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#6F4E82"/>
+    </marker>
+    <marker id="mkRose" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse">
+      <path d="M1,1.6 L8.5,5 L1,8.4 Z" fill="#B85450"/>
+    </marker>
+  </defs>
+
+  <!-- Pure White Canvas -->
+  <rect x="0" y="0" width="1360" height="540" fill="#FFFFFF"/>
+
+  <g transform="translate(20, 10)">
+    <rect x="0" y="0" width="1320" height="28" rx="4" fill="#F8F9FA" stroke="#D0D7DE" stroke-width="1"/>
+    <rect x="18" y="7" width="14" height="14" rx="2.5" class="mod-blue"/>
+    <text x="38" y="18.5" class="sans" font-size="11.5" font-weight="600">多模态内容特征 / 稠密序列编码 (M0 · M1)</text>
+
+    <rect x="308" y="7" width="14" height="14" rx="2.5" class="mod-orange"/>
+    <text x="328" y="18.5" class="sans" font-size="11.5" font-weight="600">均衡残差分词 / 生成式语义 ID 召回 (M2 · M3)</text>
+
+    <rect x="618" y="7" width="14" height="14" rx="2.5" class="mod-green"/>
+    <text x="638" y="18.5" class="sans" font-size="11.5" font-weight="600">跨群门控协同表征 &amp; 二期全叶连续校验 (Phase-2)</text>
+
+    <rect x="948" y="7" width="14" height="14" rx="2.5" class="mod-purple"/>
+    <text x="968" y="18.5" class="sans" font-size="11.5" font-weight="600">双路融合精排 (M4)</text>
+
+    <rect x="1110" y="7" width="14" height="14" rx="2.5" class="mod-rose"/>
+    <text x="1130" y="18.5" class="sans" font-size="11.5" font-weight="600">确定性服务降级 (M5)</text>
   </g>
+
+  <!-- Panel (a) -->
+  <rect x="20" y="52" width="254" height="436" rx="6" class="panel-bg"/>
+  <text x="147" y="516" class="sans panel-title" text-anchor="middle">(a) 防穿越数据与特征底座 (M0)</text>
+
+  <!-- Card a1: Causal User History -->
+  <rect x="34" y="68" width="226" height="122" rx="5" class="mod-white"/>
+  <text x="147" y="90" class="sans" font-size="12.5" font-weight="700" text-anchor="middle">因果用户行为序列 (<tspan class="math">L</tspan> &#8804; 100)</text>
+  <text x="147" y="109" class="sub" font-size="10.8" text-anchor="middle">曝光 / 点击事件流 + 时间间隔 &#916;<tspan class="math">t</tspan></text>
+  <!-- Clean timeline motif -->
+  <g transform="translate(50, 124)">
+    <line x1="8" y1="14" x2="184" y2="14" stroke="#6B7280" stroke-width="1.3"/>
+    <circle cx="20" cy="14" r="6" fill="#EEF5FF" stroke="#3B6291" stroke-width="1.3"/>
+    <circle cx="62" cy="14" r="6" fill="#DAE8FC" stroke="#3B6291" stroke-width="1.3"/>
+    <circle cx="104" cy="14" r="6" fill="#EEF5FF" stroke="#3B6291" stroke-width="1.3"/>
+    <circle cx="152" cy="14" r="6.5" fill="#3B6291"/>
+    <line x1="172" y1="3" x2="172" y2="25" stroke="#C2635E" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <text x="20" y="34" class="math" font-size="10.5" text-anchor="middle">e<tspan font-size="8" dy="2">1</tspan></text>
+    <text x="62" y="34" class="math" font-size="10.5" text-anchor="middle">e<tspan font-size="8" dy="2">2</tspan></text>
+    <text x="104" y="34" class="math-rm" font-size="11" text-anchor="middle">&#8943;</text>
+    <text x="152" y="34" class="math" font-size="10.5" text-anchor="middle">e<tspan font-size="8" dy="2">a</tspan></text>
+    <text x="180" y="33" class="sans" font-size="9.5" fill="#B85450" font-weight="600">&lt; t*</text>
+  </g>
+  <text x="147" y="178" class="sub" font-size="10.2" fill="#6B7280" text-anchor="middle">严格屏蔽锚点后事件，杜绝时间穿越</text>
+
+  <!-- Card a2: Multimodal Content & Attributes -->
+  <rect x="34" y="208" width="226" height="118" rx="5" class="mod-blue-light"/>
+  <text x="147" y="230" class="sans" font-size="12.5" font-weight="700" text-anchor="middle">500K 广告内容与属性表征</text>
+  <rect x="48" y="243" width="198" height="32" rx="4" class="mod-white"/>
+  <text x="147" y="263" class="sans" font-size="11" font-weight="600" text-anchor="middle">Conan 1024d &#8594; 软白化 PCA (128d)</text>
+  <text x="147" y="297" class="sub" font-size="10.6" text-anchor="middle">校准各向异性语义空间 + 13 维类目特征</text>
+  <text x="147" y="314" class="sub" font-size="10.2" fill="#3B6291" text-anchor="middle">全局时间切分：Train / V-A / V-B / Blind Test</text>
+
+  <!-- Card a3: Cross-Group Gated Collaborative Vector -->
+  <rect x="34" y="344" width="226" height="126" rx="5" class="mod-green-light"/>
+  <text x="147" y="366" class="sans" font-size="12.5" font-weight="700" fill="#274E13" text-anchor="middle">跨群门控连续协同向量</text>
+  <rect x="48" y="379" width="198" height="32" rx="4" class="mod-white"/>
+  <text x="147" y="399" class="sans" font-size="11" font-weight="600" text-anchor="middle">A/B 分群留一统计 + 一致性门控</text>
+  <text x="147" y="433" class="sub" font-size="10.6" text-anchor="middle">仅聚合训练期 (<tspan class="math">t &lt; T</tspan><tspan class="math-rm" font-size="8.5" dy="2">1</tspan><tspan dy="-2">) 跨用户共现点击</tspan></text>
+  <text x="147" y="452" class="sub" font-size="10.2" fill="#3B6E28" text-anchor="middle">零目标泄漏注入 M1 物品塔与 M3 校验器</text>
+
+  <!-- Panel (b-1) M1 Dense Route -->
+  <rect x="308" y="52" width="650" height="196" rx="6" class="panel-bg"/>
+  <rect x="322" y="64" width="62" height="20" rx="3" class="badge-blue"/>
+  <text x="353" y="78" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">稠密路 M1</text>
+  <text x="394" y="78.5" class="sans" font-size="12.5" font-weight="700">现代稠密序列召回：门控协同物品塔 + Meta HSTU + LogQ 纠偏 (B2)</text>
+
+  <!-- Block M1-1: Gated Item Tower -->
+  <rect x="324" y="100" width="182" height="126" rx="5" class="mod-green-light"/>
+  <text x="415" y="124" class="sans" font-size="12.2" font-weight="700" text-anchor="middle">共享门控物品塔</text>
+  <line x1="340" y1="134" x2="490" y2="134" stroke="#7BAE65" stroke-width="0.9"/>
+  <text x="415" y="155" class="sans" font-size="10.8" text-anchor="middle">槽位 ID + 白化内容 + 类目</text>
+  <text x="415" y="174" class="sans" font-size="10.8" font-weight="600" fill="#2F5E1E" text-anchor="middle">+ 跨群连续协同向量</text>
+  <rect x="342" y="188" width="146" height="24" rx="3.5" class="mod-white"/>
+  <text x="415" y="204" class="sans" font-size="10.3" font-weight="600" text-anchor="middle">2&#215;SiLU MLP + L2 归一化</text>
+<rect x="544" y="92" width="194" height="126" rx="5" class="mod-blue" opacity="0.7"/>
+<rect x="540" y="96" width="194" height="126" rx="5" class="mod-blue" opacity="0.7"/>
+<rect x="536" y="100" width="194" height="126" rx="5" class="mod-blue"/>
+  <!-- Block M1-2: Meta HSTU x 4 -->
+  <text x="633" y="124" class="sans" font-size="12.2" font-weight="700" text-anchor="middle">Meta HSTU 编码器 &#215; 4</text>
+  <line x1="554" y1="134" x2="712" y2="134" stroke="#5B7FA6" stroke-width="0.9"/>
+  <text x="633" y="155" class="sans" font-size="10.8" text-anchor="middle">点态 SiLU 门控自注意力</text>
+  <text x="633" y="174" class="sans" font-size="10.8" text-anchor="middle">相对位置与时间偏置 (RAB)</text>
+  <rect x="556" y="188" width="154" height="24" rx="3.5" class="mod-white"/>
+  <text x="633" y="204" class="sans" font-size="10.3" font-weight="600" text-anchor="middle">输出 256d 用户兴趣向量 <tspan class="math">q</tspan><tspan class="math" font-size="8" dy="2">u</tspan></text>
+
+  <!-- Block M1-3: MIPS + LogQ -->
+  <rect x="760" y="100" width="182" height="126" rx="5" class="mod-blue-light"/>
+  <text x="851" y="124" class="sans" font-size="12.2" font-weight="700" text-anchor="middle">全库精确向量检索</text>
+  <line x1="776" y1="134" x2="926" y2="134" stroke="#7A9CC6" stroke-width="0.9"/>
+  <text x="851" y="155" class="sans" font-size="10.8" text-anchor="middle">500K 广告内积检索 (MIPS)</text>
+  <text x="851" y="174" class="sans" font-size="10.8" font-weight="600" fill="#2A4D75" text-anchor="middle">采样 Softmax + LogQ 纠偏</text>
+  <rect x="782" y="188" width="138" height="25" rx="4" class="mod-blue"/>
+  <text x="851" y="204.5" class="sans" font-size="11" font-weight="700" text-anchor="middle">稠密候选 Top-100</text>
+
+  <!-- Arrows inside (b-1) -->
+  <line x1="506" y1="163" x2="533" y2="163" class="wire-blue" marker-end="url(#mkBlue)"/>
+  <line x1="734" y1="163" x2="757" y2="163" class="wire-blue" marker-end="url(#mkBlue)"/>
+
+  <!-- Panel (b-2) M2/M3 Generative Route -->
+  <rect x="308" y="266" width="650" height="222" rx="6" class="panel-bg"/>
+  <rect x="322" y="278" width="76" height="20" rx="3" class="badge-orange"/>
+  <text x="360" y="292" class="sans" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">生成路 M2·M3</text>
+  <text x="408" y="292.5" class="sans" font-size="12.5" font-weight="700">生成式语义 ID 召回：均衡残差码本 + Trie 束搜索 + 二期全叶连续校验</text>
+
+  <!-- Block M2: Balanced RQ-KMeans -->
+  <rect x="322" y="314" width="142" height="156" rx="5" class="mod-orange-light"/>
+  <text x="393" y="336" class="sans" font-size="11.8" font-weight="700" text-anchor="middle">M2 均衡残差分词</text>
+  <text x="393" y="353" class="sub" font-size="10.3" text-anchor="middle">Balanced RQ-KMeans</text>
+<g transform="translate(333,368)">
+<rect x="3" y="-3" width="26" height="20" rx="2" fill="#FFF6EB" stroke="#B87300" stroke-width="0.9"/>
+<rect x="0" y="0" width="26" height="20" rx="2" fill="#FFE6CC" stroke="#B87300" stroke-width="1.05"/>
+<line x1="0" y1="6.7" x2="26" y2="6.7" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="0" y1="13.3" x2="26" y2="13.3" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="8.7" y1="0" x2="8.7" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="17.3" y1="0" x2="17.3" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<rect x="0" y="6.7" width="26" height="6.7" fill="#F5C27C" opacity="0.7"/>
+</g><g transform="translate(380,368)">
+<rect x="3" y="-3" width="26" height="20" rx="2" fill="#FFF6EB" stroke="#B87300" stroke-width="0.9"/>
+<rect x="0" y="0" width="26" height="20" rx="2" fill="#FFE6CC" stroke="#B87300" stroke-width="1.05"/>
+<line x1="0" y1="6.7" x2="26" y2="6.7" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="0" y1="13.3" x2="26" y2="13.3" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="8.7" y1="0" x2="8.7" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="17.3" y1="0" x2="17.3" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<rect x="0" y="6.7" width="26" height="6.7" fill="#F5C27C" opacity="0.7"/>
+</g><g transform="translate(427,368)">
+<rect x="3" y="-3" width="26" height="20" rx="2" fill="#FFF6EB" stroke="#B87300" stroke-width="0.9"/>
+<rect x="0" y="0" width="26" height="20" rx="2" fill="#FFE6CC" stroke="#B87300" stroke-width="1.05"/>
+<line x1="0" y1="6.7" x2="26" y2="6.7" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="0" y1="13.3" x2="26" y2="13.3" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="8.7" y1="0" x2="8.7" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<line x1="17.3" y1="0" x2="17.3" y2="20" stroke="#B87300" stroke-width="0.65" opacity="0.65"/>
+<rect x="0" y="6.7" width="26" height="6.7" fill="#F5C27C" opacity="0.7"/>
+</g>
+  <line x1="362" y1="378" x2="377" y2="378" stroke="#B87300" stroke-width="1.2" marker-end="url(#mkOrange)"/>
+  <line x1="409" y1="378" x2="424" y2="378" stroke="#B87300" stroke-width="1.2" marker-end="url(#mkOrange)"/>
+  <text x="346" y="403" class="math" font-size="10.5" text-anchor="middle">s<tspan font-size="8" dy="2">1</tspan></text>
+  <text x="393" y="403" class="math" font-size="10.5" text-anchor="middle">s<tspan font-size="8" dy="2">2</tspan></text>
+  <text x="440" y="403" class="math" font-size="10.5" text-anchor="middle">s<tspan font-size="8" dy="2">3</tspan></text>
+  <text x="393" y="425" class="sans" font-size="10.4" text-anchor="middle">纯内容 3&#215;256 码本 (G0)</text>
+  <rect x="334" y="436" width="118" height="23" rx="3.5" class="mod-white"/>
+  <text x="393" y="451.5" class="sans" font-size="10" font-weight="600" text-anchor="middle">容量约束 (叶容 &#8804; 8)</text>
+<rect x="490" y="310" width="144" height="156" rx="5" class="mod-orange" opacity="0.7"/>
+<rect x="486" y="314" width="144" height="156" rx="5" class="mod-orange"/>
+  <text x="558" y="336" class="sans" font-size="11.8" font-weight="700" text-anchor="middle">M3 编码-解码生成</text>
+  <line x1="498" y1="346" x2="618" y2="346" stroke="#C88719" stroke-width="0.9"/>
+  <rect x="498" y="357" width="120" height="40" rx="4" class="mod-blue-light"/>
+  <text x="558" y="374" class="sans" font-size="10.5" font-weight="700" text-anchor="middle">HSTU 编码器 &#215; 4</text>
+  <text x="558" y="389" class="sub" font-size="9.8" text-anchor="middle">历史序列上下文编码</text>
+  <line x1="558" y1="397" x2="558" y2="411" class="wire-orange" marker-end="url(#mkOrange)"/>
+  <rect x="498" y="413" width="120" height="44" rx="4" class="mod-white"/>
+  <text x="558" y="431" class="sans" font-size="10.5" font-weight="700" text-anchor="middle">Lazy Cross-Attn &#215; 2</text>
+  <text x="558" y="447" class="sub" font-size="9.8" text-anchor="middle">自回归逐层预测 SID</text>
+
+  <!-- Block M3-2: Prefix-Trie Beam Search + C_full -->
+  <rect x="652" y="314" width="136" height="156" rx="5" class="mod-white"/>
+  <text x="720" y="336" class="sans" font-size="11.8" font-weight="700" text-anchor="middle">Trie 约束束搜索</text>
+  <text x="720" y="352" class="sub" font-size="10.2" text-anchor="middle">CSR 前缀树 (<tspan class="math">W</tspan> = 100)</text>
+  <!-- Clean mini Trie visual -->
+  <g transform="translate(668, 360)">
+    <line x1="52" y1="6" x2="26" y2="24" stroke="#B87300" stroke-width="1.4"/>
+    <line x1="52" y1="6" x2="78" y2="24" stroke="#9CA3AF" stroke-width="1.1" stroke-dasharray="2.5 2"/>
+    <line x1="26" y1="24" x2="14" y2="44" stroke="#B87300" stroke-width="1.4"/>
+    <line x1="26" y1="24" x2="42" y2="44" stroke="#467A33" stroke-width="1.5"/>
+    <circle cx="52" cy="6" r="4" fill="#FFF6EB" stroke="#B87300" stroke-width="1.2"/>
+    <circle cx="26" cy="24" r="4" fill="#FFE6CC" stroke="#B87300" stroke-width="1.2"/>
+    <circle cx="78" cy="24" r="3.5" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1"/>
+    <circle cx="14" cy="44" r="4" fill="#FFE6CC" stroke="#B87300" stroke-width="1.2"/>
+    <circle cx="42" cy="44" r="4.5" fill="#D5E8D4" stroke="#467A33" stroke-width="1.3"/>
+    <text x="90" y="28" class="sans" font-size="9.5" fill="#9CA3AF">剪枝</text>
+  </g>
+  <rect x="663" y="422" width="114" height="36" rx="4" class="mod-green-light"/>
+  <text x="720" y="438" class="sans" font-size="10.3" font-weight="700" fill="#274E13" text-anchor="middle">全叶展开 C<tspan font-size="8.5" dy="2">full</tspan></text>
+  <text x="720" y="452" class="sub" font-size="9.5" text-anchor="middle">保留叶内全部广告 (&#8804;800)</text>
+
+  <!-- Block M3-3: Phase-2 Continuous Verifier -->
+  <rect x="808" y="314" width="136" height="156" rx="5" class="mod-green"/>
+  <text x="876" y="336" class="sans" font-size="11.8" font-weight="700" text-anchor="middle">二期连续协同校验</text>
+  <line x1="820" y1="346" x2="932" y2="346" stroke="#5E9148" stroke-width="0.9"/>
+  <text x="876" y="366" class="sans" font-size="10.6" font-weight="600" text-anchor="middle">Vb / MatchedDIN</text>
+  <text x="876" y="385" class="sub" font-size="10.1" text-anchor="middle">注入物品连续协同向量</text>
+  <text x="876" y="402" class="sub" font-size="10.1" text-anchor="middle">+ 历史交叉注意力精筛</text>
+  <text x="876" y="420" class="sub" font-size="9.6" fill="#274E13" text-anchor="middle">(解决同叶候选不可分)</text>
+  <rect x="818" y="433" width="116" height="25" rx="4" class="mod-orange"/>
+  <text x="876" y="449.5" class="sans" font-size="10.8" font-weight="700" text-anchor="middle">生成候选 Top-100</text>
+
+  <!-- Arrows inside (b-2) -->
+  <line x1="464" y1="392" x2="483" y2="392" class="wire-orange" marker-end="url(#mkOrange)"/>
+  <line x1="633" y1="392" x2="649" y2="392" class="wire-orange" marker-end="url(#mkOrange)"/>
+  <line x1="788" y1="392" x2="805" y2="392" class="wire-green" marker-end="url(#mkGreen)"/>
+
+  <text x="633" y="516" class="sans panel-title" text-anchor="middle">(b) 并行双路异构召回 (500K 候选库 &#8594; 稠密路 Top-100 + 生成路 Top-100)</text>
+
+  <!-- Panel (c) -->
+  <rect x="992" y="52" width="348" height="436" rx="6" class="panel-bg"/>
+  <text x="1166" y="516" class="sans panel-title" text-anchor="middle">(c) 级联融合精排与容灾服务 (M4 · M5)</text>
+
+  <!-- Block M4-1: Candidate Union & 16-dim Cross-Route Features -->
+  <rect x="1008" y="68" width="316" height="82" rx="5" class="mod-white"/>
+  <text x="1166" y="91" class="sans" font-size="12.2" font-weight="700" text-anchor="middle">双路去重合并与跨路特征 (<tspan class="math">K</tspan> &#8804; 200)</text>
+  <text x="1166" y="112" class="sub" font-size="10.6" text-anchor="middle">16 维跨路特征 (双路分值 / 倒数名次 / 共召标记 / 叶密度)</text>
+  <text x="1166" y="131" class="sub" font-size="10.4" text-anchor="middle">+ 广告白化内容 + 类目 + 跨群协同门控特征</text>
+
+  <line x1="1166" y1="150" x2="1166" y2="168" class="wire-purple" marker-end="url(#mkPurple)"/>
+
+  <!-- Block M4-2: Parallel DIN + Low-Rank DCN-v2 -->
+  <rect x="1008" y="171" width="316" height="142" rx="5" class="mod-purple-light"/>
+  <text x="1166" y="192" class="sans" font-size="12.2" font-weight="700" text-anchor="middle">M4 并联交叉融合精排网络</text>
+
+  <rect x="1018" y="203" width="136" height="68" rx="4" class="mod-purple"/>
+  <text x="1086" y="225" class="sans" font-size="11.2" font-weight="700" text-anchor="middle">4-Head DIN</text>
+  <text x="1086" y="243" class="sub" font-size="10" text-anchor="middle">目标交叉注意力</text>
+  <text x="1086" y="259" class="sub" font-size="9.8" text-anchor="middle">提取候选相关精细兴趣</text>
+
+  <circle cx="1166" cy="237" r="8.5" class="op-circle"/>
+  <text x="1166" y="240.8" class="math-rm" font-size="11" font-weight="700" text-anchor="middle">+</text>
+
+  <rect x="1178" y="203" width="136" height="68" rx="4" class="mod-white"/>
+  <text x="1246" y="225" class="sans" font-size="11.2" font-weight="700" text-anchor="middle">低秩 DCN-v2 &#215; 2</text>
+  <text x="1246" y="243" class="sub" font-size="10" text-anchor="middle">+ Deep SiLU MLP</text>
+  <text x="1246" y="259" class="sub" font-size="9.8" text-anchor="middle">高阶显式 / 隐式特征交叉</text>
+
+  <text x="1166" y="295" class="sans" font-size="10.4" font-weight="600" fill="#5B3E6E" text-anchor="middle">独立留出窗 V-A 训练 &#183; Listwise Softmax 列表级损失</text>
+
+  <line x1="1166" y1="313" x2="1166" y2="331" class="wire-purple" marker-end="url(#mkPurple)"/>
+
+  <!-- Block M5: Deterministic Fallback -->
+  <rect x="1008" y="334" width="316" height="58" rx="5" class="mod-rose"/>
+  <text x="1166" y="355" class="sans" font-size="11.5" font-weight="700" fill="#7F231F" text-anchor="middle">M5 三级确定性服务降级旁路</text>
+  <text x="1166" y="375" class="sub" font-size="10.3" fill="#5C2B29" text-anchor="middle">精排超时 &#8594; 加权 RRF &#160;|&#160; 单路超时 &#8594; 另一路 &#160;|&#160; 冷启动 &#8594; 热榜</text>
+
+  <line x1="1166" y1="392" x2="1166" y2="410" class="wire" marker-end="url(#mkDark)"/>
+
+  <!-- Final Output Box -->
+  <rect x="1008" y="413" width="316" height="58" rx="5" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.35"/>
+  <text x="1166" y="436" class="sans" font-size="12.5" font-weight="700" text-anchor="middle">最终推荐输出：Top-50 广告列表</text>
+  <text x="1166" y="456" class="sans" font-size="10.5" font-weight="600" fill="#374151" text-anchor="middle">盲测 HR@50 较单路稠密 +51.1% &#160;|&#160; A100 在线 P50 29.7 ms</text>
+
+  <!-- Stage (a) -> Stage (b-1) & (b-2): Clean Fork Bus at x=291 -->
+  <line x1="274" y1="268" x2="291" y2="268" class="wire"/>
+  <path d="M 291 268 V 163 H 305" class="wire-blue" marker-end="url(#mkBlue)"/>
+  <path d="M 291 268 V 392 H 305" class="wire-orange" marker-end="url(#mkOrange)"/>
+  <circle cx="291" cy="268" r="3" fill="#374151"/>
+
+  <!-- Stage (b-1) & (b-2) -> Stage (c): Clean Union Merge Bus at x=975 -->
+  <line x1="920" y1="200.5" x2="965.5" y2="200.5" class="wire-blue"/>
+  <path d="M 934 445.5 H 975 V 210" class="wire-orange"/>
+  <circle cx="975" cy="200.5" r="9.5" class="op-circle"/>
+  <text x="975" y="204.5" class="math-rm" font-size="11.5" font-weight="700" text-anchor="middle">&#8746;</text>
+  <path d="M 975 191 V 109 H 1005" class="wire" marker-end="url(#mkDark)"/>
 </svg>
